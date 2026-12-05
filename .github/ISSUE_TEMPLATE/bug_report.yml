@@ -1,0 +1,44 @@
+name: Bug report
+description: Something does not work as expected.
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: jellyfin-twitch-proxy version
+      description: Shown at the bottom of the web page, or `docker compose exec jellyfin-twitch-proxy python -m jellyfin_twitch_proxy --version`.
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: jellyfin
+    attributes:
+      label: Jellyfin version
+      placeholder: 10.11.4
+  - type: dropdown
+    id: platform
+    attributes:
+      label: How do you run it?
+      options:
+        - Docker
+        - Python (without Docker)
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log output
+      description: From the Log page or `docker compose logs`. Set `JTP_VERBOSE=1` for more detail. Remove anything private first.
+      render: text
+  - type: textarea
+    id: config
+    attributes:
+      label: Settings
+      description: Output of `python -m jellyfin_twitch_proxy check` (it never shows secrets). Never paste the client secret, API key, password or token.
+      render: text

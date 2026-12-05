@@ -1,0 +1,70 @@
+name: docker
+
+# Builds the Docker image for amd64 and arm64. On a version tag it is pushed
+# to the GitHub Container Registry as ghcr.io/jamdevlab/jellyfin-twitch-proxy
+# with the tags VERSION, MAJOR.MINOR and latest. Pushes to other branches than
+# main and manual runs only build it (a check that the Dockerfile still works).
+on:
+  push:
+    tags: ["v*"]
+    branches-ignore: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  IMAGE: ghcr.io/jamdevlab/jellyfin-twitch-proxy
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - name: Check the tag matches the version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          version=$(PYTHONPATH=src python3 -c "import jellyfin_twitch_proxy; print(jellyfin_twitch_proxy.__version__)")
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "tag $GITHUB_REF_NAME does not match version $version in src/jellyfin_twitch_proxy/__init__.py"
+            exit 1
+          fi
+      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1  # v4.4.0
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069  # v4.4.1
+      - name: Tags and labels
+        id: meta
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302  # v6.2.0
+        with:
+          images: ${{ env.IMAGE }}
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+          flavor: |
+            latest=auto
+      - name: Log in to the GitHub Container Registry
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550  # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build (and push on a tag)
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: ${{ startsWith(github.ref, 'refs/tags/v') }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+      - name: Smoke test
+        run: |
+          docker build -t jellyfin-twitch-proxy:test .
+          docker run --rm jellyfin-twitch-proxy:test --version
+          # nothing listens yet: the healthcheck must report unhealthy (exit 1)
+          set +e; docker run --rm jellyfin-twitch-proxy:test health; code=$?; set -e
+          test "$code" -eq 1
+          docker run -d --name jtp -e JTP_DATA=/tmp jellyfin-twitch-proxy:test
+          for i in $(seq 1 20); do docker exec jtp python -m jellyfin_twitch_proxy health && break; sleep 1; done
+          docker exec jtp python -m jellyfin_twitch_proxy health
+          docker rm -f jtp

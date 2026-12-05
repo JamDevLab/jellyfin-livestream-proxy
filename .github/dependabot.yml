@@ -1,0 +1,22 @@
+# Dependabot opens pull requests when a GitHub Action, the Python base image
+# or streamlink has a newer version. Actions and the image are pinned by
+# commit SHA or digest (with the version in a comment), so a moved tag cannot
+# change what CI runs. streamlink is checked weekly, because Twitch changes
+# its player often and older streamlink versions then stop working.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: monthly
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
