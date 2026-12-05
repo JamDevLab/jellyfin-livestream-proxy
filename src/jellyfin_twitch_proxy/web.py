@@ -359,7 +359,7 @@ class Handler(BaseHTTPRequestHandler):
 <meta name="theme-color" content="#5B3FA0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1b1825" media="(prefers-color-scheme: dark)">
 <style>{CSS}</style></head><body>
-<nav><a class="brand" href="/"><img src="/favicon.svg" width="28" height="28" alt="">
+<nav><a class="brand" href="/" aria-label="jellyfin-twitch-proxy"><img src="/favicon.svg" width="28" height="28" alt="">
 <span>jellyfin-twitch-proxy</span></a>{tabs}{switch}</nav>
 <main>{body}</main>
 <footer>jellyfin-twitch-proxy {__version__} · AGPL-3.0-or-later · Copyright (C) {year} JamDevLab ·
@@ -548,8 +548,12 @@ self.addEventListener('activate', function (event) {
     return Promise.all(old.map(function (k) { return caches.delete(k); }));
   }).then(function () { return self.clients.claim(); }));
 });
+// Never touch form posts, streams, playlist, guide or the channel list download.
+const SKIP = ['/stream/', '/proxy/', '/playlist.m3u', '/m3u', '/guide.xml', '/xmltv', '/channels.txt'];
 self.addEventListener('fetch', function (event) {
-  if (event.request.mode !== 'navigate') return;
+  if (event.request.method !== 'GET' || event.request.mode !== 'navigate') return;
+  var path = new URL(event.request.url).pathname;
+  if (SKIP.some(function (p) { return path.indexOf(p) === 0; })) return;
   event.respondWith(fetch(event.request).catch(function () { return caches.match(OFFLINE); }));
 });
 """

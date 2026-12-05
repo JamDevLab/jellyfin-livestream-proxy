@@ -41,8 +41,9 @@ Jellyfin at home and want to watch a few Twitch channels on the TV.
 ## Privacy
 
 No telemetry and no cloud service. The proxy only talks to the Twitch API, to
-the Twitch streams you open and to your own Jellyfin. The channel list stays
-in `channels.txt` on your server.
+the Twitch streams you open and to your own Jellyfin. The web page lets your
+browser load the channel logos from Twitch. The channel list stays in
+`channels.txt` on your server.
 
 ## Quick start
 
@@ -129,10 +130,10 @@ The proxy only uses an app access token. It never logs in to a Twitch account.
 
 The web page adapts to small screens, so you can manage the channels from the
 sofa. To install it as an app, the page must be opened over HTTPS (browsers
-allow apps only on secure addresses). Put it behind your reverse proxy, set
-`JTP_BASE_URL` to the HTTPS address and choose "Install app" or "Add to Home
-Screen" in the browser. Over plain `http://` the page works the same, only
-without install.
+allow apps only on secure addresses). Put it behind a reverse proxy with
+HTTPS that stays inside your home network, set `JTP_WEB_PASSWORD` and choose
+"Install app" or "Add to Home Screen" in the browser. Over plain `http://` the
+page works the same; you can still save it as a home screen bookmark.
 
 ## Security
 

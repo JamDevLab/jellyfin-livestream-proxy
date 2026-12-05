@@ -43,7 +43,8 @@ Fernseher schauen möchten.
 
 Keine Telemetrie und kein Cloud-Dienst. Der Proxy spricht nur mit der
 Twitch-API, mit den Twitch-Streams, die du öffnest, und mit deinem eigenen
-Jellyfin. Die Kanalliste bleibt in `channels.txt` auf deinem Server.
+Jellyfin. Die Webseite lässt deinen Browser die Kanallogos von Twitch laden.
+Die Kanalliste bleibt in `channels.txt` auf deinem Server.
 
 ## Schnellstart
 
@@ -131,10 +132,10 @@ Der Proxy nutzt nur ein App-Token. Er meldet sich nie bei einem Twitch-Konto an.
 Die Webseite passt sich kleinen Bildschirmen an, so lassen sich die Kanäle
 auch vom Sofa aus verwalten. Zum Installieren als App muss die Seite über
 HTTPS geöffnet werden (Browser erlauben Apps nur auf sicheren Adressen). Dazu
-die Seite hinter den eigenen Reverse Proxy stellen, `JTP_BASE_URL` auf die
-HTTPS-Adresse setzen und im Browser "App installieren" oder "Zum
+die Seite hinter einen Reverse Proxy mit HTTPS stellen, der im Heimnetz
+bleibt, `JTP_WEB_PASSWORD` setzen und im Browser "App installieren" oder "Zum
 Startbildschirm" wählen. Über einfaches `http://` funktioniert die Seite
-genauso, nur ohne Installation.
+genauso; sie lässt sich dann als Lesezeichen auf dem Startbildschirm ablegen.
 
 ## Sicherheit
 

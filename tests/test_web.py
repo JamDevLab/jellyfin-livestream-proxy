@@ -156,6 +156,8 @@ class OpenServerTest(WebTest):
         status, body, headers = self.get("/sw.js")
         self.assertEqual(status, 200)
         self.assertIn(b"jtp-", body)
+        self.assertIn(b"event.request.method !== 'GET'", body)
+        self.assertIn(b"'/stream/'", body)
         self.assertEqual(self.get("/apple-touch-icon.png")[0], 200)
         self.assertEqual(self.get("/offline.html")[0], 200)
         _, body, _ = self.get("/")
