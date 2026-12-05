@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640">
+  <rect width="1280" height="640" fill="#F5F4FA"/>
+  <rect y="600" width="1280" height="40" fill="#5B3FA0"/>
+  <g transform="translate(110 200) scale(3.75)">
+  <rect width="64" height="64" rx="14" fill="#5B3FA0"/>
+  <path d="M24 9l8 8 8-8" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="9" y="17" width="46" height="33" rx="5" fill="#FFFFFF"/>
+  <rect x="13" y="21" width="38" height="25" rx="3" fill="#D9CCF5"/>
+  <path d="M28 27.5v12l10-6z" fill="#5B3FA0"/>
+  <circle cx="45" cy="26" r="2.6" fill="#E5484D"/>
+  <rect x="24" y="52" width="16" height="4" rx="2" fill="#D9CCF5"/>
+</g>
+  <text x="430" y="290" font-family="system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="68" font-weight="700" fill="#1C1A26">jellyfin-twitch-proxy</text>
+  <text x="432" y="360" font-family="system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="34" fill="#5D586E">Twitch channels as Live TV in Jellyfin</text>
+  <text x="432" y="420" font-family="system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="28" fill="#5B3FA0">M3U tuner · XMLTV guide · live status · Docker</text>
+</svg>
