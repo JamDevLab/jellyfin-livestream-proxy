@@ -31,11 +31,37 @@ Die Kanalliste ist die Datei `channels.txt` im Datenordner, ein Twitch-Name
 pro Zeile. Die Webseite bearbeitet sie; bei gestopptem Proxy geht das auch
 von Hand.
 
+## Ohne Twitch-API
+
+Bleiben `TWITCH_CLIENT_ID` und `TWITCH_CLIENT_SECRET` leer, liefert der Proxy
+trotzdem Playlist, Programm und Streams. Dann fehlt:
+
+- der Live-Status in den Kanalnamen und auf der Webseite (dort als unbekannt)
+- Streamtitel, Kategorien, Zuschauerzahlen, Kanallogos und Anzeigenamen
+- das Live-Vorschaubild, die Kategorie-Bilder und der letzte Titel offline
+- die automatische Programm-Aktualisierung in Jellyfin, weil der Proxy keine
+  Änderung bemerkt
+- die Offline-Prüfung: ein offline Kanal startet streamlink, das dann
+  "No playable streams found" meldet
+
+Im Programm steht dann der Kanalname als Sendung.
+
+## Programm-Kategorien
+
+Jede Sendung bekommt ihre Twitch-Kategorie, zum Beispiel `Just Chatting`.
+Einige Kategorien bekommen zusätzlich einen Namen aus Jellyfins
+Standardlisten, damit die Programmfilter sie finden: `Sports`, `Fitness &
+Health` und Sportspiele als Sport, `Politics` als Nachrichten, `Science &
+Technology` und `Travel & Outdoors` als Dokumentation. In Jellyfin (Dashboard →
+Live-TV → TV-Programmdaten-Anbieter → XMLTV) lassen sich weitere
+Twitch-Kategorien zu den Listen für Sport, Nachrichten, Kinder oder Filme
+hinzufügen.
+
 ## Image-Tags
 
 | Tag | Bedeutung |
 |-----|-----------|
-| `latest`, `1`, `1.0`, `1.0.0` | Releases, vor der Veröffentlichung von Hand getestet. |
+| `latest`, `1`, `1.1`, `1.1.0` | Releases (Versions-Tags). |
 | `edge` | Neuester Stand des main-Branches. Bekommt streamlink-Updates zuerst, etwa wenn Twitch seinen Player geändert hat und das letzte Release nicht mehr geht, ist aber nicht von Hand getestet. |
 
 ## Fehlersuche

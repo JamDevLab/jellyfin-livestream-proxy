@@ -31,7 +31,8 @@ Fernseher schauen möchten.
 ## Funktionen
 
 - M3U-Playlist und XMLTV-Programm für Jellyfin, auch in anderen IPTV-Playern nutzbar.
-- Live-Status im Kanalnamen (🔴 live, ⚫ offline), Streamtitel, Spiel und Kanallogo.
+- Live-Status im Kanalnamen (🔴 live, ⚫ offline), Streamtitel, Kategorie und Kanallogo.
+- Programm mit Live-Vorschaubild, Kategorie-Bild und bei offline Kanälen dem letzten Titel; Twitch-Kategorien wie Sport erscheinen in Jellyfins Programmfiltern.
 - Jellyfin aktualisiert sein Programm automatisch, wenn ein Kanal live geht oder endet.
 - Webseite auf Deutsch und Englisch zum Hinzufügen, Sortieren, Importieren und Exportieren von Kanälen, mit Live-Status, Zuschauern und Log.
 - Funktioniert auf dem Handy und lässt sich als App (PWA) installieren, wenn sie hinter HTTPS läuft.
@@ -71,7 +72,7 @@ Die `docker-compose.yml`:
 # To build the image from a clone of the repository: docker-compose.dev.yml.
 services:
   jellyfin-livestream-proxy:
-    image: ghcr.io/jamdevlab/jellyfin-livestream-proxy:latest   # or :1.0.0 (fixed) or :edge (newest build)
+    image: ghcr.io/jamdevlab/jellyfin-livestream-proxy:latest   # or :1.1.0 (fixed) or :edge (newest build)
     restart: unless-stopped
     user: "1000:1000"                    # owner of ./data (id -u, id -g)
     # Hardening: no root, no extra rights, read-only file system except /data and /tmp
@@ -107,8 +108,11 @@ Alle Einstellungen und Tipps zur Fehlersuche stehen in
 
 ## Twitch einrichten
 
-Live-Status, Titel, Namen und Logos kommen aus der Twitch-API. Ohne sie
-lassen sich die Kanäle trotzdem abspielen, zeigen aber keinen Status.
+Live-Status, Titel, Namen, Logos und Bilder kommen aus der Twitch-API. Der
+Proxy funktioniert auch ohne sie: Die Kanäle spielen, aber Playlist und
+Programm zeigen nur die Kanalnamen, Jellyfins Programm wird nicht automatisch
+aktualisiert, und ein offline Kanal meldet erst beim Öffnen einen Fehler.
+Details in [docs/CONFIGURATION.de.md](docs/CONFIGURATION.de.md#ohne-twitch-api).
 
 1. Die [Twitch-Entwicklerkonsole](https://dev.twitch.tv/console/apps) öffnen und anmelden.
 2. Register Your Application wählen. Beliebiger Name, `http://localhost` als

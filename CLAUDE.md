@@ -21,8 +21,10 @@ Profile: docker-service (JamDevLab playbook, `~/workspace/01-opensource-playbook
   - `fetch.py`: JSON over urllib; the transport is replaceable in tests.
   - `twitch.py`: Helix client (app access token, streams, users).
   - `jellyfin.py`: finds and starts the RefreshGuide task.
-  - `monitor.py`: poll loop, thread-safe state, `Snapshot` for readers.
-  - `guide.py`: M3U playlist and XMLTV guide (pure functions).
+  - `monitor.py`: poll loop, thread-safe state, `Snapshot` for readers. Channel
+    info and box art are extras: their errors only log, the live status stays.
+  - `guide.py`: M3U playlist and XMLTV guide (pure functions); `GENRES` maps
+    Twitch categories to Jellyfin's default category names.
   - `streaming.py`: one streamlink process per viewer, `--stdout` to the response.
   - `web.py`: standard library HTTP server, routes, web page HTML, the CSS
     (colour tokens in `:root` of `CSS`, the only place for design values),
