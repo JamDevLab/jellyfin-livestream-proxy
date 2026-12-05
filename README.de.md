@@ -130,6 +130,8 @@ Der Proxy nutzt nur ein App-Token. Er meldet sich nie bei einem Twitch-Konto an.
    einfügen (`http://<host>:5096/guide.xml`). Die Kanäle zuordnen, falls Jellyfin fragt.
 3. Für die automatische Programm-Aktualisierung unter Dashboard →
    API-Schlüssel einen Schlüssel anlegen und `JELLYFIN_URL` und `JELLYFIN_API_KEY` setzen.
+   Jellyfin liest das Programm höchstens einmal pro Stunde, ein neuer Kanal
+   kann also bis zu einer Stunde brauchen, bis er im Programm erscheint.
 4. Optional: im M3U-Tuner "Allow stream sharing" (Stream-Freigabe) einschalten, damit
    mehrere Geräte auf demselben Kanal einen gemeinsamen Stream von Twitch nutzen.
 

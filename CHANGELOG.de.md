@@ -8,6 +8,14 @@ folgen [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+### Neu
+
+- `JLP_PICTURE` wählt das Sendungsbild: Live-Vorschau (Standard), Kategoriebild, Kanallogo oder keins.
+
+### Geändert
+
+- Die Jellyfin-Programm-Aktualisierung läuft 65 Minuten nach einer Änderung noch einmal, weil Jellyfin ein geladenes Programm eine Stunde aufhebt, und in jedem Fall alle 6 Stunden. Neue Kanäle und Statuswechsel kommen so innerhalb von etwa einer Stunde ins Programm, und lange Streams laufen nicht mehr aus dem Programm.
+
 ## [1.1.1] - 2026-12-05
 
 ### Behoben

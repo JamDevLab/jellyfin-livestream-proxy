@@ -8,6 +8,14 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `JLP_PICTURE` chooses the programme picture: live preview (default), category picture, channel logo or none.
+
+### Changed
+
+- The Jellyfin guide refresh runs again 65 minutes after a change, because Jellyfin keeps a downloaded guide for one hour, and every 6 hours in any case. New channels and status changes now reach the guide within about an hour, and long streams no longer run out of guide.
+
 ## [1.1.1] - 2026-12-05
 
 ### Fixed
