@@ -32,6 +32,7 @@ Jellyfin at home and want to watch a few Twitch channels on the TV.
 - M3U playlist and XMLTV guide for Jellyfin, also usable in other IPTV players.
 - Live status in the channel name (🔴 live, ⚫ offline), stream title, category and channel logo.
 - Guide with the live preview image, the category picture and, for offline channels, the last title; Twitch categories such as Sports appear in Jellyfin's guide filters.
+- Planned streams from the channel's Twitch schedule show up in the guide for the next 7 days.
 - Jellyfin refreshes its guide automatically when a channel goes live or offline.
 - Web page in English and German to add, sort, import and export channels, with live status, viewers and a log.
 - Works on the phone and can be installed as an app (PWA) when it runs behind HTTPS.

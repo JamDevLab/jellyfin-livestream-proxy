@@ -8,6 +8,12 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Planned streams from the Twitch schedule appear in the guide for the next 7 days, with "Offline" in the gaps.
+- The Jellyfin card on the web page shows the next planned guide refresh.
+- The social preview uses the short name JLP.
+
 ## [1.2.0] - 2026-12-05
 
 ### Added

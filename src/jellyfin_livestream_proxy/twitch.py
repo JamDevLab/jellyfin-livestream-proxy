@@ -11,7 +11,8 @@ import threading
 import time
 import urllib.parse
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timedelta
+from typing import Any
 
 from .fetch import HttpError, Transport, urllib_transport
 
@@ -22,6 +23,7 @@ API_URL = "https://api.twitch.tv/helix"
 BATCH = 100  # Helix accepts up to 100 logins per request
 PREVIEW_SIZE = (1280, 720)   # live preview image in the guide
 BOX_ART_SIZE = (285, 380)    # category picture, Twitch's portrait format
+SEGMENT_LENGTH = timedelta(hours=2)  # for a planned stream without end time
 
 
 @dataclass(frozen=True)
@@ -47,6 +49,16 @@ class User:
 class ChannelInfo:
     """Title and category a channel set last; also known while it is offline."""
     login: str
+    title: str
+    game: str
+    game_id: str
+
+
+@dataclass(frozen=True)
+class Segment:
+    """A planned stream from the channel's Twitch schedule."""
+    start: datetime
+    end: datetime
     title: str
     game: str
     game_id: str
@@ -91,6 +103,10 @@ class TwitchClient:
             return self._token
 
     def _get(self, path: str, params: list[tuple[str, str]]) -> list[dict]:
+        return list(self._get_data(path, params) or [])
+
+    def _get_data(self, path: str, params: list[tuple[str, str]]) -> Any:
+        """The "data" field of a Helix answer: a list for most endpoints, an object for /schedule."""
         url = f"{API_URL}/{path}?{urllib.parse.urlencode(params)}"
         for attempt in (1, 2):
             headers = {"Client-ID": self._client_id,
@@ -101,7 +117,7 @@ class TwitchClient:
             if status != 200 or not isinstance(data, dict):
                 message = data.get("message") if isinstance(data, dict) else None
                 raise HttpError(status, f"Twitch API /{path}: {message or 'unexpected answer'}")
-            return list(data.get("data") or [])
+            return data.get("data")
         raise HttpError(401, "Twitch API: token rejected")
 
     def streams(self, logins: list[str]) -> dict[str, Stream]:
@@ -169,4 +185,34 @@ class TwitchClient:
                 gid = str(item.get("id") or "")
                 if gid and item.get("box_art_url"):
                     result[gid] = _sized(str(item["box_art_url"]), BOX_ART_SIZE)
+        return result
+
+    def schedule(self, user_id: str) -> list[Segment]:
+        """Planned streams of one channel (Helix has no batch call for this); empty without a schedule."""
+        try:
+            data = self._get_data("schedule", [("broadcaster_id", user_id), ("first", "25")])
+        except HttpError as exc:
+            if exc.status == 404:  # the channel has no schedule
+                return []
+            raise
+        data = data if isinstance(data, dict) else {}
+        vacation = data.get("vacation") or {}
+        try:
+            away = (_parse_time(vacation["start_time"]), _parse_time(vacation["end_time"]))
+        except (KeyError, TypeError, ValueError):
+            away = None
+        result = []
+        for item in data.get("segments") or []:
+            if item.get("canceled_until"):
+                continue
+            try:
+                start = _parse_time(item["start_time"])
+                end = _parse_time(item["end_time"]) if item.get("end_time") else start + SEGMENT_LENGTH
+            except (KeyError, TypeError, ValueError):
+                continue
+            if away and start < away[1] and end > away[0]:
+                continue  # the channel paused its schedule
+            category = item.get("category") or {}
+            result.append(Segment(start, end, str(item.get("title") or ""),
+                                  str(category.get("name") or ""), str(category.get("id") or "")))
         return result

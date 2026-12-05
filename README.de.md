@@ -33,6 +33,7 @@ Fernseher schauen möchten.
 - M3U-Playlist und XMLTV-Programm für Jellyfin, auch in anderen IPTV-Playern nutzbar.
 - Live-Status im Kanalnamen (🔴 live, ⚫ offline), Streamtitel, Kategorie und Kanallogo.
 - Programm mit Live-Vorschaubild, Kategorie-Bild und bei offline Kanälen dem letzten Titel; Twitch-Kategorien wie Sport erscheinen in Jellyfins Programmfiltern.
+- Geplante Streams aus dem Twitch-Sendeplan des Kanals stehen für die nächsten 7 Tage im Programm.
 - Jellyfin aktualisiert sein Programm automatisch, wenn ein Kanal live geht oder endet.
 - Webseite auf Deutsch und Englisch zum Hinzufügen, Sortieren, Importieren und Exportieren von Kanälen, mit Live-Status, Zuschauern und Log.
 - Funktioniert auf dem Handy und lässt sich als App (PWA) installieren, wenn sie hinter HTTPS läuft.

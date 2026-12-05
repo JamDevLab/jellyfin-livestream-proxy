@@ -6,7 +6,7 @@ from jellyfin_livestream_proxy.fetch import HttpError
 from jellyfin_livestream_proxy.jellyfin import JellyfinClient
 from jellyfin_livestream_proxy.twitch import TwitchClient
 
-from support import FakeTransport, stream_info, twitch_transport
+from support import FakeTransport, segment, stream_info, twitch_transport
 
 
 class TwitchTest(unittest.TestCase):
@@ -38,6 +38,19 @@ class TwitchTest(unittest.TestCase):
         fake.route("POST", "/oauth2/token", lambda q, h: (200, {"access_token": next(tokens)}))
         self.assertIn("a", TwitchClient("id", "s", fake).streams(["a"]))
         self.assertEqual(sum(1 for c in fake.calls if c[0] == "POST"), 2)
+
+    def test_schedule(self):
+        fake = twitch_transport(schedules={"a": {
+            "segments": [segment("2026-12-06T18:00:00Z", "2026-12-06T20:00:00Z", "Launch"),
+                         segment("2026-12-07T18:00:00Z", game=""),  # no end time, no category
+                         segment("2026-12-08T18:00:00Z", "2026-12-08T20:00:00Z", canceled=True),
+                         segment("2026-12-10T18:00:00Z", "2026-12-10T20:00:00Z")],
+            "vacation": {"start_time": "2026-12-09T00:00:00Z", "end_time": "2026-12-11T00:00:00Z"}}})
+        client = TwitchClient("id", "s", fake)
+        segs = client.schedule("id-a")
+        self.assertEqual([(s.title, s.game, s.start.day, s.end.hour) for s in segs],
+                         [("Launch", "Chess", 6, 20), ("Planned", "", 7, 20)])
+        self.assertEqual(client.schedule("id-b"), [])  # 404: no schedule
 
     def test_login_failure(self):
         fake = FakeTransport()

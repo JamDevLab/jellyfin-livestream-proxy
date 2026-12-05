@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
+from functools import partial
 from xml.etree import ElementTree as ET
 
 from .monitor import Snapshot
@@ -88,12 +89,17 @@ def _programme(tv: ET.Element, channel: str, start: datetime, stop: datetime, ti
         ET.SubElement(prog, "live")
 
 
+SCHEDULE_AHEAD = timedelta(days=7)  # planned streams further ahead are left out
+
+
 def xmltv(snapshot: Snapshot, *, now: datetime | None = None, picture: str = "preview") -> bytes:
     """Programmes cover the next 12 hours, so the guide is never empty.
 
     A live channel shows the stream title from the stream start, with the live
     preview as picture. An offline channel shows "Offline" from the start of
     the current hour, with its last title and category when Twitch knows them.
+    Planned streams from the Twitch schedule follow for the next 7 days, with
+    "Offline" in the gaps.
     After every status change the guide is rebuilt and Jellyfin reads it again.
     """
     now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
@@ -110,21 +116,37 @@ def xmltv(snapshot: Snapshot, *, now: datetime | None = None, picture: str = "pr
     for login in snapshot.channels:
         name = snapshot.display_name(login)
         stream = snapshot.live.get(login)
+        if not snapshot.known:
+            _programme(tv, login, hour, until, name, f"Twitch channel of {name}.")
+            continue
+        last = snapshot.info.get(login)
+        offline_desc = f"{name} is not streaming right now."
+        if last and last.title:
+            offline_desc += f" Last stream: {last.title}" + (f" ({last.game})." if last.game else ".")
+        # offline(start, stop); only the Twitch category, so an offline channel is not listed under Sports
+        offline = partial(_programme, tv, login, title="Offline", desc=offline_desc,
+                          cats=[last.game] if last and last.game else [], icon=snapshot.picture(login, picture))
+
+        free = hour  # the guide is filled up to here
         if stream:
             start = min(stream.started_at.astimezone(timezone.utc), hour)
             desc = f"{name} plays {stream.game}." if stream.game else f"Live stream of {name}."
             _programme(tv, login, start, until, stream.title or f"{name} is live",
                        desc, categories(stream.game), snapshot.picture(login, picture), live=True,
                        wide=picture == "preview" and bool(stream.thumbnail))
-        elif snapshot.known:
-            desc = f"{name} is not streaming right now."
-            last = snapshot.info.get(login)
-            if last and last.title:
-                desc += f" Last stream: {last.title}" + (f" ({last.game})." if last.game else ".")
-            # only the Twitch category: an offline channel should not show up under Sports
-            _programme(tv, login, hour, until, "Offline", desc,
-                       [last.game] if last and last.game else [], snapshot.picture(login, picture))
-        else:
-            _programme(tv, login, hour, until, name, f"Twitch channel of {name}.")
+            free = until
+        for seg in snapshot.schedule.get(login, []):
+            start, stop = max(seg.start.astimezone(timezone.utc), free), seg.end.astimezone(timezone.utc)
+            if stop <= start or start >= hour + SCHEDULE_AHEAD:
+                continue  # over, overlaps the live stream, or too far ahead
+            if start > free:
+                offline(free, start)
+            desc = f"Planned stream of {name}" + (f": {seg.game}." if seg.game else ".")
+            pic = {"logo": snapshot.image(login), "none": ""}.get(picture, snapshot.box_art.get(seg.game_id, ""))
+            _programme(tv, login, start, stop, seg.title or f"{name} (planned)", desc,
+                       categories(seg.game), pic)
+            free = stop
+        if free < until:
+            offline(free, until)
     ET.indent(tv)
     return b'<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(tv, encoding="unicode").encode("utf-8") + b"\n"

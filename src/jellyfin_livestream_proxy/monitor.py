@@ -7,16 +7,17 @@ import logging
 import threading
 import time
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from .channels import ChannelStore
 from .fetch import HttpError
 from .jellyfin import JellyfinClient
-from .twitch import ChannelInfo, Stream, TwitchClient, User
+from .twitch import ChannelInfo, Segment, Stream, TwitchClient, User
 
 log = logging.getLogger(__name__)
 
 USER_CACHE_SECONDS = 24 * 3600
+SCHEDULE_CACHE_SECONDS = 3600  # one request per channel, so not on every poll
 # Jellyfin keeps a downloaded XMLTV guide for one hour and serves that copy to every refresh in
 # between. One more refresh after the hour brings the newest changes in.
 FOLLOW_UP_SECONDS = 65 * 60
@@ -38,6 +39,8 @@ class Snapshot:
     watching: dict[str, int] = field(default_factory=dict)
     info: dict[str, ChannelInfo] = field(default_factory=dict)   # last title and category
     box_art: dict[str, str] = field(default_factory=dict)        # game id -> picture
+    schedule: dict[str, list[Segment]] = field(default_factory=dict)  # planned streams
+    jellyfin_next: datetime | None = None                        # next planned guide refresh
 
     def display_name(self, login: str) -> str:
         user = self.users.get(login)
@@ -80,6 +83,8 @@ class Monitor:
         self._users_time: dict[str, float] = {}
         self._info: dict[str, ChannelInfo] = {}
         self._box_art: dict[str, str] = {}
+        self._schedule: dict[str, list[Segment]] = {}
+        self._schedule_time: dict[str, float] = {}
         self._known = False
         self._last_poll: datetime | None = None
         self._twitch_error = ""
@@ -111,6 +116,10 @@ class Monitor:
                 watching=dict(self._watching),
                 info={k: v for k, v in self._info.items() if k in channels},
                 box_art=dict(self._box_art),
+                schedule={k: v for k, v in self._schedule.items() if k in channels},
+                jellyfin_next=self._jellyfin_last + timedelta(
+                    seconds=FOLLOW_UP_SECONDS if self._follow_up else REGULAR_SECONDS)
+                if self._jellyfin_last and self.jellyfin else None,
             )
 
     def is_offline(self, login: str) -> bool:
@@ -215,12 +224,17 @@ class Monitor:
 
     def _update_details(self, channels: list[str], live: dict[str, Stream]) -> None:
         """Last title and category pictures; extras, so an error here only logs a warning."""
+        now = time.monotonic()
         with self._lock:
-            ids = [self._users[c].id for c in channels if c in self._users and self._users[c].id]
+            ids = {c: self._users[c].id for c in channels if c in self._users and self._users[c].id}
             known_games = set(self._box_art)
+            due = [c for c in ids if now - self._schedule_time.get(c, -SCHEDULE_CACHE_SECONDS)
+                   >= SCHEDULE_CACHE_SECONDS]
         try:
-            info = self.twitch.channel_info(ids) if ids else {}
-            games = {i.game_id for i in info.values()} | {s.game_id for s in live.values()}
+            info = self.twitch.channel_info(list(ids.values())) if ids else {}
+            schedule = {c: self.twitch.schedule(ids[c]) for c in due}
+            games = ({i.game_id for i in info.values()} | {s.game_id for s in live.values()}
+                     | {seg.game_id for segs in schedule.values() for seg in segs})
             missing = sorted(g for g in games - known_games if g)
             art = dict.fromkeys(missing, "")  # remember categories without a picture too
             art.update(self.twitch.box_art(missing) if missing else {})
@@ -230,6 +244,8 @@ class Monitor:
         with self._lock:
             self._info.update(info)
             self._box_art.update(art)
+            self._schedule.update(schedule)
+            self._schedule_time.update(dict.fromkeys(schedule, now))
 
     # --- loop ---------------------------------------------------------------
 

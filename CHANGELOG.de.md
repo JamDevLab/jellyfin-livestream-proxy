@@ -8,6 +8,12 @@ folgen [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+### Neu
+
+- Geplante Streams aus dem Twitch-Sendeplan stehen für die nächsten 7 Tage im Programm, dazwischen "Offline".
+- Die Jellyfin-Karte auf der Webseite zeigt die nächste geplante Programm-Aktualisierung.
+- Das Social-Preview-Bild nutzt die Kurzform JLP.
+
 ## [1.2.0] - 2026-12-05
 
 ### Neu
