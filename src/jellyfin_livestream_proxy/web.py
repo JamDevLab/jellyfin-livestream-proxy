@@ -612,7 +612,8 @@ td.now small, .who small { display:block; color:var(--muted); font-size:.82rem; 
 td.now { overflow-wrap:anywhere; }
 td.tools { white-space:nowrap; text-align:right; }
 td.tools form { display:inline; }
-.who { display:flex; align-items:center; gap:10px; min-width:0; overflow-wrap:anywhere; }
+/* break-word, not anywhere: the name column keeps the width of the longest name. */
+.who { display:flex; align-items:center; gap:10px; min-width:0; overflow-wrap:break-word; }
 .avatar { width:36px; height:36px; border-radius:50%; background:var(--soft); border:1px solid var(--line);
            flex:none; display:inline-block; }
 .pill { display:inline-block; padding:1px 10px; border-radius:99px; font-size:.85rem; font-weight:600;

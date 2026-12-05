@@ -8,6 +8,11 @@ folgen [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+### Behoben
+
+- Das Programm gibt jedes Bild zusätzlich als `still`-Bild aus (die Live-Vorschau auch als `backdrop`), damit Jellyfins Reiter „Programme“ es zeigt.
+- Kanalnamen auf der Webseite brechen nicht mehr in mehrere Zeilen um.
+
 ## [1.1.0] - 2026-12-05
 
 ### Neu

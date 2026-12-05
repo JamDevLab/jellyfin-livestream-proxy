@@ -8,6 +8,11 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- The guide also gives each picture as a `still` image (and the live preview as `backdrop`), so Jellyfin's Programs tab shows it.
+- Channel names on the web page no longer wrap into several lines.
+
 ## [1.1.0] - 2026-12-05
 
 ### Added
