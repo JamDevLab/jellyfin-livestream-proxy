@@ -30,6 +30,17 @@ werden.
   und arm64, veröffentlicht bei Versions-Tags.
 - Tests, CI, Dependabot (wöchentlich für streamlink), Issue-Vorlagen und
   deutsche Dokumentation.
+- Die Webseite gibt es auf Deutsch und Englisch (Browsersprache oder
+  Umschalter im Menü), sie funktioniert auf dem Handy ohne seitliches
+  Scrollen und lässt sich hinter HTTPS als App (PWA) installieren.
+- Kanalliste importieren (eingefügt oder als Textdatei) und als
+  `channels.txt` herunterladen.
+- Compose-Dateien mit schreibgeschütztem, gehärtetem Container; die CI prüft
+  das Image mit denselben Einstellungen. Release-Workflow mit Notizen aus dem
+  Changelog, Image-Tag für die Hauptversion, SBOM und Provenance.
+- Screenshots, Icons und Social Preview werden per Skript in `tools/`
+  erzeugt; Verhaltenskodex, Beitragsvereinbarung und Hinweise zu fremden
+  Komponenten.
 
 ### Geändert
 
