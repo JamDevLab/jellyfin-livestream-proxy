@@ -153,6 +153,8 @@ class GuideTest(unittest.TestCase):
         self.assertEqual(nasa.findtext("title"), 'Say "hi"\nnow')
         self.assertEqual([c.text for c in nasa.iter("category")], ["Sports", "Sports"])
         self.assertTrue(nasa.find("icon").get("src").startswith("https://img/live-1280x720.jpg?t="))
+        images = {i.get("type"): i.text for i in nasa.iter("image")}
+        self.assertEqual(images, {"still": nasa.find("icon").get("src"), "backdrop": nasa.find("icon").get("src")})
         self.assertIsNotNone(nasa.find("live"))
         offline = progs["twitchgaming"]
         self.assertEqual(offline.findtext("title"), "Offline")
@@ -160,12 +162,15 @@ class GuideTest(unittest.TestCase):
         self.assertIn("Last stream: Last time (Science & Technology).", offline.findtext("desc"))
         self.assertEqual([c.text for c in offline.iter("category")], ["Science & Technology"])
         self.assertEqual(offline.find("icon").get("src"), "https://box/285x380.jpg")
+        self.assertEqual([(i.get("type"), i.text) for i in offline.iter("image")],
+                         [("still", "https://box/285x380.jpg")])
 
     def test_without_twitch_api(self):
         root = ET.fromstring(guide.xmltv(self.snapshot(known=False), now=NOW))
         prog = next(root.iter("programme"))
         self.assertEqual(prog.findtext("title"), "nasa")
         self.assertIsNone(prog.find("icon"))
+        self.assertIsNone(prog.find("image"))
         self.assertIsNone(prog.find("category"))
 
     def test_categories(self):

@@ -78,7 +78,11 @@ def _programme(tv: ET.Element, channel: str, start: datetime, stop: datetime, ti
     for category in cats or []:
         ET.SubElement(prog, "category").text = category
     if icon:
+        # Jellyfin: <icon> is the Primary image, "still" the Thumb that its Programs tab shows.
         ET.SubElement(prog, "icon", src=icon)
+        ET.SubElement(prog, "image", type="still").text = icon
+        if live:  # the live preview is landscape, so it also fits as backdrop
+            ET.SubElement(prog, "image", type="backdrop").text = icon
     if live:
         ET.SubElement(prog, "live")
 
