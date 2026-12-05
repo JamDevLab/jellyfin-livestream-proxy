@@ -32,12 +32,15 @@ class FakeTransport:
 
 def twitch_transport(live: dict[str, dict] | None = None, users: dict[str, dict] | None = None,
                      token: str = "token-1", channels: dict[str, dict] | None = None,
-                     games: dict[str, str] | None = None) -> FakeTransport:
-    """Users get the id "id-<login>"; ``channels`` (by login) and ``games`` (id -> box art URL)."""
+                     games: dict[str, str] | None = None,
+                     schedules: dict[str, dict] | None = None) -> FakeTransport:
+    """Users get the id "id-<login>"; ``channels`` (by login), ``games`` (id -> box art URL) and
+    ``schedules`` (login -> the "data" object of /helix/schedule; other channels answer 404)."""
     live = {} if live is None else live   # keep the caller's dict, tests change it
     users = {} if users is None else users
     channels = {} if channels is None else channels
     games = {} if games is None else games
+    schedules = {} if schedules is None else schedules
     fake = FakeTransport()
     fake.route("POST", "/oauth2/token", (200, {"access_token": token, "expires_in": 3600}))
 
@@ -59,6 +62,13 @@ def twitch_transport(live: dict[str, dict] | None = None, users: dict[str, dict]
         ids = query.get("id", [])
         return 200, {"data": [{"id": i, "box_art_url": games[i]} for i in ids if i in games]}
 
+    def get_schedule(query, headers):
+        login = query["broadcaster_id"][0].removeprefix("id-")
+        if login not in schedules:
+            return 404, {"message": "segments were either all canceled or not found"}
+        return 200, {"data": schedules[login]}
+
+    fake.route("GET", "/helix/schedule", get_schedule)
     fake.route("GET", "/helix/streams", streams)
     fake.route("GET", "/helix/users", get_users)
     fake.route("GET", "/helix/channels", get_channels)
@@ -74,3 +84,8 @@ def stream_info(title="Hello", game="Chess", started="2026-12-05T18:00:00Z", vie
 
 def channel_info(title="Last time", game="Science & Technology", game_id="509670") -> dict:
     return {"title": title, "game_name": game, "game_id": game_id}
+
+
+def segment(start, end="", title="Planned", game="Chess", game_id="743", canceled=False) -> dict:
+    return {"start_time": start, "end_time": end or None, "title": title, "canceled_until": end if canceled else None,
+            "category": {"id": game_id, "name": game} if game else None}

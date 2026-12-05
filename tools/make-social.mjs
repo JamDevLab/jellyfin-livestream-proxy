@@ -11,9 +11,10 @@ import { fileURLToPath } from 'node:url';
 
 // ---- Edit this block per project ------------------------------------------------------------
 const CONFIG = {
-  name: 'jellyfin-livestream-proxy',
+  name: 'JLP',
   tag: 'Twitch channels as Live TV in Jellyfin',  // same text as in the README header
-  sub: [],  // the long name takes three lines, no room for a subline
+  sub: ['jellyfin-livestream-proxy'],  // the repo name; the title is its short form
+  nameBesideIcon: true,  // short names (up to about 6 letters) fit right of the icon
   foot: ['AGPL-3.0', 'Self-hosted', 'Docker'],  // shown after "Open source ·"
   icon: 'src/jellyfin_livestream_proxy/assets/favicon.svg',
   colors: { bg: '#121019', glow: '#2c2443', text: '#e7e4f0', accent: '#B49BEA', muted: '#a39db6', frame: '#302b40' },
@@ -88,6 +89,9 @@ body{font-family:"Noto Sans","DejaVu Sans",sans-serif;color:${c.text};position:r
 .left{position:absolute;left:64px;top:40px;bottom:40px;width:560px;display:flex;flex-direction:column;justify-content:center}
 .icon{width:140px;height:140px;border-radius:32px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 h1{font-size:80px;font-weight:800;letter-spacing:-2px;line-height:1;margin-top:36px}
+.head{display:flex;align-items:center;gap:36px}
+.head h1{font-size:120px;margin-top:0}
+.head + .tag{margin-top:28px}
 .tag{font-size:38px;font-weight:600;color:${c.accent};margin-top:16px;line-height:1.2}
 .sub{font-size:23px;line-height:1.45;color:${c.muted};margin-top:22px;max-width:540px}
 .foot{position:absolute;left:64px;bottom:40px;font-size:19px;color:${c.muted};letter-spacing:.3px}
@@ -113,8 +117,8 @@ pre b{color:${c.accent};font-weight:700}
 .chips span{font-size:20px;padding:8px 18px;border-radius:999px;border:1px solid ${c.frame};background:rgba(255,255,255,.05)}
 </style></head><body>
 <div class="left">
-  <img class="icon" src="${dataUri(CONFIG.icon)}">
-  <h1>${esc(CONFIG.name)}</h1>
+  <div class="${CONFIG.nameBesideIcon ? 'head' : ''}"><img class="icon" src="${dataUri(CONFIG.icon)}">
+  <h1>${esc(CONFIG.name)}</h1></div>
   <div class="tag">${esc(CONFIG.tag)}</div>
   <div class="sub">${CONFIG.sub.map(esc).join('<br>')}</div>
 </div>

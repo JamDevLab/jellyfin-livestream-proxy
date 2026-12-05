@@ -39,7 +39,7 @@ trotzdem Playlist, Programm und Streams. Dann fehlt:
 
 - der Live-Status in den Kanalnamen und auf der Webseite (dort als unbekannt)
 - Streamtitel, Kategorien, Zuschauerzahlen, Kanallogos und Anzeigenamen
-- das Live-Vorschaubild, die Kategorie-Bilder und der letzte Titel offline
+- das Live-Vorschaubild, die Kategorie-Bilder, der letzte Titel offline und die geplanten Streams
 - die automatische Programm-Aktualisierung in Jellyfin, weil der Proxy keine
   Änderung bemerkt
 - die Offline-Prüfung: ein offline Kanal startet streamlink, das dann
@@ -71,6 +71,13 @@ Programm steht, in der Kanalliste erscheint er sofort. Das Programm reicht 12
 Stunden in die Zukunft; das Ende einer Live-Sendung ist diese Grenze, weil
 Twitch nicht weiß, wann ein Stream endet.
 
+Geplante Streams kommen aus dem Twitch-Sendeplan jedes Kanals (Creator
+Dashboard → Einstellungen → Stream → Zeitplan) und werden einmal pro Stunde
+gelesen. Das Programm zeigt sie für die nächsten 7 Tage mit Titel und
+Kategorie, dazwischen steht "Offline". Ein Kanal ohne Sendeplan hat nur
+"Offline". Die Webseite zeigt auf der Jellyfin-Karte die nächste geplante
+Aktualisierung.
+
 Die Live-Vorschau ist das Bild, das Twitch hatte, als Jellyfin das Programm
 zuletzt gelesen hat. Sie ist also höchstens etwa 6 Stunden alt.
 
@@ -78,7 +85,7 @@ zuletzt gelesen hat. Sie ist also höchstens etwa 6 Stunden alt.
 
 | Tag | Bedeutung |
 |-----|-----------|
-| `latest`, `1`, `1.2`, `1.2.0` | Releases (Versions-Tags). |
+| `latest`, `1`, `1.3`, `1.3.0` | Releases (Versions-Tags). |
 | `edge` | Neuester Stand des main-Branches. Bekommt streamlink-Updates zuerst, etwa wenn Twitch seinen Player geändert hat und das letzte Release nicht mehr geht, ist aber nicht von Hand getestet. |
 
 ## Fehlersuche

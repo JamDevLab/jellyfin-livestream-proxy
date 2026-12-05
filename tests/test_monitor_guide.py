@@ -12,16 +12,16 @@ from jellyfin_livestream_proxy.jellyfin import JellyfinClient
 from jellyfin_livestream_proxy.monitor import Monitor
 from jellyfin_livestream_proxy.twitch import TwitchClient
 
-from support import FakeTransport, channel_info, stream_info, twitch_transport
+from support import FakeTransport, channel_info, segment, stream_info, twitch_transport
 
 NOW = datetime(2026, 12, 5, 19, 30, tzinfo=timezone.utc)
 
 
-def make(live=None, users=None, jellyfin=True, channels=None, games=None):
+def make(live=None, users=None, jellyfin=True, channels=None, games=None, schedules=None):
     store = ChannelStore(Path(tempfile.mkdtemp()) / "channels.txt")
     for name in ("nasa", "twitchgaming"):
         store.add(name)
-    tw = twitch_transport(live=live, users=users, channels=channels, games=games)
+    tw = twitch_transport(live=live, users=users, channels=channels, games=games, schedules=schedules)
     jf = FakeTransport()
     jf.route("GET", "/ScheduledTasks", (200, [{"Key": "RefreshGuide", "Id": "t"}]))
     jf.route("POST", "/ScheduledTasks/Running/t", (204, None))
@@ -84,6 +84,8 @@ class MonitorTest(unittest.TestCase):
         clock = [0.0]
         monitor._clock = lambda: clock[0]
         monitor.poll()  # start: refresh, then one follow-up after Jellyfin's guide cache expired
+        snap = monitor.snapshot()
+        self.assertEqual((snap.jellyfin_next - snap.jellyfin_last).total_seconds(), monitor_mod.FOLLOW_UP_SECONDS)
         clock[0] = monitor_mod.FOLLOW_UP_SECONDS - 1
         monitor.poll()
         self.assertEqual(refreshes(jf), 1)
@@ -121,6 +123,17 @@ class DetailsTest(unittest.TestCase):
         self.assertRegex(snap.picture("nasa"), r"^https://img/live-1280x720\.jpg\?t=\d+$")
         monitor.poll()  # known categories are not asked again
         self.assertEqual(sum(1 for c in tw.calls if "/helix/games" in c[1]), 1)
+
+    def test_schedule_cached(self):
+        monitor, tw, _ = make(users=self.USERS, jellyfin=False, games={"743": "https://box/{width}x{height}.jpg"},
+                              schedules={"nasa": {"segments": [segment("2026-12-06T18:00:00Z")]}})
+        monitor.poll()
+        monitor.poll()
+        snap = monitor.snapshot()
+        self.assertEqual([s.title for s in snap.schedule["nasa"]], ["Planned"])
+        self.assertEqual(snap.schedule["twitchgaming"], [])
+        self.assertEqual(sum(1 for c in tw.calls if "/helix/schedule" in c[1]), 2)  # once per channel
+        self.assertEqual(snap.box_art["743"], "https://box/285x380.jpg")  # category of the plan
 
     def test_details_error_keeps_status(self):
         monitor, tw, _ = make(live={"nasa": stream_info()}, users=self.USERS, jellyfin=False)
@@ -194,6 +207,30 @@ class GuideTest(unittest.TestCase):
                 self.assertEqual([i.text for i in progs["nasa"].iter("image")], [nasa] if nasa else [])
                 self.assertEqual([i.text for i in progs["twitchgaming"].iter("image")],
                                  [offline] if offline else [])
+
+    def test_planned_streams(self):
+        monitor, _, _ = make(live={"nasa": stream_info()},
+                             users={"nasa": {"display_name": "NASA"}, "twitchgaming": {"display_name": "TG"}},
+                             schedules={
+                                 "twitchgaming": {"segments": [
+                                     segment("2026-12-05T21:30:00Z", "2026-12-05T23:30:00Z", "Showcase", "Sports"),
+                                     segment("2026-12-20T18:00:00Z", "2026-12-20T20:00:00Z", "Too far")]},
+                                 "nasa": {"segments": [
+                                     segment("2026-12-05T20:00:00Z", "2026-12-05T22:00:00Z", "During live"),
+                                     segment("2026-12-06T09:00:00Z", "2026-12-06T10:00:00Z", "Tomorrow")]}},
+                             jellyfin=False)
+        monitor.poll()
+        root = ET.fromstring(guide.xmltv(monitor.snapshot(), now=NOW))
+
+        def plan(channel):
+            return [(p.get("start")[8:12], p.get("stop")[8:12], p.findtext("title"))
+                    for p in root.iter("programme") if p.get("channel") == channel]
+        self.assertEqual(plan("twitchgaming"), [("1900", "2130", "Offline"), ("2130", "2330", "Showcase"),
+                                                ("2330", "0700", "Offline")])
+        self.assertEqual(plan("nasa"), [("1800", "0700", "Hello"), ("0700", "0900", "Offline"),
+                                        ("0900", "1000", "Tomorrow")])
+        showcase = [p for p in root.iter("programme") if p.findtext("title") == "Showcase"][0]
+        self.assertEqual([c.text for c in showcase.iter("category")], ["Sports", "Sports"])
 
     def test_without_twitch_api(self):
         root = ET.fromstring(guide.xmltv(self.snapshot(known=False), now=NOW))

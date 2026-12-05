@@ -38,7 +38,7 @@ serves the playlist, the guide and the streams. What is missing then:
 
 - live status in the channel names and on the web page (shown as unknown)
 - stream titles, categories, viewer numbers, channel logos and display names
-- the live preview, the category pictures and the last title of offline channels
+- the live preview, the category pictures, the last title of offline channels and the planned streams
 - the automatic guide refresh in Jellyfin, since the proxy notices no change
 - the offline check: an offline channel starts streamlink, which then reports
   "No playable streams found"
@@ -67,6 +67,12 @@ while the channel list shows it at once. The guide covers the next 12 hours;
 the end time of a live programme is that horizon, since Twitch does not know
 when a stream ends.
 
+Planned streams come from the Twitch schedule of each channel (Creator
+Dashboard → Settings → Stream → Schedule) and are read once an hour. The
+guide shows them for the next 7 days with their title and category, and
+"Offline" in the gaps. A channel without a schedule only has "Offline". The
+web page shows the next planned refresh on the Jellyfin card.
+
 The live preview is the picture Twitch had when Jellyfin last read the guide,
 so it is at most about 6 hours old.
 
@@ -74,7 +80,7 @@ so it is at most about 6 hours old.
 
 | Tag | Meaning |
 |-----|---------|
-| `latest`, `1`, `1.2`, `1.2.0` | Releases (version tags). |
+| `latest`, `1`, `1.3`, `1.3.0` | Releases (version tags). |
 | `edge` | Newest build of the main branch. It gets streamlink updates first, for example when Twitch changed its player and the last release stopped working, but it is not tested by hand. |
 
 ## Troubleshooting

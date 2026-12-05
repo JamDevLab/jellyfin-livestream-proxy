@@ -8,6 +8,14 @@ folgen [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-05
+
+### Neu
+
+- Geplante Streams aus dem Twitch-Sendeplan stehen für die nächsten 7 Tage im Programm, dazwischen "Offline".
+- Die Jellyfin-Karte auf der Webseite zeigt die nächste geplante Programm-Aktualisierung.
+- Das Social-Preview-Bild nutzt die Kurzform JLP.
+
 ## [1.2.0] - 2026-12-05
 
 ### Neu
@@ -108,7 +116,8 @@ werden.
 - Das Programm löscht und schreibt nicht mehr bei jeder Anfrage eine gemeinsame
   Datei neu.
 
-[Unreleased]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.0.0...v1.1.0

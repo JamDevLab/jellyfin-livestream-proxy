@@ -412,6 +412,8 @@ class Handler(BaseHTTPRequestHandler):
             jelly = state("bad", "error", esc(snap.jellyfin_error))
         else:
             jelly = state("ok", "ok", t("last.refresh", t=fmt_time(snap.jellyfin_last)))
+            if snap.jellyfin_next:
+                jelly += f'<small>{t("next.refresh", t=snap.jellyfin_next.astimezone().strftime("%H:%M"))}</small>'
         cards = (f'<div class="cards"><div><small>{t("card.channels")}</small><b>{len(snap.channels)}</b></div>'
                  f'<div><small>{t("card.live")}</small><b>{len(snap.live)}</b></div>'
                  f'<div><small>{t("card.twitch")}</small>{twitch}</div>'
