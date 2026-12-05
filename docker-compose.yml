@@ -8,6 +8,11 @@ services:
     image: ghcr.io/jamdevlab/jellyfin-twitch-proxy:latest   # or a fixed version, e.g. :1.0.0
     restart: unless-stopped
     user: "1000:1000"                    # owner of ./data (id -u, id -g)
+    # Hardening: no root, no extra rights, read-only file system except /data and /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs: [/tmp]
     ports:
       - "5096:5000"                      # web page, playlist, guide and streams
     environment:

@@ -1,0 +1,2 @@
+# Only for development and CI: the linter.
+ruff==0.17.6

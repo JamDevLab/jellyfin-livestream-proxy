@@ -14,6 +14,8 @@ COPY src/ /app/src/
 
 ENV PYTHONPATH=/app/src \
     PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    XDG_CACHE_HOME=/tmp/cache \
     JTP_DATA=/data \
     JTP_BIND=0.0.0.0 \
     JTP_PORT=5000
