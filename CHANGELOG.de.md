@@ -1,0 +1,82 @@
+# Changelog
+
+[English](CHANGELOG.md) · **Deutsch**
+
+Alle wichtigen Änderungen stehen hier. Das Format folgt
+[Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die Versionsnummern
+folgen [Semantic Versioning](https://semver.org/lang/de/).
+
+## [Unreleased]
+
+## [1.0.0] - 2026-12-05
+
+Eine Neufassung. Die Playlist- und Programm-URLs von Version 0.x und die alten
+Variablennamen funktionieren weiter, Jellyfin muss also nicht neu eingerichtet
+werden.
+
+### Neu
+
+- Live-Status in den Kanalnamen (🔴 live, ⚫ offline), Streamtitel, Spiel und
+  Zuschauerzahl im Programm und auf der Webseite.
+- Neue Webseite mit Live-Status, Zuschauern, Kanalreihenfolge, Log-Seite und
+  Kopier-Knöpfen für die Jellyfin-URLs. Kanäle lassen sich per Name, `@name`
+  oder twitch.tv-Link hinzufügen.
+- Optionales Passwort für die Webseite (`JLP_WEB_PASSWORD`) und optionaler
+  Token für Playlist, Programm und Streams (`JLP_ACCESS_TOKEN`).
+- Einstellungen für Qualität, zusätzliche streamlink-Optionen, Abfrageintervall,
+  Basis-URL und den Aktualisieren-Kanal; Geheimnisse können aus `*_FILE`-Dateien
+  kommen.
+- Befehle `check` und `health`, ein Docker-Healthcheck und ein Image für amd64
+  und arm64, veröffentlicht bei Versions-Tags.
+- Tests, CI, Dependabot (wöchentlich für streamlink), Issue-Vorlagen und
+  deutsche Dokumentation.
+- Die Webseite gibt es auf Deutsch und Englisch (Browsersprache oder
+  Umschalter im Menü), sie funktioniert auf dem Handy ohne seitliches
+  Scrollen und lässt sich hinter HTTPS als App (PWA) installieren.
+- Kanalliste importieren (eingefügt oder als Textdatei) und als
+  `channels.txt` herunterladen.
+- Compose-Dateien mit schreibgeschütztem, gehärtetem Container; die CI prüft
+  das Image mit denselben Einstellungen. Release-Workflow mit Notizen aus dem
+  Changelog, Image-Tag für die Hauptversion, SBOM und Provenance.
+- Image-Tag `edge`, gebaut bei jedem Push auf main, damit ein streamlink-Update
+  vor dem nächsten Release bei den Nutzern ankommt.
+- Screenshots, Icons und Social Preview werden per Skript in `tools/`
+  erzeugt; Verhaltenskodex, Beitragsvereinbarung und Hinweise zu fremden
+  Komponenten.
+
+### Geändert
+
+- Umbenannt von jellyfin-twitch-proxy in jellyfin-livestream-proxy (Repository,
+  Docker-Image `ghcr.io/jamdevlab/jellyfin-livestream-proxy`, Python-Paket),
+  weil Twitch andere Projekte bittet, seinen Namen nicht zu verwenden.
+  Einstellungen nutzen das Präfix `JLP_`.
+
+- Alle Streams laufen über den Web-Port. streamlink schreibt in die
+  HTTP-Antwort, die Ports 8888 bis 8892 und die Weiterleitung fallen weg, und
+  der Proxy funktioniert auch hinter einem Reverse Proxy.
+- Jeder Zuschauer bekommt einen eigenen streamlink-Prozess, der endet, wenn die
+  Wiedergabe endet. Vorher liefen die Prozesse bis zum Stopp des Containers.
+- Die Programm-Aktualisierung in Jellyfin sucht die Aufgabe „Refresh Guide“ über
+  ihren Schlüssel und schickt den API-Key im Header `Authorization` statt im
+  alten Header `X-Emby-Token`.
+- Die Kanalliste liegt in `/data/channels.txt`; dort ein Volume einhängen.
+- Der Container läuft als Nicht-root-Benutzer; das Basis-Image Python 3.14 ist
+  per Digest gepinnt.
+- Nur noch Standardbibliothek und streamlink; Flask, requests, python-dotenv und
+  pytz werden nicht mehr gebraucht.
+- Lizenz von GPL-3.0 auf AGPL-3.0-or-later geändert, wie bei den anderen
+  JamDevLab-Projekten.
+
+### Behoben
+
+- Das Öffnen eines Streams stürzte ab, weil die Portnummer zu einem Text addiert
+  wurde.
+- Aktuelle streamlink-Versionen kennen die Option `--twitch-disable-ads` nicht
+  mehr, deshalb startete streamlink nicht.
+- Kanalnamen werden geprüft und sind damit sicher in URLs, Playlist, Programm
+  und auf der streamlink-Kommandozeile.
+- Das Programm löscht und schreibt nicht mehr bei jeder Anfrage eine gemeinsame
+  Datei neu.
+
+[Unreleased]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/JamDevLab/jellyfin-livestream-proxy/releases/tag/v1.0.0

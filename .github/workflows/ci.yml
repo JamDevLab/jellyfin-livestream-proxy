@@ -1,0 +1,52 @@
+name: CI
+
+# Tests, lint and a Docker build with a smoke test. Also called by docker.yml
+# and release.yml, so a red test stops a release.
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.14"]   # oldest supported and the Python of the Docker image
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python -m ruff check .
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - name: Build the image
+        run: docker build -t jellyfin-livestream-proxy:ci .
+      - name: Smoke test
+        run: |
+          docker run --rm jellyfin-livestream-proxy:ci --version
+          docker run --rm jellyfin-livestream-proxy:ci check
+          docker run --rm --entrypoint python jellyfin-livestream-proxy:ci -m streamlink --version
+          # nothing listens yet: the healthcheck must report unhealthy (exit 1)
+          set +e; docker run --rm jellyfin-livestream-proxy:ci health; code=$?; set -e
+          test "$code" -eq 1
+          # same hardening as docker-compose.yml
+          mkdir -m 777 data
+          docker run -d --name jlp --user 1000:1000 --read-only --tmpfs /tmp --cap-drop ALL \
+            --security-opt no-new-privileges:true -v "$PWD/data:/data" jellyfin-livestream-proxy:ci
+          for i in $(seq 1 20); do docker exec jlp python -m jellyfin_livestream_proxy health && break; sleep 1; done
+          docker exec jlp python -m jellyfin_livestream_proxy health
+          docker rm -f jlp

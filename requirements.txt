@@ -1,5 +1,3 @@
-streamlink
-dotenv
-flask
-requests
-pytz
+# The one dependency. Twitch changes its player often, so keep streamlink
+# current: Dependabot opens a pull request for every new version.
+streamlink==8.6.3

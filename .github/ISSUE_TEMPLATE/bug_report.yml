@@ -1,0 +1,63 @@
+name: Fehler melden (Bug report)
+description: Etwas funktioniert nicht wie erwartet / Something does not work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Sicherheitslücken bitte privat melden (siehe SECURITY.md). Keine Client-Secrets, API-Keys, Passwörter oder Tokens in Logs. / Please report security issues privately (see SECURITY.md). No client secrets, API keys, passwords or tokens in logs.
+  - type: textarea
+    id: what
+    attributes:
+      label: Was ist passiert? (What happened?)
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Schritte zum Nachstellen (Steps to reproduce)
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Was hast du erwartet? (Expected behavior)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App-Version
+      description: Unten auf der Webseite oder `docker compose exec jellyfin-livestream-proxy python -m jellyfin_livestream_proxy --version` (Shown at the bottom of the web page)
+      placeholder: z. B. 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: jellyfin
+    attributes:
+      label: Jellyfin-Version (Jellyfin version)
+      placeholder: z. B. 10.11.4
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Wie läuft es? (How do you run it?)
+      options:
+        - Docker
+        - Python (ohne Docker / without Docker)
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: Einstellungen (Settings)
+      description: Ausgabe von `python -m jellyfin_livestream_proxy check`, zeigt nie Geheimnisse (Output of the check command, it never shows secrets)
+      render: text
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs (optional)
+      description: Von der Log-Seite oder `docker compose logs`, mehr Details mit `JLP_VERBOSE=1` (From the Log page, more detail with JLP_VERBOSE=1)
+      render: text

@@ -1,0 +1,19 @@
+# Builds the image from this clone instead of pulling it:
+#   docker compose -f docker-compose.dev.yml up -d --build
+services:
+  jellyfin-livestream-proxy:
+    build: .
+    restart: unless-stopped
+    user: "1000:1000"
+    # Hardening: no root, no extra rights, read-only file system except /data and /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs: [/tmp]
+    ports:
+      - "5096:5000"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./data:/data

@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""Fakes for the Twitch and Jellyfin APIs. Tests never touch the network."""
+
+from __future__ import annotations
+
+import json
+import urllib.parse
+
+
+class FakeTransport:
+    """Answers requests from a table of handlers; records every call."""
+
+    def __init__(self):
+        self.calls: list[tuple[str, str, dict, bytes | None]] = []
+        self.routes: dict[tuple[str, str], object] = {}
+
+    def route(self, method: str, path: str, answer) -> None:
+        """``answer`` is (status, data) or a callable(query, headers) returning that."""
+        self.routes[(method, path)] = answer
+
+    def __call__(self, method, url, headers, body):
+        self.calls.append((method, url, headers, body))
+        parts = urllib.parse.urlsplit(url)
+        answer = self.routes.get((method, parts.path))
+        if answer is None:
+            return 404, None
+        if callable(answer):
+            return answer(urllib.parse.parse_qs(parts.query), headers)
+        status, data = answer
+        return status, json.loads(json.dumps(data))  # a fresh copy
+
+
+def twitch_transport(live: dict[str, dict] | None = None, users: dict[str, dict] | None = None,
+                     token: str = "token-1") -> FakeTransport:
+    live = {} if live is None else live   # keep the caller's dict, tests change it
+    users = {} if users is None else users
+    fake = FakeTransport()
+    fake.route("POST", "/oauth2/token", (200, {"access_token": token, "expires_in": 3600}))
+
+    def streams(query, headers):
+        if headers.get("Authorization") != f"Bearer {token}":
+            return 401, {"message": "Invalid OAuth token"}
+        logins = query.get("user_login", [])
+        return 200, {"data": [dict(live[x], user_login=x, type="live") for x in logins if x in live]}
+
+    def get_users(query, headers):
+        logins = query.get("login", [])
+        return 200, {"data": [dict(users[x], login=x) for x in logins if x in users]}
+
+    fake.route("GET", "/helix/streams", streams)
+    fake.route("GET", "/helix/users", get_users)
+    return fake
+
+
+def stream_info(title="Hello", game="Chess", started="2026-12-05T18:00:00Z", viewers=42) -> dict:
+    return {"title": title, "game_name": game, "started_at": started, "viewer_count": viewers}
