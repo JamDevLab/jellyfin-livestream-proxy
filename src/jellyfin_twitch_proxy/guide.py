@@ -1,0 +1,93 @@
+"""Builds the M3U playlist and the XMLTV guide that Jellyfin reads."""
+
+from __future__ import annotations
+
+from datetime import datetime, timedelta, timezone
+from xml.etree import ElementTree as ET
+
+from .monitor import Snapshot
+
+LIVE = "\U0001F534"     # red circle, like the live dot on Twitch
+OFFLINE = "⚫"      # black circle
+REFRESH_ID = "jtp-refresh"
+XMLTV_TIME = "%Y%m%d%H%M%S %z"
+
+
+def _attr(value: str) -> str:
+    """M3U attributes are quoted; a quote or line break would break the line."""
+    return value.replace('"', "'").replace("\r", " ").replace("\n", " ")
+
+
+def _name(snapshot: Snapshot, login: str, status_in_name: bool) -> str:
+    name = snapshot.display_name(login)
+    if status_in_name and snapshot.known:
+        return f"{LIVE if login in snapshot.live else OFFLINE} {name}"
+    return name
+
+
+def playlist(snapshot: Snapshot, base_url: str, *, status_in_name: bool = True,
+             refresh_channel: bool = False, token: str = "", now: datetime | None = None) -> str:
+    query = f"?token={token}" if token else ""
+    lines = ["#EXTM3U"]
+    for number, login in enumerate(snapshot.channels, start=1):
+        logo = snapshot.image(login)
+        attrs = [f'tvg-id="{login}"', f'tvg-name="{_attr(snapshot.display_name(login))}"',
+                 f'tvg-chno="{number}"']
+        if logo:
+            attrs.append(f'tvg-logo="{_attr(logo)}"')
+        attrs.append('group-title="Twitch"')
+        lines.append(f"#EXTINF:-1 {' '.join(attrs)},{_attr(_name(snapshot, login, status_in_name))}")
+        lines.append(f"{base_url}/stream/{login}{query}")
+    if refresh_channel:
+        stamp = (now or datetime.now().astimezone()).strftime("%H:%M")
+        lines.append(f'#EXTINF:-1 tvg-id="{REFRESH_ID}" tvg-chno="{len(snapshot.channels) + 1}" '
+                     f'group-title="Twitch",Refresh guide ({stamp})')
+        lines.append(f"{base_url}/stream/{REFRESH_ID}{query}")
+    return "\n".join(lines) + "\n"
+
+
+def _programme(tv: ET.Element, channel: str, start: datetime, stop: datetime,
+               title: str, desc: str = "", category: str = "", live: bool = False) -> None:
+    prog = ET.SubElement(tv, "programme", start=start.strftime(XMLTV_TIME),
+                         stop=stop.strftime(XMLTV_TIME), channel=channel)
+    ET.SubElement(prog, "title").text = title
+    if desc:
+        ET.SubElement(prog, "desc").text = desc
+    if category:
+        ET.SubElement(prog, "category").text = category
+    if live:
+        ET.SubElement(prog, "live")
+
+
+def xmltv(snapshot: Snapshot, *, now: datetime | None = None) -> bytes:
+    """Programmes cover the next 12 hours, so the guide is never empty.
+
+    A live channel shows the stream title from the stream start. An offline
+    channel shows "Offline" from the start of the current hour. After every
+    status change the guide is rebuilt and Jellyfin reads it again.
+    """
+    now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
+    hour = now.replace(minute=0, second=0, microsecond=0)
+    until = hour + timedelta(hours=12)
+    tv = ET.Element("tv", {"generator-info-name": "jellyfin-twitch-proxy",
+                           "source-info-name": "Twitch", "source-info-url": "https://www.twitch.tv"})
+    for login in snapshot.channels:
+        channel = ET.SubElement(tv, "channel", id=login)
+        ET.SubElement(channel, "display-name").text = snapshot.display_name(login)
+        if snapshot.image(login):
+            ET.SubElement(channel, "icon", src=snapshot.image(login))
+        ET.SubElement(channel, "url").text = f"https://www.twitch.tv/{login}"
+    for login in snapshot.channels:
+        name = snapshot.display_name(login)
+        stream = snapshot.live.get(login)
+        if stream:
+            start = min(stream.started_at.astimezone(timezone.utc), hour)
+            desc = f"{name} plays {stream.game}." if stream.game else f"Live stream of {name}."
+            _programme(tv, login, start, until, stream.title or f"{name} is live",
+                       desc, stream.game, live=True)
+        elif snapshot.known:
+            _programme(tv, login, hour, until, "Offline", f"{name} is not streaming right now.")
+        else:
+            _programme(tv, login, hour, until, name, f"Twitch channel of {name}.")
+    ET.indent(tv)
+    return b'<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(tv, encoding="unicode").encode("utf-8") + b"\n"
