@@ -74,7 +74,7 @@ so it is at most about 6 hours old.
 
 | Tag | Meaning |
 |-----|---------|
-| `latest`, `1`, `1.1`, `1.1.1` | Releases (version tags). |
+| `latest`, `1`, `1.2`, `1.2.0` | Releases (version tags). |
 | `edge` | Newest build of the main branch. It gets streamlink updates first, for example when Twitch changed its player and the last release stopped working, but it is not tested by hand. |
 
 ## Troubleshooting

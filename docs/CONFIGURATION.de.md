@@ -78,7 +78,7 @@ zuletzt gelesen hat. Sie ist also höchstens etwa 6 Stunden alt.
 
 | Tag | Bedeutung |
 |-----|-----------|
-| `latest`, `1`, `1.1`, `1.1.1` | Releases (Versions-Tags). |
+| `latest`, `1`, `1.2`, `1.2.0` | Releases (Versions-Tags). |
 | `edge` | Neuester Stand des main-Branches. Bekommt streamlink-Updates zuerst, etwa wenn Twitch seinen Player geändert hat und das letzte Release nicht mehr geht, ist aber nicht von Hand getestet. |
 
 ## Fehlersuche
