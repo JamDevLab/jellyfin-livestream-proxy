@@ -8,6 +8,19 @@ folgen [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-05
+
+### Neu
+
+- Das Programm zeigt bei Live-Kanälen das Live-Vorschaubild und, wenn es
+  keines gibt, das Bild der Kategorie.
+- Offline Kanäle zeigen ihren letzten Titel und ihre letzte Kategorie, im
+  Programm und auf der Webseite.
+- Sendungen in Sports, Politics, Science & Technology und einigen weiteren
+  Twitch-Kategorien bekommen zusätzlich ein Jellyfin-Genre (Sport,
+  Nachrichten, Dokumentation), damit Jellyfins Programmfilter sie finden.
+- Die Doku erklärt, was ohne Twitch-API funktioniert und was dann fehlt.
+
 ## [1.0.0] - 2026-12-05
 
 Eine Neufassung. Die Playlist- und Programm-URLs von Version 0.x und die alten
@@ -78,5 +91,6 @@ werden.
 - Das Programm löscht und schreibt nicht mehr bei jeder Anfrage eine gemeinsame
   Datei neu.
 
-[Unreleased]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/JamDevLab/jellyfin-livestream-proxy/releases/tag/v1.0.0

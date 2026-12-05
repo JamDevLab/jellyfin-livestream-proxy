@@ -30,11 +30,35 @@ The channel list is the file `channels.txt` in the data folder, one Twitch
 name per line. The web page edits it, and you can also edit it by hand while
 the proxy is stopped.
 
+## Without the Twitch API
+
+Leave `TWITCH_CLIENT_ID` and `TWITCH_CLIENT_SECRET` empty and the proxy still
+serves the playlist, the guide and the streams. What is missing then:
+
+- live status in the channel names and on the web page (shown as unknown)
+- stream titles, categories, viewer numbers, channel logos and display names
+- the live preview, the category pictures and the last title of offline channels
+- the automatic guide refresh in Jellyfin, since the proxy notices no change
+- the offline check: an offline channel starts streamlink, which then reports
+  "No playable streams found"
+
+The guide then shows the channel name as the programme.
+
+## Guide categories
+
+Every programme gets its Twitch category, for example `Just Chatting`. A few
+categories also get a name from Jellyfin's default lists, so its guide filters
+show them: `Sports` and `Fitness & Health` and sports games as Sports,
+`Politics` as News, `Science & Technology` and `Travel & Outdoors` as
+Documentary. In Jellyfin (Dashboard → Live TV → TV Guide Data Providers →
+XMLTV) you can add more Twitch category names to the Sports, News, Kids or
+Movie lists.
+
 ## Image tags
 
 | Tag | Meaning |
 |-----|---------|
-| `latest`, `1`, `1.0`, `1.0.0` | Releases, tested by hand before they are published. |
+| `latest`, `1`, `1.1`, `1.1.0` | Releases (version tags). |
 | `edge` | Newest build of the main branch. It gets streamlink updates first, for example when Twitch changed its player and the last release stopped working, but it is not tested by hand. |
 
 ## Troubleshooting

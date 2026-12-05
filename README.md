@@ -30,7 +30,8 @@ Jellyfin at home and want to watch a few Twitch channels on the TV.
 ## Features
 
 - M3U playlist and XMLTV guide for Jellyfin, also usable in other IPTV players.
-- Live status in the channel name (🔴 live, ⚫ offline), stream title, game and channel logo.
+- Live status in the channel name (🔴 live, ⚫ offline), stream title, category and channel logo.
+- Guide with the live preview image, the category picture and, for offline channels, the last title; Twitch categories such as Sports appear in Jellyfin's guide filters.
 - Jellyfin refreshes its guide automatically when a channel goes live or offline.
 - Web page in English and German to add, sort, import and export channels, with live status, viewers and a log.
 - Works on the phone and can be installed as an app (PWA) when it runs behind HTTPS.
@@ -70,7 +71,7 @@ two URLs into Jellyfin (see [Set up Jellyfin](#set-up-jellyfin)). The
 # To build the image from a clone of the repository: docker-compose.dev.yml.
 services:
   jellyfin-livestream-proxy:
-    image: ghcr.io/jamdevlab/jellyfin-livestream-proxy:latest   # or :1.0.0 (fixed) or :edge (newest build)
+    image: ghcr.io/jamdevlab/jellyfin-livestream-proxy:latest   # or :1.1.0 (fixed) or :edge (newest build)
     restart: unless-stopped
     user: "1000:1000"                    # owner of ./data (id -u, id -g)
     # Hardening: no root, no extra rights, read-only file system except /data and /tmp
@@ -106,8 +107,11 @@ All settings and the troubleshooting tips are in
 
 ## Set up Twitch
 
-Live status, titles, names and logos come from the Twitch API. Without it the
-channels still play, but show no status.
+Live status, titles, names, logos and pictures come from the Twitch API. The
+proxy also works without it: the channels play, but the playlist and guide only
+show the channel names, Jellyfin's guide is not refreshed automatically and an
+offline channel only shows an error when you open it. Details in
+[docs/CONFIGURATION.md](docs/CONFIGURATION.md#without-the-twitch-api).
 
 1. Open the [Twitch developer console](https://dev.twitch.tv/console/apps) and log in.
 2. Choose Register Your Application. Use any name, `http://localhost` as OAuth

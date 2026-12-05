@@ -8,6 +8,19 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-05
+
+### Added
+
+- The guide shows the live preview image of a live channel and the picture
+  of its category when there is no preview.
+- Offline channels show their last title and category, in the guide and on
+  the web page.
+- Programmes in Sports, Politics, Science & Technology and a few more Twitch
+  categories also get a Jellyfin genre (Sports, News, Documentary), so
+  Jellyfin's guide filters find them.
+- The docs explain what works without the Twitch API and what is missing.
+
 ## [1.0.0] - 2026-12-05
 
 A rewrite. The playlist and guide URLs of version 0.x and the old variable
@@ -73,5 +86,6 @@ names still work, so Jellyfin needs no new setup.
   guide and the streamlink command line.
 - The guide no longer deletes and rewrites a shared file for every request.
 
-[Unreleased]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/JamDevLab/jellyfin-livestream-proxy/releases/tag/v1.0.0

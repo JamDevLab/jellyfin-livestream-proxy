@@ -20,6 +20,8 @@ log = logging.getLogger(__name__)
 TOKEN_URL = "https://id.twitch.tv/oauth2/token"
 API_URL = "https://api.twitch.tv/helix"
 BATCH = 100  # Helix accepts up to 100 logins per request
+PREVIEW_SIZE = (1280, 720)   # live preview image in the guide
+BOX_ART_SIZE = (285, 380)    # category picture, Twitch's portrait format
 
 
 @dataclass(frozen=True)
@@ -29,6 +31,8 @@ class Stream:
     game: str
     started_at: datetime
     viewers: int
+    thumbnail: str = ""      # live preview image, refreshed by Twitch every few minutes
+    game_id: str = ""
 
 
 @dataclass(frozen=True)
@@ -36,6 +40,21 @@ class User:
     login: str
     display_name: str
     image_url: str
+    id: str = ""
+
+
+@dataclass(frozen=True)
+class ChannelInfo:
+    """Title and category a channel set last; also known while it is offline."""
+    login: str
+    title: str
+    game: str
+    game_id: str
+
+
+def _sized(url: str, size: tuple[int, int]) -> str:
+    """Twitch image URLs contain {width}x{height} placeholders."""
+    return url.replace("{width}", str(size[0])).replace("{height}", str(size[1]))
 
 
 def _parse_time(text: str) -> datetime:
@@ -105,6 +124,8 @@ class TwitchClient:
                     game=str(item.get("game_name") or ""),
                     started_at=started,
                     viewers=int(item.get("viewer_count") or 0),
+                    thumbnail=_sized(str(item.get("thumbnail_url") or ""), PREVIEW_SIZE),
+                    game_id=str(item.get("game_id") or ""),
                 )
         return result
 
@@ -119,5 +140,33 @@ class TwitchClient:
                         login=login,
                         display_name=str(item.get("display_name") or login),
                         image_url=str(item.get("profile_image_url") or ""),
+                        id=str(item.get("id") or ""),
                     )
+        return result
+
+    def channel_info(self, user_ids: list[str]) -> dict[str, ChannelInfo]:
+        """Last title and category per channel, keyed by login."""
+        result: dict[str, ChannelInfo] = {}
+        for i in range(0, len(user_ids), BATCH):
+            params = [("broadcaster_id", uid) for uid in user_ids[i:i + BATCH]]
+            for item in self._get("channels", params):
+                login = str(item.get("broadcaster_login", "")).lower()
+                if login:
+                    result[login] = ChannelInfo(
+                        login=login,
+                        title=str(item.get("title") or ""),
+                        game=str(item.get("game_name") or ""),
+                        game_id=str(item.get("game_id") or ""),
+                    )
+        return result
+
+    def box_art(self, game_ids: list[str]) -> dict[str, str]:
+        """Category pictures, keyed by game id."""
+        result: dict[str, str] = {}
+        for i in range(0, len(game_ids), BATCH):
+            params = [("id", gid) for gid in game_ids[i:i + BATCH]]
+            for item in self._get("games", params):
+                gid = str(item.get("id") or "")
+                if gid and item.get("box_art_url"):
+                    result[gid] = _sized(str(item["box_art_url"]), BOX_ART_SIZE)
         return result
