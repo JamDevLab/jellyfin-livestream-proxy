@@ -3,9 +3,9 @@ FROM python:3.14-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd3190
 
 # Non-root user; the mounted /data directory must be writable by it
 # (use `user:` in compose or chown the host directory).
-RUN useradd --create-home --uid 1000 proxy \
+RUN useradd --create-home --uid 1000 jlp \
     && mkdir /data \
-    && chown proxy:proxy /data
+    && chown jlp:jlp /data
 
 WORKDIR /app
 COPY requirements.txt /app/
@@ -22,7 +22,7 @@ ENV PYTHONPATH=/app/src \
 
 VOLUME /data
 EXPOSE 5000
-USER proxy
+USER jlp
 
 HEALTHCHECK --interval=30s --timeout=10s --start-period=20s --retries=3 \
     CMD ["python", "-m", "jellyfin_livestream_proxy", "health"]

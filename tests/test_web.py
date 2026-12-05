@@ -6,6 +6,7 @@ import json
 import sys
 import tempfile
 import threading
+import time
 import unittest
 import urllib.error
 import urllib.parse
@@ -55,6 +56,14 @@ class WebTest(unittest.TestCase):
         self.server.shutdown()
         self.server.server_close()
 
+    def assert_no_viewers(self):
+        # The server sends the last byte before its finally block ends the viewer.
+        for _ in range(100):
+            if not self.monitor.snapshot().watching:
+                return
+            time.sleep(0.01)
+        self.assertEqual(self.monitor.snapshot().watching, {})
+
     def get(self, path, headers=None):
         try:
             with self.opener.open(urllib.request.Request(self.base + path, headers=headers or {})) as r:
@@ -95,7 +104,7 @@ class OpenServerTest(WebTest):
             self.assertEqual(status, 200)
             self.assertEqual(headers["Content-Type"], "video/mp2t")
             self.assertEqual(body, DATA * 500)
-        self.assertEqual(self.monitor.snapshot().watching, {})
+        self.assert_no_viewers()
 
     def test_unknown_channel(self):
         self.assertEqual(self.get("/stream/twitchgaming")[0], 404)
@@ -179,7 +188,7 @@ class FailingStreamTest(WebTest):
         status, body, _ = self.get("/stream/nasa")
         self.assertEqual(status, 502)
         self.assertIn(b"No playable streams", body)
-        self.assertEqual(self.monitor.snapshot().watching, {})
+        self.assert_no_viewers()
 
 
 class OfflineTest(WebTest):
