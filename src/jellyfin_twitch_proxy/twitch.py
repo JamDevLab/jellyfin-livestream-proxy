@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Read stream and channel information from the Twitch Helix API.
 
 Uses an app access token (client credentials), so no user login is needed.

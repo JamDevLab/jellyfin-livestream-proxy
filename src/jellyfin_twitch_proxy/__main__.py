@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Command line: ``python -m jellyfin_twitch_proxy [run|health|check]``."""
 
 from __future__ import annotations

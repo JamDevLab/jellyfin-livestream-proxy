@@ -1,28 +1,59 @@
-# Contributing
+# Contributing / Mitwirken
 
-## Development
+**English** · [Deutsch](#deutsch)
 
-- Python >= 3.11, standard library only, plus streamlink (`requirements.txt`).
-  Please do not add further dependencies.
-- Run the tests before every commit:
+## English
 
-  ```sh
-  PYTHONPATH=src python3 -m unittest discover -s tests
-  ```
+Thanks for helping out! For larger changes, please open an issue first so we can agree on the idea.
 
-  The tests need no network, no Twitch account and no streamlink; they use
-  fakes for the Twitch and Jellyfin APIs and a small script in place of
-  streamlink.
-- Run it locally with `PYTHONPATH=src python3 -m jellyfin_twitch_proxy` and
-  open http://127.0.0.1:5000.
-- Code, comments, commit messages and issues are in English. The docs have an
-  English and a German version; keep both in sync.
-- Keep commits small, with a clear message each.
-- Core logic changes need a test.
-- Add an entry under `## [Unreleased]` in `CHANGELOG.md`.
+### Development
 
-## Reporting a problem
+- Requirements and commands: see [Development](README.md#development).
+- Python 3.11 or newer, standard library only, plus streamlink (`requirements.txt`). Please do not add further dependencies.
+- The tests need no network, no Twitch account and no streamlink; they use fakes for the Twitch and Jellyfin APIs and a small script in place of streamlink.
+- Run it locally with `PYTHONPATH=src python3 -m jellyfin_twitch_proxy` and open http://127.0.0.1:5000.
+- Run `PYTHONPATH=src python3 -m unittest discover -s tests` before opening a pull request. Core logic gets a unit test.
+- UI strings: `src/jellyfin_twitch_proxy/i18n.py` (English and German).
+- If your change affects the look, update the screenshots (see the README, section Development).
+- Add changes to `CHANGELOG.md` (English) and `CHANGELOG.de.md` (German).
 
-Open an issue with the version, how you run it and the log output (the Log
-page or `docker compose logs`). Never paste the Twitch client secret, the
-Jellyfin API key, the web password or the access token.
+### Contributor license agreement (CLA)
+
+By submitting a pull request (or any other contribution) you agree to the following. Add this line to the pull request description: **"I agree to the contributor agreement in CONTRIBUTING.md."**
+
+1. **Your own work:** You wrote the contribution yourself or have the right to submit it. It contains no third-party code under a conflicting license. If you used AI tools, you reviewed the result and say so in the pull request.
+2. **License to the project:** You grant the project owner (JamDevLab) a worldwide, perpetual, irrevocable, royalty-free, non-exclusive right to use, modify, reproduce, publish and distribute your contribution, **including under license terms other than AGPL-3.0** (including sublicensing and use in versions under a different license).
+3. **You keep your copyright.** You may continue to use your contribution freely yourself.
+4. **Public under the AGPL:** Your contribution is published with the project under the [AGPL-3.0](LICENSE).
+5. **No warranty:** You provide the contribution without warranty. Accepting a contribution creates no claim to payment or publication.
+6. **Your employer:** If your employer might have rights to your work, you have their permission.
+
+Contributions without this agreement will not be merged.
+
+## Deutsch
+
+Danke, dass du mithelfen möchtest! Bitte öffne bei größeren Änderungen zuerst ein Issue, damit wir die Idee abstimmen können.
+
+### Entwicklung
+
+- Voraussetzungen und Befehle: siehe [Entwicklung](README.de.md#entwicklung).
+- Python 3.11 oder neuer, nur Standardbibliothek plus streamlink (`requirements.txt`). Bitte keine weiteren Abhängigkeiten hinzufügen.
+- Die Tests brauchen kein Netz, kein Twitch-Konto und kein streamlink; sie nutzen Attrappen für die Twitch- und Jellyfin-API und ein kleines Skript statt streamlink.
+- Lokal starten mit `PYTHONPATH=src python3 -m jellyfin_twitch_proxy`, dann http://127.0.0.1:5000 öffnen.
+- Vor dem Pull Request `PYTHONPATH=src python3 -m unittest discover -s tests` ausführen. Kernlogik bekommt einen Unit-Test.
+- Oberflächentexte: `src/jellyfin_twitch_proxy/i18n.py` (Englisch und Deutsch).
+- Wenn sich das Aussehen ändert, die Screenshots neu erzeugen (siehe README, Abschnitt Entwicklung).
+- Änderungen in `CHANGELOG.md` (Englisch) und `CHANGELOG.de.md` (Deutsch) eintragen.
+
+### Beitragsvereinbarung (CLA)
+
+Mit dem Absenden eines Pull Requests (oder anderer Beiträge) erklärst du dich mit Folgendem einverstanden. Schreibe dazu in die Beschreibung des Pull Requests: **„Ich stimme der Beitragsvereinbarung in CONTRIBUTING.md zu.“**
+
+1. **Eigenes Werk:** Du hast den Beitrag selbst geschrieben oder hast das Recht, ihn einzureichen. Er enthält keinen fremden Code, dessen Lizenz dem widerspricht. Wenn du KI-Werkzeuge genutzt hast, hast du das Ergebnis geprüft und kennzeichnest das im Pull Request.
+2. **Lizenz an das Projekt:** Du räumst dem Projektinhaber (JamDevLab) ein weltweites, dauerhaftes, unwiderrufliches, unentgeltliches und einfaches Recht ein, deinen Beitrag zu nutzen, zu ändern, zu vervielfältigen, zu veröffentlichen und weiterzugeben, **auch unter anderen Lizenzbedingungen als der AGPL-3.0** (einschließlich Unterlizenzierung und einer Verwendung in Versionen mit anderer Lizenz).
+3. **Dein Urheberrecht bleibt bei dir.** Du darfst deinen Beitrag weiterhin selbst frei verwenden.
+4. **Öffentlich unter der AGPL:** Dein Beitrag wird zusammen mit dem Projekt unter der [AGPL-3.0](LICENSE) veröffentlicht.
+5. **Keine Gewähr:** Du stellst den Beitrag ohne Gewähr bereit. Aus der Annahme eines Beitrags entsteht kein Anspruch auf Vergütung oder Veröffentlichung.
+6. **Dein Arbeitgeber:** Wenn dein Arbeitgeber Rechte an deiner Arbeit haben könnte, hast du seine Erlaubnis.
+
+Beiträge ohne diese Zustimmung werden nicht übernommen.

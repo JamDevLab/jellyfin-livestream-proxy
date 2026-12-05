@@ -1,44 +1,63 @@
-name: Bug report
-description: Something does not work as expected.
-labels: ["bug"]
+name: Fehler melden (Bug report)
+description: Etwas funktioniert nicht wie erwartet / Something does not work as expected
+labels: [bug]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Sicherheitslücken bitte privat melden (siehe SECURITY.md). Keine Client-Secrets, API-Keys, Passwörter oder Tokens in Logs. / Please report security issues privately (see SECURITY.md). No client secrets, API keys, passwords or tokens in logs.
+  - type: textarea
+    id: what
+    attributes:
+      label: Was ist passiert? (What happened?)
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Schritte zum Nachstellen (Steps to reproduce)
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Was hast du erwartet? (Expected behavior)
+    validations:
+      required: true
   - type: input
     id: version
     attributes:
-      label: jellyfin-twitch-proxy version
-      description: Shown at the bottom of the web page, or `docker compose exec jellyfin-twitch-proxy python -m jellyfin_twitch_proxy --version`.
-      placeholder: 1.0.0
+      label: App-Version
+      description: Unten auf der Webseite oder `docker compose exec jellyfin-twitch-proxy python -m jellyfin_twitch_proxy --version` (Shown at the bottom of the web page)
+      placeholder: z. B. 1.0.0
     validations:
       required: true
   - type: input
     id: jellyfin
     attributes:
-      label: Jellyfin version
-      placeholder: 10.11.4
+      label: Jellyfin-Version (Jellyfin version)
+      placeholder: z. B. 10.11.4
   - type: dropdown
     id: platform
     attributes:
-      label: How do you run it?
+      label: Wie läuft es? (How do you run it?)
       options:
         - Docker
-        - Python (without Docker)
+        - Python (ohne Docker / without Docker)
     validations:
       required: true
-  - type: textarea
-    id: what
-    attributes:
-      label: What happened and what did you expect?
-    validations:
-      required: true
-  - type: textarea
-    id: log
-    attributes:
-      label: Log output
-      description: From the Log page or `docker compose logs`. Set `JTP_VERBOSE=1` for more detail. Remove anything private first.
-      render: text
   - type: textarea
     id: config
     attributes:
-      label: Settings
-      description: Output of `python -m jellyfin_twitch_proxy check` (it never shows secrets). Never paste the client secret, API key, password or token.
+      label: Einstellungen (Settings)
+      description: Ausgabe von `python -m jellyfin_twitch_proxy check`, zeigt nie Geheimnisse (Output of the check command, it never shows secrets)
+      render: text
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs (optional)
+      description: Von der Log-Seite oder `docker compose logs`, mehr Details mit `JTP_VERBOSE=1` (From the Log page, more detail with JTP_VERBOSE=1)
       render: text

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Start the "Refresh Guide" task in Jellyfin, so it reads the playlist and guide again."""
 
 from __future__ import annotations

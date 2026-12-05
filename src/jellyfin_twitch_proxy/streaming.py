@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Runs streamlink for one viewer and hands the MPEG-TS data to the caller.
 
 Every viewer gets an own streamlink process that writes to its stdout; the

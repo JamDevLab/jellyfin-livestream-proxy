@@ -1,6 +1,31 @@
+# Local tooling, notes and Claude Code settings
+.tools/
+.claude/
+.mcp.json
+PLAN.md
+private/
+
+# Secrets and local data
+.env
+*.jks
+*.keystore
+keystore.properties
+
+# OS files (WSL copies from Windows)
+.DS_Store
+*:Zone.Identifier
+*.log
+
+# Node and Python
+node_modules/
+.venv/
 __pycache__/
 *.pyc
-.venv/
-data/
-.env
-.claude/
+.pytest_cache/
+.ruff_cache/
+
+# Runtime data and build output
+data/*
+!data/.gitkeep
+dist/
+*.zip

@@ -1,7 +1,10 @@
 # Changelog
 
+**English** · [Deutsch](CHANGELOG.de.md)
+
 All notable changes are documented here. The format follows
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow
+[Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
@@ -52,3 +55,6 @@ names still work, so Jellyfin needs no new setup.
 - Channel names are checked, so they are safe in URLs, the playlist, the
   guide and the streamlink command line.
 - The guide no longer deletes and rewrites a shared file for every request.
+
+[Unreleased]: https://github.com/JamDevLab/jellyfin-twitch-proxy/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/JamDevLab/jellyfin-twitch-proxy/releases/tag/v1.0.0

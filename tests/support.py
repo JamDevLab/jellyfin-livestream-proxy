@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Fakes for the Twitch and Jellyfin APIs. Tests never touch the network."""
 
 from __future__ import annotations

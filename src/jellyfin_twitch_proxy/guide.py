@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Builds the M3U playlist and the XMLTV guide that Jellyfin reads."""
 
 from __future__ import annotations

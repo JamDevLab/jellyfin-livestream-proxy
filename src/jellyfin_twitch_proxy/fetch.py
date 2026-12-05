@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """A small JSON over HTTP helper on top of urllib, easy to replace in tests."""
 
 from __future__ import annotations

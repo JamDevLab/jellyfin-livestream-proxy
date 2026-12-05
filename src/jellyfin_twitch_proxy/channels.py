@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """The list of Twitch channels, stored as one login name per line."""
 
 from __future__ import annotations

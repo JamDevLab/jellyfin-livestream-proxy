@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """The web server on a free port (port 0) with a fake streamlink."""
 
 import base64

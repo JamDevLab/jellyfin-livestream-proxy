@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Polls Twitch for the live status and tells Jellyfin when something changed."""
 
 from __future__ import annotations

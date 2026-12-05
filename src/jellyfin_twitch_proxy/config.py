@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Settings from environment variables.
 
 Every setting has a default, so the program starts with no variables at all.

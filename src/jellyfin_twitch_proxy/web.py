@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """The HTTP server: playlist, guide and streams for Jellyfin, plus a small web page.
 
 Jellyfin reads ``/playlist.m3u``, ``/guide.xml`` and ``/stream/<channel>``;
