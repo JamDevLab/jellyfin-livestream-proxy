@@ -8,10 +8,10 @@ from jellyfin_twitch_proxy.channels import ChannelStore, normalize
 
 class NormalizeTest(unittest.TestCase):
     def test_accepted_forms(self):
-        for text in ("SomeOne", " someone ", "@someone", "twitch.tv/someone",
-                     "https://www.twitch.tv/SomeOne", "https://m.twitch.tv/someone/"):
+        for text in ("NASA", " nasa ", "@nasa", "twitch.tv/nasa",
+                     "https://www.twitch.tv/NASA", "https://m.twitch.tv/nasa/"):
             with self.subTest(text=text):
-                self.assertEqual(normalize(text), "someone")
+                self.assertEqual(normalize(text), "nasa")
 
     def test_rejected(self):
         for text in ("", "a b", "x" * 26, "../etc", "name;rm", 'a"b', "https://evil.tv/x",
@@ -23,6 +23,15 @@ class NormalizeTest(unittest.TestCase):
 class StoreTest(unittest.TestCase):
     def setUp(self):
         self.path = Path(tempfile.mkdtemp()) / "sub" / "channels.txt"
+
+    def test_merge_keeps_existing_and_skips_invalid(self):
+        store = ChannelStore(self.path)
+        store.add("nasa")
+        added, invalid = store.merge("ESA\n# comment\n\nhttps://twitch.tv/NASA\nno way!\nesa  # twice\n")
+        self.assertEqual(added, ["esa"])
+        self.assertEqual(invalid, 1)
+        self.assertEqual(ChannelStore(self.path).list(), ["nasa", "esa"])
+        self.assertEqual(store.merge(""), ([], 0))
 
     def test_add_remove_persist(self):
         store = ChannelStore(self.path)
@@ -51,8 +60,8 @@ class StoreTest(unittest.TestCase):
 
     def test_reads_old_file_with_junk(self):
         self.path.parent.mkdir(parents=True)
-        self.path.write_text("SomeOne\n\n  other  # comment\nbad name\nsomeone\n")
-        self.assertEqual(ChannelStore(self.path).list(), ["someone", "other"])
+        self.path.write_text("NASA\n\n  other  # comment\nbad name\nnasa\n")
+        self.assertEqual(ChannelStore(self.path).list(), ["nasa", "other"])
 
 
 if __name__ == "__main__":

@@ -74,6 +74,29 @@ class ChannelStore:
                 self._save()
         return login
 
+    def merge(self, text: str) -> tuple[list[str], int]:
+        """Add every channel from a pasted or uploaded list (one per line, ``#`` comments).
+
+        Existing channels stay where they are. Returns the new logins and the
+        number of lines that were not channel names.
+        """
+        added: list[str] = []
+        invalid = 0
+        with self._lock:
+            for line in text.splitlines():
+                entry = line.split("#", 1)[0].strip()
+                if not entry:
+                    continue
+                login = normalize(entry)
+                if login is None:
+                    invalid += 1
+                elif login not in self._channels:
+                    self._channels.append(login)
+                    added.append(login)
+            if added:
+                self._save()
+        return added, invalid
+
     def remove(self, login: str) -> bool:
         with self._lock:
             if login not in self._channels:
