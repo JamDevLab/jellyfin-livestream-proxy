@@ -38,6 +38,8 @@ werden.
 - Compose-Dateien mit schreibgeschütztem, gehärtetem Container; die CI prüft
   das Image mit denselben Einstellungen. Release-Workflow mit Notizen aus dem
   Changelog, Image-Tag für die Hauptversion, SBOM und Provenance.
+- Image-Tag `edge`, gebaut bei jedem Push auf main, damit ein streamlink-Update
+  vor dem nächsten Release bei den Nutzern ankommt.
 - Screenshots, Icons und Social Preview werden per Skript in `tools/`
   erzeugt; Verhaltenskodex, Beitragsvereinbarung und Hinweise zu fremden
   Komponenten.

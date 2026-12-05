@@ -70,7 +70,7 @@ two URLs into Jellyfin (see [Set up Jellyfin](#set-up-jellyfin)). The
 # To build the image from a clone of the repository: docker-compose.dev.yml.
 services:
   jellyfin-twitch-proxy:
-    image: ghcr.io/jamdevlab/jellyfin-twitch-proxy:latest   # or a fixed version, e.g. :1.0.0
+    image: ghcr.io/jamdevlab/jellyfin-twitch-proxy:latest   # or :1.0.0 (fixed) or :edge (newest build)
     restart: unless-stopped
     user: "1000:1000"                    # owner of ./data (id -u, id -g)
     # Hardening: no root, no extra rights, read-only file system except /data and /tmp
@@ -125,6 +125,8 @@ The proxy only uses an app access token. It never logs in to a Twitch account.
    (`http://<host>:5096/guide.xml`). Map the channels if Jellyfin asks.
 3. For the automatic guide refresh, create an API key under Dashboard → API
    Keys and set `JELLYFIN_URL` and `JELLYFIN_API_KEY`.
+4. Optional: turn on "Allow stream sharing" in the M3U tuner, so several
+   devices watching the same channel share one stream from Twitch.
 
 ## Use it on the phone
 

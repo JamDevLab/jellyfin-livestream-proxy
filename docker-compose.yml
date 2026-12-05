@@ -5,7 +5,7 @@
 # To build the image from a clone of the repository: docker-compose.dev.yml.
 services:
   jellyfin-twitch-proxy:
-    image: ghcr.io/jamdevlab/jellyfin-twitch-proxy:latest   # or a fixed version, e.g. :1.0.0
+    image: ghcr.io/jamdevlab/jellyfin-twitch-proxy:latest   # or :1.0.0 (fixed) or :edge (newest build)
     restart: unless-stopped
     user: "1000:1000"                    # owner of ./data (id -u, id -g)
     # Hardening: no root, no extra rights, read-only file system except /data and /tmp

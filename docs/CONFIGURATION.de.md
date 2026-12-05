@@ -31,6 +31,13 @@ Die Kanalliste ist die Datei `channels.txt` im Datenordner, ein Twitch-Name
 pro Zeile. Die Webseite bearbeitet sie; bei gestopptem Proxy geht das auch
 von Hand.
 
+## Image-Tags
+
+| Tag | Bedeutung |
+|-----|-----------|
+| `latest`, `1`, `1.0`, `1.0.0` | Releases, vor der Veröffentlichung von Hand getestet. |
+| `edge` | Neuester Stand des main-Branches. Bekommt streamlink-Updates zuerst, etwa wenn Twitch seinen Player geändert hat und das letzte Release nicht mehr geht, ist aber nicht von Hand getestet. |
+
 ## Fehlersuche
 
 - Ein Kanal spielt nicht: die Seite Log öffnen. "No playable streams found"

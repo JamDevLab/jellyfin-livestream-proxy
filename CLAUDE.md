@@ -93,7 +93,7 @@ Run the whole suite before you call a change done.
 - Work happens on `next`; `main` gets it through a pull request.
 - A `v*` tag publishes the Docker image `ghcr.io/jamdevlab/jellyfin-twitch-proxy`
   (tags VERSION, MAJOR.MINOR, MAJOR, latest) and creates the GitHub release
-  from the changelog. The tag must match `__version__` in
+  from the changelog. Every push to `main` publishes the tag `edge`. The tag must match `__version__` in
   `src/jellyfin_twitch_proxy/__init__.py`.
 - Version examples also appear in the READMEs, `docker-compose.yml` and the
   bug report template.

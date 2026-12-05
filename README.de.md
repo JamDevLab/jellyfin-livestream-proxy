@@ -71,7 +71,7 @@ Die `docker-compose.yml`:
 # To build the image from a clone of the repository: docker-compose.dev.yml.
 services:
   jellyfin-twitch-proxy:
-    image: ghcr.io/jamdevlab/jellyfin-twitch-proxy:latest   # or a fixed version, e.g. :1.0.0
+    image: ghcr.io/jamdevlab/jellyfin-twitch-proxy:latest   # or :1.0.0 (fixed) or :edge (newest build)
     restart: unless-stopped
     user: "1000:1000"                    # owner of ./data (id -u, id -g)
     # Hardening: no root, no extra rights, read-only file system except /data and /tmp
@@ -126,6 +126,8 @@ Der Proxy nutzt nur ein App-Token. Er meldet sich nie bei einem Twitch-Konto an.
    einfügen (`http://<host>:5096/guide.xml`). Die Kanäle zuordnen, falls Jellyfin fragt.
 3. Für die automatische Programm-Aktualisierung unter Dashboard →
    API-Schlüssel einen Schlüssel anlegen und `JELLYFIN_URL` und `JELLYFIN_API_KEY` setzen.
+4. Optional: im M3U-Tuner "Allow stream sharing" (Stream-Freigabe) einschalten, damit
+   mehrere Geräte auf demselben Kanal einen gemeinsamen Stream von Twitch nutzen.
 
 ## Auf dem Handy nutzen
 

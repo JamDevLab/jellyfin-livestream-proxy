@@ -30,6 +30,13 @@ The channel list is the file `channels.txt` in the data folder, one Twitch
 name per line. The web page edits it, and you can also edit it by hand while
 the proxy is stopped.
 
+## Image tags
+
+| Tag | Meaning |
+|-----|---------|
+| `latest`, `1`, `1.0`, `1.0.0` | Releases, tested by hand before they are published. |
+| `edge` | Newest build of the main branch. It gets streamlink updates first, for example when Twitch changed its player and the last release stopped working, but it is not tested by hand. |
+
 ## Troubleshooting
 
 - A channel does not play: open the Log page. "No playable streams found"
