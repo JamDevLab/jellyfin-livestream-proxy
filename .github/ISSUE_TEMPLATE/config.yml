@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Sicherheitslücke melden (privat) / Report a vulnerability (private)
-    url: https://github.com/JamDevLab/jellyfin-twitch-proxy/security/advisories/new
+    url: https://github.com/JamDevLab/jellyfin-livestream-proxy/security/advisories/new
     about: Sicherheitslücken bitte nicht als öffentliches Issue melden. / Please do not report security issues publicly.
   - name: Dokumentation (README)
-    url: https://github.com/JamDevLab/jellyfin-twitch-proxy#readme
+    url: https://github.com/JamDevLab/jellyfin-livestream-proxy#readme
     about: Einrichtung, Funktionen und Hinweise. / Setup, features and notes.

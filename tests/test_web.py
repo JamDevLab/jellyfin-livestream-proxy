@@ -13,11 +13,11 @@ import urllib.request
 from dataclasses import replace
 from pathlib import Path
 
-from jellyfin_twitch_proxy.channels import ChannelStore
-from jellyfin_twitch_proxy.config import Config
-from jellyfin_twitch_proxy.monitor import Monitor
-from jellyfin_twitch_proxy.twitch import TwitchClient
-from jellyfin_twitch_proxy.web import App, make_server
+from jellyfin_livestream_proxy.channels import ChannelStore
+from jellyfin_livestream_proxy.config import Config
+from jellyfin_livestream_proxy.monitor import Monitor
+from jellyfin_livestream_proxy.twitch import TwitchClient
+from jellyfin_livestream_proxy.web import App, make_server
 
 from support import stream_info, twitch_transport
 
@@ -155,7 +155,7 @@ class OpenServerTest(WebTest):
             self.assertEqual(self.get(icon["src"])[0], 200)
         status, body, headers = self.get("/sw.js")
         self.assertEqual(status, 200)
-        self.assertIn(b"jtp-", body)
+        self.assertIn(b"jlp-", body)
         self.assertIn(b"event.request.method !== 'GET'", body)
         self.assertIn(b"'/stream/'", body)
         self.assertEqual(self.get("/apple-touch-icon.png")[0], 200)

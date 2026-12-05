@@ -16,11 +16,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tests"))
 
 from support import stream_info, twitch_transport  # noqa: E402  (test fakes, after the path change)
 
-from jellyfin_twitch_proxy.channels import ChannelStore  # noqa: E402
-from jellyfin_twitch_proxy.config import Config  # noqa: E402
-from jellyfin_twitch_proxy.monitor import Monitor  # noqa: E402
-from jellyfin_twitch_proxy.twitch import TwitchClient  # noqa: E402
-from jellyfin_twitch_proxy.web import App, LogBuffer, make_server  # noqa: E402
+from jellyfin_livestream_proxy.channels import ChannelStore  # noqa: E402
+from jellyfin_livestream_proxy.config import Config  # noqa: E402
+from jellyfin_livestream_proxy.monitor import Monitor  # noqa: E402
+from jellyfin_livestream_proxy.twitch import TwitchClient  # noqa: E402
+from jellyfin_livestream_proxy.web import App, LogBuffer, make_server  # noqa: E402
 
 LIVE = {
     "nasa": stream_info("Space station live: views of Earth", "Science & Technology", viewers=4210),
@@ -48,7 +48,7 @@ def main() -> None:
     monitor = Monitor(store, twitch, None, 60)
     monitor.poll()
     config = Config(twitch_client_id="demo", twitch_client_secret="demo", base_url="http://192.168.1.20:5096")
-    logging.getLogger("jellyfin_twitch_proxy").info("demo server started with %d channels", len(USERS))
+    logging.getLogger("jellyfin_livestream_proxy").info("demo server started with %d channels", len(USERS))
     make_server(App(config, monitor, logs), "127.0.0.1", port).serve_forever()
 
 

@@ -1,8 +1,8 @@
 # Third-party notices / Fremde Komponenten
 
-**English:** jellyfin-twitch-proxy includes the following third-party components in the Docker image. All licenses are compatible with the AGPL-3.0. The full license texts ship inside the image, in `/usr/local/lib/python3.*/site-packages/*.dist-info/`. Versions change with Dependabot updates; `pip list` in the container shows the exact ones.
+**English:** jellyfin-livestream-proxy includes the following third-party components in the Docker image. All licenses are compatible with the AGPL-3.0. The full license texts ship inside the image, in `/usr/local/lib/python3.*/site-packages/*.dist-info/`. Versions change with Dependabot updates; `pip list` in the container shows the exact ones.
 
-**Deutsch:** jellyfin-twitch-proxy enthält im Docker-Image die folgenden fremden Komponenten. Alle Lizenzen sind mit der AGPL-3.0 vereinbar. Die vollständigen Lizenztexte liegen im Image unter `/usr/local/lib/python3.*/site-packages/*.dist-info/`. Die Versionen ändern sich mit Dependabot-Updates; `pip list` im Container zeigt die genauen.
+**Deutsch:** jellyfin-livestream-proxy enthält im Docker-Image die folgenden fremden Komponenten. Alle Lizenzen sind mit der AGPL-3.0 vereinbar. Die vollständigen Lizenztexte liegen im Image unter `/usr/local/lib/python3.*/site-packages/*.dist-info/`. Die Versionen ändern sich mit Dependabot-Updates; `pip list` im Container zeigt die genauen.
 
 | Komponente / Component | Version (1.0.0) | Lizenz / License | Copyright |
 |---|---|---|---|

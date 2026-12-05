@@ -5,11 +5,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from jellyfin_twitch_proxy import guide
-from jellyfin_twitch_proxy.channels import ChannelStore
-from jellyfin_twitch_proxy.jellyfin import JellyfinClient
-from jellyfin_twitch_proxy.monitor import Monitor
-from jellyfin_twitch_proxy.twitch import TwitchClient
+from jellyfin_livestream_proxy import guide
+from jellyfin_livestream_proxy.channels import ChannelStore
+from jellyfin_livestream_proxy.jellyfin import JellyfinClient
+from jellyfin_livestream_proxy.monitor import Monitor
+from jellyfin_livestream_proxy.twitch import TwitchClient
 
 from support import FakeTransport, stream_info, twitch_transport
 

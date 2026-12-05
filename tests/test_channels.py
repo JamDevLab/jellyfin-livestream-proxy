@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from jellyfin_twitch_proxy.channels import ChannelStore, normalize
+from jellyfin_livestream_proxy.channels import ChannelStore, normalize
 
 
 class NormalizeTest(unittest.TestCase):

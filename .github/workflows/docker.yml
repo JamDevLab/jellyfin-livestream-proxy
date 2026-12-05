@@ -1,7 +1,7 @@
 # Builds the image for amd64 and arm64 and pushes it to ghcr.io. A version tag
 # publishes X.Y.Z, X.Y, X and latest; a push to main publishes edge (newest
 # build, for example with a streamlink update that has no release yet).
-# Image name: ghcr.io/jamdevlab/jellyfin-twitch-proxy. A manual run only builds it.
+# Image name: ghcr.io/jamdevlab/jellyfin-livestream-proxy. A manual run only builds it.
 name: Docker
 
 on:
@@ -30,9 +30,9 @@ jobs:
       - name: Check that the tag matches the version
         if: startsWith(github.ref, 'refs/tags/v')
         run: |
-          version=$(PYTHONPATH=src python3 -c "import jellyfin_twitch_proxy; print(jellyfin_twitch_proxy.__version__)")
+          version=$(PYTHONPATH=src python3 -c "import jellyfin_livestream_proxy; print(jellyfin_livestream_proxy.__version__)")
           if [ "v$version" != "$GITHUB_REF_NAME" ]; then
-            echo "::error::Tag $GITHUB_REF_NAME does not match version $version in src/jellyfin_twitch_proxy/__init__.py"
+            echo "::error::Tag $GITHUB_REF_NAME does not match version $version in src/jellyfin_livestream_proxy/__init__.py"
             exit 1
           fi
       - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1  # v4.4.0
@@ -40,7 +40,7 @@ jobs:
       - id: meta
         uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302  # v6.2.0
         with:
-          images: ghcr.io/jamdevlab/jellyfin-twitch-proxy
+          images: ghcr.io/jamdevlab/jellyfin-livestream-proxy
           tags: |
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}

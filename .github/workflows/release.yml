@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - name: Check that the tag matches the version
         run: |
-          version=$(PYTHONPATH=src python3 -c "import jellyfin_twitch_proxy; print(jellyfin_twitch_proxy.__version__)")
+          version=$(PYTHONPATH=src python3 -c "import jellyfin_livestream_proxy; print(jellyfin_livestream_proxy.__version__)")
           if [ "v$version" != "$GITHUB_REF_NAME" ]; then
             echo "::error::Tag $GITHUB_REF_NAME does not match version $version"
             exit 1
@@ -32,4 +32,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           sh tools/release-notes.sh "${GITHUB_REF_NAME#v}" > notes.md
-          gh release create "$GITHUB_REF_NAME" --title "jellyfin-twitch-proxy ${GITHUB_REF_NAME#v}" --notes-file notes.md
+          gh release create "$GITHUB_REF_NAME" --title "jellyfin-livestream-proxy ${GITHUB_REF_NAME#v}" --notes-file notes.md

@@ -24,7 +24,7 @@ class JellyfinClient:
         # The Authorization header is the current way to send an API key;
         # X-Emby-Token is the legacy one.
         quoted = self._api_key.replace('"', "")
-        return {"Authorization": f'MediaBrowser Client="jellyfin-twitch-proxy", Token="{quoted}"'}
+        return {"Authorization": f'MediaBrowser Client="jellyfin-livestream-proxy", Token="{quoted}"'}
 
     def _find_task(self) -> str:
         status, data = self._transport(

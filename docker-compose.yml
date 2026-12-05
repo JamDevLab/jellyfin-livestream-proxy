@@ -1,11 +1,11 @@
-# jellyfin-twitch-proxy: Twitch channels as Live TV in Jellyfin.
+# jellyfin-livestream-proxy: Twitch channels as Live TV in Jellyfin.
 # Setup:  mkdir data, set the variables below, then: docker compose up -d
 # Update: docker compose pull && docker compose up -d     Logs: docker compose logs -f
 # Web page: http://<host>:5096 (add channels there).
 # To build the image from a clone of the repository: docker-compose.dev.yml.
 services:
-  jellyfin-twitch-proxy:
-    image: ghcr.io/jamdevlab/jellyfin-twitch-proxy:latest   # or :1.0.0 (fixed) or :edge (newest build)
+  jellyfin-livestream-proxy:
+    image: ghcr.io/jamdevlab/jellyfin-livestream-proxy:latest   # or :1.0.0 (fixed) or :edge (newest build)
     restart: unless-stopped
     user: "1000:1000"                    # owner of ./data (id -u, id -g)
     # Hardening: no root, no extra rights, read-only file system except /data and /tmp
@@ -23,7 +23,7 @@ services:
       # Jellyfin refreshes its guide when a channel goes live or offline
       JELLYFIN_URL: http://192.168.1.10:8096
       JELLYFIN_API_KEY: ""
-      # JTP_WEB_PASSWORD: change-me-please   # protects the web page, at least 8 characters
-      # JTP_ACCESS_TOKEN: a-long-random-string  # protects playlist, guide and streams
+      # JLP_WEB_PASSWORD: change-me-please   # protects the web page, at least 8 characters
+      # JLP_ACCESS_TOKEN: a-long-random-string  # protects playlist, guide and streams
     volumes:
       - ./data:/data

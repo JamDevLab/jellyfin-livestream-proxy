@@ -97,29 +97,29 @@ def _int(env: Mapping[str, str], name: str, default: int, low: int, high: int) -
 
 def load(env: Mapping[str, str] | None = None) -> Config:
     env = os.environ if env is None else env
-    base_url = _get(env, "JTP_BASE_URL").rstrip("/")
+    base_url = _get(env, "JLP_BASE_URL").rstrip("/")
     if base_url and not base_url.startswith(("http://", "https://")):
-        raise ConfigError(f"JTP_BASE_URL: must start with http:// or https://, got {base_url!r}")
+        raise ConfigError(f"JLP_BASE_URL: must start with http:// or https://, got {base_url!r}")
     jellyfin_url = _get(env, "JELLYFIN_URL").rstrip("/")
     if jellyfin_url and not jellyfin_url.startswith(("http://", "https://")):
         raise ConfigError(f"JELLYFIN_URL: must start with http:// or https://, got {jellyfin_url!r}")
     try:
-        extra = tuple(shlex.split(_get(env, "JTP_STREAMLINK_ARGS")))
+        extra = tuple(shlex.split(_get(env, "JLP_STREAMLINK_ARGS")))
     except ValueError as exc:
-        raise ConfigError(f"JTP_STREAMLINK_ARGS: {exc}") from None
-    password = _get(env, "JTP_WEB_PASSWORD")
+        raise ConfigError(f"JLP_STREAMLINK_ARGS: {exc}") from None
+    password = _get(env, "JLP_WEB_PASSWORD")
     if password and len(password) < 8:
-        raise ConfigError("JTP_WEB_PASSWORD: use at least 8 characters")
-    token = _get(env, "JTP_ACCESS_TOKEN")
+        raise ConfigError("JLP_WEB_PASSWORD: use at least 8 characters")
+    token = _get(env, "JLP_ACCESS_TOKEN")
     if token and (len(token) < 16 or not all((c.isascii() and c.isalnum()) or c in "-_" for c in token)):
-        raise ConfigError("JTP_ACCESS_TOKEN: use at least 16 letters, digits, - or _")
-    quality = _get(env, "JTP_QUALITY") or "best"
+        raise ConfigError("JLP_ACCESS_TOKEN: use at least 16 letters, digits, - or _")
+    quality = _get(env, "JLP_QUALITY") or "best"
     if not all(c.isalnum() or c in ",_+-" for c in quality):
-        raise ConfigError(f"JTP_QUALITY: unexpected characters in {quality!r}")
+        raise ConfigError(f"JLP_QUALITY: unexpected characters in {quality!r}")
     return Config(
-        data_dir=Path(_get(env, "JTP_DATA") or "data"),
-        bind=_get(env, "JTP_BIND") or "0.0.0.0",
-        port=_int(env, "JTP_PORT", 5000, 1, 65535),
+        data_dir=Path(_get(env, "JLP_DATA") or "data"),
+        bind=_get(env, "JLP_BIND") or "0.0.0.0",
+        port=_int(env, "JLP_PORT", 5000, 1, 65535),
         base_url=base_url,
         twitch_client_id=_get(env, "TWITCH_CLIENT_ID", "CLIENT_ID"),
         twitch_client_secret=_get(env, "TWITCH_CLIENT_SECRET", "CLIENT_SECRET"),
@@ -127,10 +127,10 @@ def load(env: Mapping[str, str] | None = None) -> Config:
         jellyfin_api_key=_get(env, "JELLYFIN_API_KEY"),
         web_password=password,
         access_token=token,
-        poll_interval=_int(env, "JTP_POLL_INTERVAL", 120, 30, 3600),
+        poll_interval=_int(env, "JLP_POLL_INTERVAL", 120, 30, 3600),
         quality=quality,
         streamlink_args=extra,
-        status_in_name=_bool(env, "JTP_STATUS_IN_NAME", True),
-        refresh_channel=_bool(env, "JTP_REFRESH_CHANNEL", False),
-        verbose=_bool(env, "JTP_VERBOSE", False),
+        status_in_name=_bool(env, "JLP_STATUS_IN_NAME", True),
+        refresh_channel=_bool(env, "JLP_REFRESH_CHANNEL", False),
+        verbose=_bool(env, "JLP_VERBOSE", False),
     )

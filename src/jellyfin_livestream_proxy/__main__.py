@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Command line: ``python -m jellyfin_twitch_proxy [run|health|check]``."""
+"""Command line: ``python -m jellyfin_livestream_proxy [run|health|check]``."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ from .monitor import Monitor
 from .twitch import TwitchClient
 from .web import App, LogBuffer, make_server
 
-log = logging.getLogger("jellyfin_twitch_proxy")
+log = logging.getLogger("jellyfin_livestream_proxy")
 
 
 def _setup_logging(verbose: bool) -> LogBuffer:
@@ -42,14 +42,14 @@ def run(cfg: config_mod.Config) -> int:
         log.error("cannot listen on %s:%s: %s", cfg.bind, cfg.port, exc)
         return 1
 
-    log.info("jellyfin-twitch-proxy %s on http://%s:%s, %d channels in %s",
+    log.info("jellyfin-livestream-proxy %s on http://%s:%s, %d channels in %s",
              __version__, cfg.bind, cfg.port, len(store.list()), cfg.channels_file)
     if twitch is None:
         log.warning("TWITCH_CLIENT_ID and TWITCH_CLIENT_SECRET are not set: no live status, names or logos")
     if jellyfin is None:
         log.info("JELLYFIN_URL and JELLYFIN_API_KEY are not set: the guide is not refreshed automatically")
     if cfg.web_password == "":
-        log.info("the web page has no password (set JTP_WEB_PASSWORD to add one)")
+        log.info("the web page has no password (set JLP_WEB_PASSWORD to add one)")
 
     def stop(*_):
         monitor.stop()
@@ -75,7 +75,7 @@ def health(cfg: config_mod.Config) -> int:
 
 def check(cfg: config_mod.Config) -> int:
     store = ChannelStore(cfg.channels_file)
-    print(f"jellyfin-twitch-proxy {__version__}")
+    print(f"jellyfin-livestream-proxy {__version__}")
     print(f"web page:      http://{cfg.bind}:{cfg.port}  password: {'yes' if cfg.web_password else 'no'}")
     print(f"channels file: {cfg.channels_file} ({len(store.list())} channels)")
     print(f"Twitch API:    {'set' if cfg.twitch_enabled else 'not set (no live status)'}")
@@ -89,7 +89,7 @@ def check(cfg: config_mod.Config) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        prog="jellyfin-twitch-proxy",
+        prog="jellyfin-livestream-proxy",
         description="Watch Twitch channels as Live TV in Jellyfin. Settings come from environment "
                     "variables, see the README.")
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")

@@ -2,9 +2,9 @@
 import unittest
 from datetime import datetime, timezone
 
-from jellyfin_twitch_proxy.fetch import HttpError
-from jellyfin_twitch_proxy.jellyfin import JellyfinClient
-from jellyfin_twitch_proxy.twitch import TwitchClient
+from jellyfin_livestream_proxy.fetch import HttpError
+from jellyfin_livestream_proxy.jellyfin import JellyfinClient
+from jellyfin_livestream_proxy.twitch import TwitchClient
 
 from support import FakeTransport, stream_info, twitch_transport
 

@@ -1,7 +1,7 @@
 # Builds the image from this clone instead of pulling it:
 #   docker compose -f docker-compose.dev.yml up -d --build
 services:
-  jellyfin-twitch-proxy:
+  jellyfin-livestream-proxy:
     build: .
     restart: unless-stopped
     user: "1000:1000"

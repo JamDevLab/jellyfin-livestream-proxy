@@ -1,4 +1,4 @@
-// Renders the PNG app icons from src/jellyfin_twitch_proxy/assets/favicon.svg.
+// Renders the PNG app icons from src/jellyfin_livestream_proxy/assets/favicon.svg.
 // Usage: node tools/make-icons.mjs   (needs Chrome, see tools/cdp.mjs)
 // icon-192/512: the icon as is, transparent corners. maskable and apple-touch-icon: full square in the
 // accent colour with the icon inside the safe zone, because Android and iOS cut their own shape.
@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { openChrome, screenshot, sleep } from './cdp.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DIR = path.join(ROOT, 'src', 'jellyfin_twitch_proxy', 'assets');
+const DIR = path.join(ROOT, 'src', 'jellyfin_livestream_proxy', 'assets');
 const svg = `data:image/svg+xml;base64,${fs.readFileSync(path.join(DIR, 'favicon.svg')).toString('base64')}`;
 const ACCENT = '#5B3FA0';
 

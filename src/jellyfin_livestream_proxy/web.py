@@ -3,7 +3,7 @@
 
 Jellyfin reads ``/playlist.m3u``, ``/guide.xml`` and ``/stream/<channel>``;
 these need no password. The web page and its actions are protected with
-HTTP basic auth when ``JTP_WEB_PASSWORD`` is set. Standard library only.
+HTTP basic auth when ``JLP_WEB_PASSWORD`` is set. Standard library only.
 """
 
 from __future__ import annotations
@@ -32,7 +32,7 @@ from .streaming import StreamError, StreamProcess
 
 log = logging.getLogger(__name__)
 
-PROJECT_URL = "https://github.com/JamDevLab/jellyfin-twitch-proxy"
+PROJECT_URL = "https://github.com/JamDevLab/jellyfin-livestream-proxy"
 _HOST = re.compile(r"^[A-Za-z0-9.\-]+(?::\d{1,5})?$|^\[[0-9A-Fa-f:.]+\](?::\d{1,5})?$")
 OLD_REFRESH_NAME = "timestream"   # name of the refresh entry before version 1.0
 
@@ -94,8 +94,8 @@ def _manifest() -> bytes:
              {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"},
              {"src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]
     return json.dumps({
-        "name": "jellyfin-twitch-proxy",
-        "short_name": "Twitch Proxy",
+        "name": "jellyfin-livestream-proxy",
+        "short_name": "Livestream Proxy",
         "description": "Twitch channels as Live TV in Jellyfin",
         "id": "/", "start_url": "/", "scope": "/",
         "display": "standalone",
@@ -108,7 +108,7 @@ def _manifest() -> bytes:
 class Handler(BaseHTTPRequestHandler):
     app: App
     lang = "en"
-    server_version = f"jellyfin-twitch-proxy/{__version__}"
+    server_version = f"jellyfin-livestream-proxy/{__version__}"
 
     def log_message(self, fmt: str, *args) -> None:
         log.debug("%s %s", self.address_string(), fmt % args)
@@ -159,11 +159,11 @@ class Handler(BaseHTTPRequestHandler):
             if hmac.compare_digest(given.encode(), password.encode()):
                 return True
         self._send(HTTPStatus.UNAUTHORIZED, b"Password required\n", "text/plain; charset=utf-8",
-                   {"WWW-Authenticate": 'Basic realm="jellyfin-twitch-proxy", charset="UTF-8"'})
+                   {"WWW-Authenticate": 'Basic realm="jellyfin-livestream-proxy", charset="UTF-8"'})
         return False
 
     def _token_ok(self, query: str) -> bool:
-        """Playlist, guide and streams need ?token= when JTP_ACCESS_TOKEN is set."""
+        """Playlist, guide and streams need ?token= when JLP_ACCESS_TOKEN is set."""
         token = self.app.config.access_token
         if not token:
             return True
@@ -351,18 +351,19 @@ class Handler(BaseHTTPRequestHandler):
         page = f"""<!DOCTYPE html>
 <html lang="{self.lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{html.escape(title)} · jellyfin-twitch-proxy</title>
+<title>{html.escape(title)} · jellyfin-livestream-proxy</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-title" content="Twitch Proxy">
+<meta name="apple-mobile-web-app-title" content="Livestream Proxy">
 <meta name="theme-color" content="#5B3FA0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1b1825" media="(prefers-color-scheme: dark)">
 <style>{CSS}</style></head><body>
-<nav><a class="brand" href="/" aria-label="jellyfin-twitch-proxy"><img src="/favicon.svg" width="28" height="28" alt="">
-<span>jellyfin-twitch-proxy</span></a>{tabs}{switch}</nav>
+<nav><a class="brand" href="/" aria-label="jellyfin-livestream-proxy">
+<img src="/favicon.svg" width="28" height="28" alt="">
+<span>jellyfin-livestream-proxy</span></a>{tabs}{switch}</nav>
 <main>{body}</main>
-<footer>jellyfin-twitch-proxy {__version__} · AGPL-3.0-or-later · Copyright (C) {year} JamDevLab ·
+<footer>jellyfin-livestream-proxy {__version__} · AGPL-3.0-or-later · Copyright (C) {year} JamDevLab ·
 <a href="{PROJECT_URL}">{t("footer.source")}</a></footer>
 <script>{SCRIPT}</script>
 </body></html>"""
@@ -500,7 +501,7 @@ class Handler(BaseHTTPRequestHandler):
         return f"""<!DOCTYPE html>
 <html lang="{self.lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{t("offline.title")} · jellyfin-twitch-proxy</title><style>{CSS}</style></head><body>
+<title>{t("offline.title")} · jellyfin-livestream-proxy</title><style>{CSS}</style></head><body>
 <main><h1>{t("offline.title")}</h1><p>{t("offline.text")}</p>
 <p><a class="button" href="/">{t("offline.retry")}</a></p></main></body></html>""".encode()
 
@@ -536,7 +537,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 # be reached does the installed app show the cached offline page. Streams,
 # playlist, guide and form posts are never touched.
 SERVICE_WORKER = """\
-const CACHE = 'jtp-{version}';
+const CACHE = 'jlp-{version}';
 const OFFLINE = '/offline.html';
 self.addEventListener('install', function (event) {
   event.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll([OFFLINE, '/favicon.svg']); }));

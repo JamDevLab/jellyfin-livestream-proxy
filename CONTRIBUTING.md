@@ -11,9 +11,9 @@ Thanks for helping out! For larger changes, please open an issue first so we can
 - Requirements and commands: see [Development](README.md#development).
 - Python 3.11 or newer, standard library only, plus streamlink (`requirements.txt`). Please do not add further dependencies.
 - The tests need no network, no Twitch account and no streamlink; they use fakes for the Twitch and Jellyfin APIs and a small script in place of streamlink.
-- Run it locally with `PYTHONPATH=src python3 -m jellyfin_twitch_proxy` and open http://127.0.0.1:5000.
+- Run it locally with `PYTHONPATH=src python3 -m jellyfin_livestream_proxy` and open http://127.0.0.1:5000.
 - Run `PYTHONPATH=src python3 -m unittest discover -s tests` before opening a pull request. Core logic gets a unit test.
-- UI strings: `src/jellyfin_twitch_proxy/i18n.py` (English and German).
+- UI strings: `src/jellyfin_livestream_proxy/i18n.py` (English and German).
 - If your change affects the look, update the screenshots (see the README, section Development).
 - Add changes to `CHANGELOG.md` (English) and `CHANGELOG.de.md` (German).
 
@@ -39,9 +39,9 @@ Danke, dass du mithelfen möchtest! Bitte öffne bei größeren Änderungen zuer
 - Voraussetzungen und Befehle: siehe [Entwicklung](README.de.md#entwicklung).
 - Python 3.11 oder neuer, nur Standardbibliothek plus streamlink (`requirements.txt`). Bitte keine weiteren Abhängigkeiten hinzufügen.
 - Die Tests brauchen kein Netz, kein Twitch-Konto und kein streamlink; sie nutzen Attrappen für die Twitch- und Jellyfin-API und ein kleines Skript statt streamlink.
-- Lokal starten mit `PYTHONPATH=src python3 -m jellyfin_twitch_proxy`, dann http://127.0.0.1:5000 öffnen.
+- Lokal starten mit `PYTHONPATH=src python3 -m jellyfin_livestream_proxy`, dann http://127.0.0.1:5000 öffnen.
 - Vor dem Pull Request `PYTHONPATH=src python3 -m unittest discover -s tests` ausführen. Kernlogik bekommt einen Unit-Test.
-- Oberflächentexte: `src/jellyfin_twitch_proxy/i18n.py` (Englisch und Deutsch).
+- Oberflächentexte: `src/jellyfin_livestream_proxy/i18n.py` (Englisch und Deutsch).
 - Wenn sich das Aussehen ändert, die Screenshots neu erzeugen (siehe README, Abschnitt Entwicklung).
 - Änderungen in `CHANGELOG.md` (Englisch) und `CHANGELOG.de.md` (Deutsch) eintragen.
 

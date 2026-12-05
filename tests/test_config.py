@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from jellyfin_twitch_proxy.config import ConfigError, load
+from jellyfin_livestream_proxy.config import ConfigError, load
 
 
 class ConfigTest(unittest.TestCase):
@@ -32,22 +32,22 @@ class ConfigTest(unittest.TestCase):
             load({"JELLYFIN_API_KEY_FILE": "/does/not/exist"})
 
     def test_urls_trimmed_and_checked(self):
-        cfg = load({"JELLYFIN_URL": "http://jf:8096/", "JTP_BASE_URL": "https://tv.example/"})
+        cfg = load({"JELLYFIN_URL": "http://jf:8096/", "JLP_BASE_URL": "https://tv.example/"})
         self.assertEqual(cfg.jellyfin_url, "http://jf:8096")
         self.assertEqual(cfg.base_url, "https://tv.example")
         with self.assertRaises(ConfigError):
             load({"JELLYFIN_URL": "jf:8096"})
 
     def test_bad_values(self):
-        for env in ({"JTP_PORT": "x"}, {"JTP_PORT": "70000"}, {"JTP_POLL_INTERVAL": "5"},
-                    {"JTP_STATUS_IN_NAME": "maybe"}, {"JTP_WEB_PASSWORD": "short"},
-                    {"JTP_QUALITY": "best; rm -rf"}, {"JTP_STREAMLINK_ARGS": "'unclosed"},
-                    {"JTP_ACCESS_TOKEN": "short"}, {"JTP_ACCESS_TOKEN": "x" * 15 + "?"}):
+        for env in ({"JLP_PORT": "x"}, {"JLP_PORT": "70000"}, {"JLP_POLL_INTERVAL": "5"},
+                    {"JLP_STATUS_IN_NAME": "maybe"}, {"JLP_WEB_PASSWORD": "short"},
+                    {"JLP_QUALITY": "best; rm -rf"}, {"JLP_STREAMLINK_ARGS": "'unclosed"},
+                    {"JLP_ACCESS_TOKEN": "short"}, {"JLP_ACCESS_TOKEN": "x" * 15 + "?"}):
             with self.subTest(env=env), self.assertRaises(ConfigError):
                 load(env)
 
     def test_streamlink_args_split(self):
-        cfg = load({"JTP_STREAMLINK_ARGS": "--twitch-low-latency --hls-live-edge 2"})
+        cfg = load({"JLP_STREAMLINK_ARGS": "--twitch-low-latency --hls-live-edge 2"})
         self.assertEqual(cfg.streamlink_args, ("--twitch-low-latency", "--hls-live-edge", "2"))
 
 

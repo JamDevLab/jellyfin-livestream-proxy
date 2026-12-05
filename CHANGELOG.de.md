@@ -21,8 +21,8 @@ werden.
 - Neue Webseite mit Live-Status, Zuschauern, Kanalreihenfolge, Log-Seite und
   Kopier-Knöpfen für die Jellyfin-URLs. Kanäle lassen sich per Name, `@name`
   oder twitch.tv-Link hinzufügen.
-- Optionales Passwort für die Webseite (`JTP_WEB_PASSWORD`) und optionaler
-  Token für Playlist, Programm und Streams (`JTP_ACCESS_TOKEN`).
+- Optionales Passwort für die Webseite (`JLP_WEB_PASSWORD`) und optionaler
+  Token für Playlist, Programm und Streams (`JLP_ACCESS_TOKEN`).
 - Einstellungen für Qualität, zusätzliche streamlink-Optionen, Abfrageintervall,
   Basis-URL und den Aktualisieren-Kanal; Geheimnisse können aus `*_FILE`-Dateien
   kommen.
@@ -45,6 +45,11 @@ werden.
   Komponenten.
 
 ### Geändert
+
+- Umbenannt von jellyfin-twitch-proxy in jellyfin-livestream-proxy (Repository,
+  Docker-Image `ghcr.io/jamdevlab/jellyfin-livestream-proxy`, Python-Paket),
+  weil Twitch andere Projekte bittet, seinen Namen nicht zu verwenden.
+  Einstellungen nutzen das Präfix `JLP_`.
 
 - Alle Streams laufen über den Web-Port. streamlink schreibt in die
   HTTP-Antwort, die Ports 8888 bis 8892 und die Weiterleitung fallen weg, und
@@ -73,5 +78,5 @@ werden.
 - Das Programm löscht und schreibt nicht mehr bei jeder Anfrage eine gemeinsame
   Datei neu.
 
-[Unreleased]: https://github.com/JamDevLab/jellyfin-twitch-proxy/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/JamDevLab/jellyfin-twitch-proxy/releases/tag/v1.0.0
+[Unreleased]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/JamDevLab/jellyfin-livestream-proxy/releases/tag/v1.0.0

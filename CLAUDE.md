@@ -5,7 +5,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first; everything there applies.
 
 ## Project
 
-jellyfin-twitch-proxy gives Jellyfin an M3U tuner and an XMLTV guide for a
+jellyfin-livestream-proxy gives Jellyfin an M3U tuner and an XMLTV guide for a
 list of Twitch channels and plays them through streamlink. It polls the
 Twitch Helix API for the live status and starts the Jellyfin task "Refresh
 Guide" when it changes. License: AGPL-3.0-or-later (GPL-3.0 before 1.0).
@@ -13,9 +13,9 @@ Profile: docker-service (JamDevLab playbook, `~/workspace/01-opensource-playbook
 
 ## Layout
 
-- `src/jellyfin_twitch_proxy/`: the package.
+- `src/jellyfin_livestream_proxy/`: the package.
   - `__main__.py`: command line (`run`, `health`, `check`), logging, signals.
-  - `config.py`: settings from environment variables (`JTP_*`, Twitch and
+  - `config.py`: settings from environment variables (`JLP_*`, Twitch and
     Jellyfin variables, `*_FILE` for secrets, old 0.x names).
   - `channels.py`: channel name check and the `channels.txt` store.
   - `fetch.py`: JSON over urllib; the transport is replaceable in tests.
@@ -45,8 +45,8 @@ Profile: docker-service (JamDevLab playbook, `~/workspace/01-opensource-playbook
 
 ```sh
 PYTHONPATH=src python3 -m unittest discover -s tests
-PYTHONPATH=src python3 -m jellyfin_twitch_proxy check
-PYTHONPATH=src JTP_VERBOSE=1 python3 -m jellyfin_twitch_proxy
+PYTHONPATH=src python3 -m jellyfin_livestream_proxy check
+PYTHONPATH=src JLP_VERBOSE=1 python3 -m jellyfin_livestream_proxy
 .venv/bin/ruff check .                     # pip install -r requirements-dev.txt
 node tools/make-screenshots.mjs && node tools/make-social.mjs   # after UI changes
 ```
@@ -91,10 +91,10 @@ Run the whole suite before you call a change done.
 ## Releases
 
 - Work happens on `next`; `main` gets it through a pull request.
-- A `v*` tag publishes the Docker image `ghcr.io/jamdevlab/jellyfin-twitch-proxy`
+- A `v*` tag publishes the Docker image `ghcr.io/jamdevlab/jellyfin-livestream-proxy`
   (tags VERSION, MAJOR.MINOR, MAJOR, latest) and creates the GitHub release
   from the changelog. Every push to `main` publishes the tag `edge`. The tag must match `__version__` in
-  `src/jellyfin_twitch_proxy/__init__.py`.
+  `src/jellyfin_livestream_proxy/__init__.py`.
 - Version examples also appear in the READMEs, `docker-compose.yml` and the
   bug report template.
 - Pushing, merging, tagging and releasing need the maintainer's explicit go.
@@ -112,3 +112,7 @@ Run the whole suite before you call a change done.
 - No `pyproject.toml` version: the version lives in `__init__.py`
   (`__version__`); `pyproject.toml` only configures ruff.
 - Feature lists without bold keywords (house style of this repo, see Docs).
+- Renamed from jellyfin-twitch-proxy before 1.0 (Twitch asks third parties
+  not to use its name). Do not bring "Twitch" back into names of the repo,
+  image, package or app; describing it ("for Twitch") is fine. The old image
+  `ghcr.io/jamdevlab/jellyfin-twitch-proxy` stays frozen at 0.x.

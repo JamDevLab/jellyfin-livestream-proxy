@@ -1,21 +1,21 @@
 <div align="center">
 
-<img src="src/jellyfin_twitch_proxy/assets/favicon.svg" width="96" alt="jellyfin-twitch-proxy Symbol">
+<img src="src/jellyfin_livestream_proxy/assets/favicon.svg" width="96" alt="jellyfin-livestream-proxy Symbol">
 
-# jellyfin-twitch-proxy
+# jellyfin-livestream-proxy
 
 ### Twitch-Kanäle als Live-TV in Jellyfin
 
 [English](README.md) · **Deutsch**
 
-[![Release](https://img.shields.io/github/v/release/JamDevLab/jellyfin-twitch-proxy)](https://github.com/JamDevLab/jellyfin-twitch-proxy/releases)
+[![Release](https://img.shields.io/github/v/release/JamDevLab/jellyfin-livestream-proxy)](https://github.com/JamDevLab/jellyfin-livestream-proxy/releases)
 [![Lizenz: AGPL-3.0-or-later](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue)](LICENSE)
-[![CI](https://github.com/JamDevLab/jellyfin-twitch-proxy/actions/workflows/ci.yml/badge.svg)](https://github.com/JamDevLab/jellyfin-twitch-proxy/actions/workflows/ci.yml)
-[![Docker](https://img.shields.io/badge/docker-ghcr.io-blue)](https://github.com/JamDevLab/jellyfin-twitch-proxy/pkgs/container/jellyfin-twitch-proxy)
+[![CI](https://github.com/JamDevLab/jellyfin-livestream-proxy/actions/workflows/ci.yml/badge.svg)](https://github.com/JamDevLab/jellyfin-livestream-proxy/actions/workflows/ci.yml)
+[![Docker](https://img.shields.io/badge/docker-ghcr.io-blue)](https://github.com/JamDevLab/jellyfin-livestream-proxy/pkgs/container/jellyfin-livestream-proxy)
 
 </div>
 
-`jellyfin-twitch-proxy` stellt Jellyfin einen M3U-Tuner und ein XMLTV-Programm
+`jellyfin-livestream-proxy` stellt Jellyfin einen M3U-Tuner und ein XMLTV-Programm
 für eine Liste von Twitch-Kanälen bereit. In Jellyfin erscheinen sie unter
 Live-TV wie normale Fernsehsender. Der Kanalname zeigt, ob der Stream live
 ist, das Programm zeigt Streamtitel und Spiel, und Jellyfin aktualisiert das
@@ -49,12 +49,12 @@ Die Kanalliste bleibt in `channels.txt` auf deinem Server.
 ## Schnellstart
 
 Mit Docker Compose. Das Image liegt in der GitHub Container Registry
-(`ghcr.io/jamdevlab/jellyfin-twitch-proxy`), ein Klon ist nicht nötig:
+(`ghcr.io/jamdevlab/jellyfin-livestream-proxy`), ein Klon ist nicht nötig:
 
 ```sh
-mkdir jellyfin-twitch-proxy && cd jellyfin-twitch-proxy
+mkdir jellyfin-livestream-proxy && cd jellyfin-livestream-proxy
 mkdir data
-curl -fsSLO https://raw.githubusercontent.com/JamDevLab/jellyfin-twitch-proxy/main/docker-compose.yml
+curl -fsSLO https://raw.githubusercontent.com/JamDevLab/jellyfin-livestream-proxy/main/docker-compose.yml
 # die Variablen in docker-compose.yml ausfüllen (siehe unten)
 docker compose up -d
 ```
@@ -64,14 +64,14 @@ beiden URLs in Jellyfin eintragen (siehe [Jellyfin einrichten](#jellyfin-einrich
 Die `docker-compose.yml`:
 
 ```yaml
-# jellyfin-twitch-proxy: Twitch channels as Live TV in Jellyfin.
+# jellyfin-livestream-proxy: Twitch channels as Live TV in Jellyfin.
 # Setup:  mkdir data, set the variables below, then: docker compose up -d
 # Update: docker compose pull && docker compose up -d     Logs: docker compose logs -f
 # Web page: http://<host>:5096 (add channels there).
 # To build the image from a clone of the repository: docker-compose.dev.yml.
 services:
-  jellyfin-twitch-proxy:
-    image: ghcr.io/jamdevlab/jellyfin-twitch-proxy:latest   # or :1.0.0 (fixed) or :edge (newest build)
+  jellyfin-livestream-proxy:
+    image: ghcr.io/jamdevlab/jellyfin-livestream-proxy:latest   # or :1.0.0 (fixed) or :edge (newest build)
     restart: unless-stopped
     user: "1000:1000"                    # owner of ./data (id -u, id -g)
     # Hardening: no root, no extra rights, read-only file system except /data and /tmp
@@ -89,8 +89,8 @@ services:
       # Jellyfin refreshes its guide when a channel goes live or offline
       JELLYFIN_URL: http://192.168.1.10:8096
       JELLYFIN_API_KEY: ""
-      # JTP_WEB_PASSWORD: change-me-please   # protects the web page, at least 8 characters
-      # JTP_ACCESS_TOKEN: a-long-random-string  # protects playlist, guide and streams
+      # JLP_WEB_PASSWORD: change-me-please   # protects the web page, at least 8 characters
+      # JLP_ACCESS_TOKEN: a-long-random-string  # protects playlist, guide and streams
     volumes:
       - ./data:/data
 ```
@@ -99,7 +99,7 @@ Ohne Docker (braucht Python 3.11 oder neuer):
 
 ```sh
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-PYTHONPATH=src .venv/bin/python -m jellyfin_twitch_proxy
+PYTHONPATH=src .venv/bin/python -m jellyfin_livestream_proxy
 ```
 
 Alle Einstellungen und Tipps zur Fehlersuche stehen in
@@ -135,7 +135,7 @@ Die Webseite passt sich kleinen Bildschirmen an, so lassen sich die Kanäle
 auch vom Sofa aus verwalten. Zum Installieren als App muss die Seite über
 HTTPS geöffnet werden (Browser erlauben Apps nur auf sicheren Adressen). Dazu
 die Seite hinter einen Reverse Proxy mit HTTPS stellen, der im Heimnetz
-bleibt, `JTP_WEB_PASSWORD` setzen und im Browser "App installieren" oder "Zum
+bleibt, `JLP_WEB_PASSWORD` setzen und im Browser "App installieren" oder "Zum
 Startbildschirm" wählen. Über einfaches `http://` funktioniert die Seite
 genauso; sie lässt sich dann als Lesezeichen auf dem Startbildschirm ablegen.
 
@@ -143,7 +143,7 @@ genauso; sie lässt sich dann als Lesezeichen auf dem Startbildschirm ablegen.
 
 Der Proxy ist für das Heimnetz gedacht. Den Port bitte nicht aus dem Internet
 erreichbar machen. Wenn andere Personen ihn erreichen können,
-`JTP_WEB_PASSWORD` und `JTP_ACCESS_TOKEN` setzen, damit nur Jellyfin Playlist
+`JLP_WEB_PASSWORD` und `JLP_ACCESS_TOKEN` setzen, damit nur Jellyfin Playlist
 und Streams nutzen kann. Sicherheitsprobleme bitte wie in
 [SECURITY.md](SECURITY.md) beschrieben melden.
 
@@ -157,7 +157,7 @@ node tools/make-screenshots.mjs && node tools/make-social.mjs  # Screenshots, So
 node tools/make-icons.mjs                               # PNG-Icons aus dem SVG
 ```
 
-Der Code liegt in `src/jellyfin_twitch_proxy/`, die Texte der Webseite in
+Der Code liegt in `src/jellyfin_livestream_proxy/`, die Texte der Webseite in
 `i18n.py`. Ein Release ist ein Tag `vX.Y.Z`, der zu `__version__` passt;
 GitHub Actions führt dann die Tests aus, veröffentlicht das Image und legt
 das Release aus dem Changelog an ([CHANGELOG.de.md](CHANGELOG.de.md)).
@@ -183,7 +183,7 @@ können. Fehler bitte als Issue, Sicherheitslücken privat melden (siehe
 
 Copyright (C) 2026 JamDevLab
 
-jellyfin-twitch-proxy steht unter der GNU Affero General Public License v3.0
+jellyfin-livestream-proxy steht unter der GNU Affero General Public License v3.0
 oder später (AGPL-3.0-or-later), siehe [LICENSE](LICENSE). Versionen vor 1.0
 wurden unter der GPL-3.0 veröffentlicht. Fremde Komponenten im Docker-Image,
 etwa [streamlink](https://streamlink.github.io/) (BSD-2-Clause), stehen in
@@ -191,6 +191,8 @@ etwa [streamlink](https://streamlink.github.io/) (BSD-2-Clause), stehen in
 
 Twitch ist eine Marke der Twitch Interactive, Inc. Dieses Projekt steht in
 keiner Verbindung zu Twitch oder Jellyfin und wird von ihnen nicht unterstützt.
+Vor Version 1.0 hieß es `jellyfin-twitch-proxy`; es wurde umbenannt, weil Twitch
+andere Projekte bittet, "Twitch" nicht im Namen zu tragen. Unterstützt wird nur Twitch.
 
 Der Proxy ist dafür gedacht, öffentlich verfügbare Streams selbst im eigenen
 Heimnetz anzusehen. Er nimmt keine Streams auf, speichert sie nicht und macht

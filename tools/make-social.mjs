@@ -11,11 +11,11 @@ import { fileURLToPath } from 'node:url';
 
 // ---- Edit this block per project ------------------------------------------------------------
 const CONFIG = {
-  name: 'jellyfin-twitch-proxy',
+  name: 'jellyfin-livestream-proxy',
   tag: 'Twitch channels as Live TV in Jellyfin',  // same text as in the README header
-  sub: ['M3U tuner, XMLTV guide and live status.'],
+  sub: [],  // the long name takes three lines, no room for a subline
   foot: ['AGPL-3.0', 'Self-hosted', 'Docker'],  // shown after "Open source ·"
-  icon: 'src/jellyfin_twitch_proxy/assets/favicon.svg',
+  icon: 'src/jellyfin_livestream_proxy/assets/favicon.svg',
   colors: { bg: '#121019', glow: '#2c2443', text: '#e7e4f0', accent: '#B49BEA', muted: '#a39db6', frame: '#302b40' },
   // phones: 1-3 phone screenshots, centre first | watches: 1-3 round watch screenshots, centre first
   // window: one screenshot in a window frame
@@ -23,7 +23,7 @@ const CONFIG = {
   variant: 'phones',
   phones: ['docs/screenshots/en/phone.png'],
   watches: ['docs/screenshots/en/phone.png'],
-  window: { image: 'docs/screenshots/en/desktop.png', title: 'jellyfin-twitch-proxy' },
+  window: { image: 'docs/screenshots/en/desktop.png', title: 'jellyfin-livestream-proxy' },
   terminal: { file: 'docs/social-terminal.txt', title: 'bash' },
   chips: ['M3U tuner', 'XMLTV guide', 'Live status'],
   out: 'docs/social-preview.png',

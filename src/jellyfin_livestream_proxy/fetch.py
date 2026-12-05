@@ -11,7 +11,7 @@ from typing import Any, Callable
 
 from . import __version__
 
-USER_AGENT = f"jellyfin-twitch-proxy/{__version__}"
+USER_AGENT = f"jellyfin-livestream-proxy/{__version__}"
 
 
 class HttpError(Exception):

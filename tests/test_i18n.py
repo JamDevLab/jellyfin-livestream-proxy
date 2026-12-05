@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 import unittest
 
-from jellyfin_twitch_proxy import i18n
+from jellyfin_livestream_proxy import i18n
 
 
 class I18nTest(unittest.TestCase):

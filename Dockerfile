@@ -16,16 +16,16 @@ ENV PYTHONPATH=/app/src \
     PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     XDG_CACHE_HOME=/tmp/cache \
-    JTP_DATA=/data \
-    JTP_BIND=0.0.0.0 \
-    JTP_PORT=5000
+    JLP_DATA=/data \
+    JLP_BIND=0.0.0.0 \
+    JLP_PORT=5000
 
 VOLUME /data
 EXPOSE 5000
 USER proxy
 
 HEALTHCHECK --interval=30s --timeout=10s --start-period=20s --retries=3 \
-    CMD ["python", "-m", "jellyfin_twitch_proxy", "health"]
+    CMD ["python", "-m", "jellyfin_livestream_proxy", "health"]
 
-ENTRYPOINT ["python", "-m", "jellyfin_twitch_proxy"]
+ENTRYPOINT ["python", "-m", "jellyfin_livestream_proxy"]
 CMD ["run"]

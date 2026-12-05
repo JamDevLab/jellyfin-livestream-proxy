@@ -10,7 +10,7 @@ from .monitor import Snapshot
 
 LIVE = "\U0001F534"     # red circle, like the live dot on Twitch
 OFFLINE = "⚫"      # black circle
-REFRESH_ID = "jtp-refresh"
+REFRESH_ID = "jlp-refresh"
 XMLTV_TIME = "%Y%m%d%H%M%S %z"
 
 
@@ -70,7 +70,7 @@ def xmltv(snapshot: Snapshot, *, now: datetime | None = None) -> bytes:
     now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
     hour = now.replace(minute=0, second=0, microsecond=0)
     until = hour + timedelta(hours=12)
-    tv = ET.Element("tv", {"generator-info-name": "jellyfin-twitch-proxy",
+    tv = ET.Element("tv", {"generator-info-name": "jellyfin-livestream-proxy",
                            "source-info-name": "Twitch", "source-info-url": "https://www.twitch.tv"})
     for login in snapshot.channels:
         channel = ET.SubElement(tv, "channel", id=login)

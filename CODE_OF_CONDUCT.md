@@ -40,7 +40,7 @@ This Code of Conduct applies within all community spaces, and also applies when 
 
 ### Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the community leaders responsible for enforcement at GitHub, using **"Report content"** on the comment, issue or pull request in question (with this repository, reports go to the maintainers), or privately via <https://github.com/JamDevLab/jellyfin-twitch-proxy/security/advisories/new> if a private channel is needed. All complaints will be reviewed and investigated promptly and fairly.
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the community leaders responsible for enforcement at GitHub, using **"Report content"** on the comment, issue or pull request in question (with this repository, reports go to the maintainers), or privately via <https://github.com/JamDevLab/jellyfin-livestream-proxy/security/advisories/new> if a private channel is needed. All complaints will be reviewed and investigated promptly and fairly.
 
 All community leaders are obligated to respect the privacy and security of the reporter of any incident.
 
@@ -126,7 +126,7 @@ Dieser Verhaltenskodex gilt für alle Gemeinschaftsbereiche und gilt auch, wenn 
 
 ### Durchsetzung
 
-Fälle von missbräuchlichem, belästigendem oder anderweitig inakzeptablem Verhalten können unter GitHub über **„Inhalt melden“ (Report content)** am betreffenden Kommentar, Issue oder Pull Request (bei diesem Repository gehen Meldungen an die Maintainer) oder, falls ein privater Weg nötig ist, über <https://github.com/JamDevLab/jellyfin-twitch-proxy/security/advisories/new> der für die Durchsetzung zuständigen Gemeinschaftsleitung gemeldet werden. Alle Beschwerden werden zeitnah und fair geprüft und ermittelt.
+Fälle von missbräuchlichem, belästigendem oder anderweitig inakzeptablem Verhalten können unter GitHub über **„Inhalt melden“ (Report content)** am betreffenden Kommentar, Issue oder Pull Request (bei diesem Repository gehen Meldungen an die Maintainer) oder, falls ein privater Weg nötig ist, über <https://github.com/JamDevLab/jellyfin-livestream-proxy/security/advisories/new> der für die Durchsetzung zuständigen Gemeinschaftsleitung gemeldet werden. Alle Beschwerden werden zeitnah und fair geprüft und ermittelt.
 
 Die gesamte Gemeinschaftsleitung ist verpflichtet, die Privatsphäre und die Sicherheit derjenigen, die einen Vorfall gemeldet haben, zu respektieren.
 
