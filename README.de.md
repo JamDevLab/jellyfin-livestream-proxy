@@ -72,7 +72,7 @@ Die `docker-compose.yml`:
 # To build the image from a clone of the repository: docker-compose.dev.yml.
 services:
   jellyfin-livestream-proxy:
-    image: ghcr.io/jamdevlab/jellyfin-livestream-proxy:latest   # or :1.1.0 (fixed) or :edge (newest build)
+    image: ghcr.io/jamdevlab/jellyfin-livestream-proxy:latest   # or :1.1.1 (fixed) or :edge (newest build)
     restart: unless-stopped
     user: "1000:1000"                    # owner of ./data (id -u, id -g)
     # Hardening: no root, no extra rights, read-only file system except /data and /tmp

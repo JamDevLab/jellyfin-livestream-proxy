@@ -58,7 +58,7 @@ Movie lists.
 
 | Tag | Meaning |
 |-----|---------|
-| `latest`, `1`, `1.1`, `1.1.0` | Releases (version tags). |
+| `latest`, `1`, `1.1`, `1.1.1` | Releases (version tags). |
 | `edge` | Newest build of the main branch. It gets streamlink updates first, for example when Twitch changed its player and the last release stopped working, but it is not tested by hand. |
 
 ## Troubleshooting
