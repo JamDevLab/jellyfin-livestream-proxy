@@ -13,6 +13,27 @@ OFFLINE = "⚫"      # black circle
 REFRESH_ID = "jlp-refresh"
 XMLTV_TIME = "%Y%m%d%H%M%S %z"
 
+# Jellyfin sorts programmes into Sports, News, Kids and Movies by category name
+# (Dashboard > Live TV > TV Guide Data Providers). These Twitch categories get an
+# extra category from Jellyfin's default lists, so its guide filters find them.
+GENRES = {
+    "sports": "Sports",
+    "fitness & health": "Sports",
+    "politics": "News",
+    "science & technology": "Documentary",
+    "travel & outdoors": "Documentary",
+}
+SPORTS_GAMES = ("ea sports", "nba 2k", "madden nfl", "nhl", "mlb the show", "rocket league")
+
+
+def categories(game: str) -> list[str]:
+    """The Twitch category itself, plus a Jellyfin genre when one fits."""
+    if not game:
+        return []
+    key = game.lower()
+    genre = GENRES.get(key) or ("Sports" if key.startswith(SPORTS_GAMES) else "")
+    return [game, genre] if genre else [game]
+
 
 def _attr(value: str) -> str:
     """M3U attributes are quoted; a quote or line break would break the line."""
@@ -47,15 +68,17 @@ def playlist(snapshot: Snapshot, base_url: str, *, status_in_name: bool = True,
     return "\n".join(lines) + "\n"
 
 
-def _programme(tv: ET.Element, channel: str, start: datetime, stop: datetime,
-               title: str, desc: str = "", category: str = "", live: bool = False) -> None:
+def _programme(tv: ET.Element, channel: str, start: datetime, stop: datetime, title: str,
+               desc: str = "", cats: list[str] | None = None, icon: str = "", live: bool = False) -> None:
     prog = ET.SubElement(tv, "programme", start=start.strftime(XMLTV_TIME),
                          stop=stop.strftime(XMLTV_TIME), channel=channel)
     ET.SubElement(prog, "title").text = title
     if desc:
         ET.SubElement(prog, "desc").text = desc
-    if category:
+    for category in cats or []:
         ET.SubElement(prog, "category").text = category
+    if icon:
+        ET.SubElement(prog, "icon", src=icon)
     if live:
         ET.SubElement(prog, "live")
 
@@ -63,9 +86,10 @@ def _programme(tv: ET.Element, channel: str, start: datetime, stop: datetime,
 def xmltv(snapshot: Snapshot, *, now: datetime | None = None) -> bytes:
     """Programmes cover the next 12 hours, so the guide is never empty.
 
-    A live channel shows the stream title from the stream start. An offline
-    channel shows "Offline" from the start of the current hour. After every
-    status change the guide is rebuilt and Jellyfin reads it again.
+    A live channel shows the stream title from the stream start, with the live
+    preview as picture. An offline channel shows "Offline" from the start of
+    the current hour, with its last title and category when Twitch knows them.
+    After every status change the guide is rebuilt and Jellyfin reads it again.
     """
     now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
     hour = now.replace(minute=0, second=0, microsecond=0)
@@ -85,9 +109,15 @@ def xmltv(snapshot: Snapshot, *, now: datetime | None = None) -> bytes:
             start = min(stream.started_at.astimezone(timezone.utc), hour)
             desc = f"{name} plays {stream.game}." if stream.game else f"Live stream of {name}."
             _programme(tv, login, start, until, stream.title or f"{name} is live",
-                       desc, stream.game, live=True)
+                       desc, categories(stream.game), snapshot.picture(login), live=True)
         elif snapshot.known:
-            _programme(tv, login, hour, until, "Offline", f"{name} is not streaming right now.")
+            desc = f"{name} is not streaming right now."
+            last = snapshot.info.get(login)
+            if last and last.title:
+                desc += f" Last stream: {last.title}" + (f" ({last.game})." if last.game else ".")
+            # only the Twitch category: an offline channel should not show up under Sports
+            _programme(tv, login, hour, until, "Offline", desc,
+                       [last.game] if last and last.game else [], snapshot.picture(login))
         else:
             _programme(tv, login, hour, until, name, f"Twitch channel of {name}.")
     ET.indent(tv)

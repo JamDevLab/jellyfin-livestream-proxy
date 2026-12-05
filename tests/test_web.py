@@ -20,7 +20,7 @@ from jellyfin_livestream_proxy.monitor import Monitor
 from jellyfin_livestream_proxy.twitch import TwitchClient
 from jellyfin_livestream_proxy.web import App, make_server
 
-from support import stream_info, twitch_transport
+from support import channel_info, stream_info, twitch_transport
 
 DATA = b"\x47" + b"x" * 187  # one MPEG-TS sized packet
 FAKE_OK = [sys.executable, "-c", f"import sys; sys.stdout.buffer.write({DATA!r} * 500)"]
@@ -37,12 +37,15 @@ class WebTest(unittest.TestCase):
     config = Config()
     fake = FAKE_OK
     twitch_live: dict = {}
+    twitch_users: dict = {}
+    twitch_channels: dict = {}
 
     def setUp(self):
         self.config = replace(type(self).config, data_dir=Path(tempfile.mkdtemp()))
         self.store = ChannelStore(self.config.channels_file)
         self.store.add("nasa")
-        twitch = TwitchClient("id", "s", twitch_transport(live=self.twitch_live)) if self.twitch_live else None
+        twitch = TwitchClient("id", "s", twitch_transport(live=self.twitch_live, users=self.twitch_users,
+                                                     channels=self.twitch_channels)) if self.twitch_live else None
         self.monitor = Monitor(self.store, twitch, None, 60)
         if twitch:
             self.monitor.poll()
@@ -193,6 +196,12 @@ class FailingStreamTest(WebTest):
 
 class OfflineTest(WebTest):
     twitch_live = {"twitch": stream_info()}
+    twitch_users = {"nasa": {"display_name": "NASA"}}
+    twitch_channels = {"nasa": channel_info(title="Moon <landing>")}
+
+    def test_last_stream_shown(self):
+        _, body, _ = self.get("/")
+        self.assertIn(b"Last stream: Moon &lt;landing&gt;", body)
 
     def test_offline_channel_not_started(self):
         status, body, _ = self.get("/stream/nasa")

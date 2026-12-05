@@ -11,16 +11,16 @@ from jellyfin_livestream_proxy.jellyfin import JellyfinClient
 from jellyfin_livestream_proxy.monitor import Monitor
 from jellyfin_livestream_proxy.twitch import TwitchClient
 
-from support import FakeTransport, stream_info, twitch_transport
+from support import FakeTransport, channel_info, stream_info, twitch_transport
 
 NOW = datetime(2026, 12, 5, 19, 30, tzinfo=timezone.utc)
 
 
-def make(live=None, users=None, jellyfin=True):
+def make(live=None, users=None, jellyfin=True, channels=None, games=None):
     store = ChannelStore(Path(tempfile.mkdtemp()) / "channels.txt")
     for name in ("nasa", "twitchgaming"):
         store.add(name)
-    tw = twitch_transport(live=live, users=users)
+    tw = twitch_transport(live=live, users=users, channels=channels, games=games)
     jf = FakeTransport()
     jf.route("GET", "/ScheduledTasks", (200, [{"Key": "RefreshGuide", "Id": "t"}]))
     jf.route("POST", "/ScheduledTasks/Running/t", (204, None))
@@ -88,10 +88,38 @@ class MonitorTest(unittest.TestCase):
         self.assertEqual(monitor.snapshot().watching, {})
 
 
+class DetailsTest(unittest.TestCase):
+    USERS = {"nasa": {"display_name": "NASA"}, "twitchgaming": {"display_name": "TwitchGaming"}}
+
+    def test_last_title_and_pictures(self):
+        monitor, tw, _ = make(live={"nasa": stream_info(game_id="743")}, users=self.USERS,
+                              channels={"twitchgaming": channel_info(game_id="509670")},
+                              games={"509670": "https://box/509670-{width}x{height}.jpg"}, jellyfin=False)
+        monitor.poll()
+        snap = monitor.snapshot()
+        self.assertEqual(snap.info["twitchgaming"].title, "Last time")
+        self.assertEqual(snap.picture("twitchgaming"), "https://box/509670-285x380.jpg")
+        self.assertRegex(snap.picture("nasa"), r"^https://img/live-1280x720\.jpg\?t=\d+$")
+        monitor.poll()  # known categories are not asked again
+        self.assertEqual(sum(1 for c in tw.calls if "/helix/games" in c[1]), 1)
+
+    def test_details_error_keeps_status(self):
+        monitor, tw, _ = make(live={"nasa": stream_info()}, users=self.USERS, jellyfin=False)
+        tw.route("GET", "/helix/channels", (500, {"message": "boom"}))
+        monitor.poll()
+        snap = monitor.snapshot()
+        self.assertIn("nasa", snap.live)
+        self.assertEqual(snap.twitch_error, "")
+        self.assertEqual(snap.picture("twitchgaming"), "")
+
+
 class GuideTest(unittest.TestCase):
     def snapshot(self, known=True):
-        monitor, _, _ = make(live={"nasa": stream_info(title='Say "hi"\nnow')},
-                             users={"nasa": {"display_name": "NASA", "profile_image_url": "https://i/a.png"}},
+        monitor, _, _ = make(live={"nasa": stream_info(title='Say "hi"\nnow', game="Sports")},
+                             users={"nasa": {"display_name": "NASA", "profile_image_url": "https://i/a.png"},
+                                    "twitchgaming": {"display_name": "twitchgaming"}},
+                             channels={"twitchgaming": channel_info()},
+                             games={"509670": "https://box/{width}x{height}.jpg"},
                              jellyfin=False)
         if known:
             monitor.poll()
@@ -123,10 +151,28 @@ class GuideTest(unittest.TestCase):
         self.assertEqual(nasa.get("start"), "20261205180000 +0000")
         self.assertEqual(nasa.get("stop"), "20261206070000 +0000")
         self.assertEqual(nasa.findtext("title"), 'Say "hi"\nnow')
-        self.assertEqual(nasa.findtext("category"), "Chess")
+        self.assertEqual([c.text for c in nasa.iter("category")], ["Sports", "Sports"])
+        self.assertTrue(nasa.find("icon").get("src").startswith("https://img/live-1280x720.jpg?t="))
         self.assertIsNotNone(nasa.find("live"))
-        self.assertEqual(progs["twitchgaming"].findtext("title"), "Offline")
-        self.assertEqual(progs["twitchgaming"].get("start"), "20261205190000 +0000")
+        offline = progs["twitchgaming"]
+        self.assertEqual(offline.findtext("title"), "Offline")
+        self.assertEqual(offline.get("start"), "20261205190000 +0000")
+        self.assertIn("Last stream: Last time (Science & Technology).", offline.findtext("desc"))
+        self.assertEqual([c.text for c in offline.iter("category")], ["Science & Technology"])
+        self.assertEqual(offline.find("icon").get("src"), "https://box/285x380.jpg")
+
+    def test_without_twitch_api(self):
+        root = ET.fromstring(guide.xmltv(self.snapshot(known=False), now=NOW))
+        prog = next(root.iter("programme"))
+        self.assertEqual(prog.findtext("title"), "nasa")
+        self.assertIsNone(prog.find("icon"))
+        self.assertIsNone(prog.find("category"))
+
+    def test_categories(self):
+        self.assertEqual(guide.categories(""), [])
+        self.assertEqual(guide.categories("Just Chatting"), ["Just Chatting"])
+        self.assertEqual(guide.categories("Science & Technology"), ["Science & Technology", "Documentary"])
+        self.assertEqual(guide.categories("EA Sports FC 26"), ["EA Sports FC 26", "Sports"])
 
 
 if __name__ == "__main__":

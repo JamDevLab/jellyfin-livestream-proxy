@@ -31,9 +31,13 @@ class FakeTransport:
 
 
 def twitch_transport(live: dict[str, dict] | None = None, users: dict[str, dict] | None = None,
-                     token: str = "token-1") -> FakeTransport:
+                     token: str = "token-1", channels: dict[str, dict] | None = None,
+                     games: dict[str, str] | None = None) -> FakeTransport:
+    """Users get the id "id-<login>"; ``channels`` (by login) and ``games`` (id -> box art URL)."""
     live = {} if live is None else live   # keep the caller's dict, tests change it
     users = {} if users is None else users
+    channels = {} if channels is None else channels
+    games = {} if games is None else games
     fake = FakeTransport()
     fake.route("POST", "/oauth2/token", (200, {"access_token": token, "expires_in": 3600}))
 
@@ -45,12 +49,28 @@ def twitch_transport(live: dict[str, dict] | None = None, users: dict[str, dict]
 
     def get_users(query, headers):
         logins = query.get("login", [])
-        return 200, {"data": [dict(users[x], login=x) for x in logins if x in users]}
+        return 200, {"data": [dict(users[x], login=x, id=f"id-{x}") for x in logins if x in users]}
+
+    def get_channels(query, headers):
+        logins = [i.removeprefix("id-") for i in query.get("broadcaster_id", [])]
+        return 200, {"data": [dict(channels[x], broadcaster_login=x) for x in logins if x in channels]}
+
+    def get_games(query, headers):
+        ids = query.get("id", [])
+        return 200, {"data": [{"id": i, "box_art_url": games[i]} for i in ids if i in games]}
 
     fake.route("GET", "/helix/streams", streams)
     fake.route("GET", "/helix/users", get_users)
+    fake.route("GET", "/helix/channels", get_channels)
+    fake.route("GET", "/helix/games", get_games)
     return fake
 
 
-def stream_info(title="Hello", game="Chess", started="2026-12-05T18:00:00Z", viewers=42) -> dict:
-    return {"title": title, "game_name": game, "started_at": started, "viewer_count": viewers}
+def stream_info(title="Hello", game="Chess", started="2026-12-05T18:00:00Z", viewers=42,
+                game_id="743", thumbnail="https://img/live-{width}x{height}.jpg") -> dict:
+    return {"title": title, "game_name": game, "started_at": started, "viewer_count": viewers,
+            "game_id": game_id, "thumbnail_url": thumbnail}
+
+
+def channel_info(title="Last time", game="Science & Technology", game_id="509670") -> dict:
+    return {"title": title, "game_name": game, "game_id": game_id}

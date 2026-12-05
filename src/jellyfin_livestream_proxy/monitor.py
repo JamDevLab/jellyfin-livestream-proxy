@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from .channels import ChannelStore
 from .fetch import HttpError
 from .jellyfin import JellyfinClient
-from .twitch import Stream, TwitchClient, User
+from .twitch import ChannelInfo, Stream, TwitchClient, User
 
 log = logging.getLogger(__name__)
 
@@ -31,6 +31,8 @@ class Snapshot:
     jellyfin_last: datetime | None
     jellyfin_error: str
     watching: dict[str, int] = field(default_factory=dict)
+    info: dict[str, ChannelInfo] = field(default_factory=dict)   # last title and category
+    box_art: dict[str, str] = field(default_factory=dict)        # game id -> picture
 
     def display_name(self, login: str) -> str:
         user = self.users.get(login)
@@ -39,6 +41,17 @@ class Snapshot:
     def image(self, login: str) -> str:
         user = self.users.get(login)
         return user.image_url if user else ""
+
+    def picture(self, login: str) -> str:
+        """Live preview while live, else the picture of the (last) category, else empty."""
+        stream = self.live.get(login)
+        if stream and stream.thumbnail:
+            # Twitch keeps the URL and swaps the image; a changing query makes Jellyfin fetch it again.
+            stamp = int(self.last_poll.timestamp()) // 600 if self.last_poll else 0
+            return f"{stream.thumbnail}?t={stamp}"
+        info = self.info.get(login)
+        game_id = stream.game_id if stream else (info.game_id if info else "")
+        return self.box_art.get(game_id, "")
 
 
 class Monitor:
@@ -52,6 +65,8 @@ class Monitor:
         self._live: dict[str, Stream] = {}
         self._users: dict[str, User] = {}
         self._users_time: dict[str, float] = {}
+        self._info: dict[str, ChannelInfo] = {}
+        self._box_art: dict[str, str] = {}
         self._known = False
         self._last_poll: datetime | None = None
         self._twitch_error = ""
@@ -78,6 +93,8 @@ class Monitor:
                 jellyfin_last=self._jellyfin_last,
                 jellyfin_error=self._jellyfin_error,
                 watching=dict(self._watching),
+                info={k: v for k, v in self._info.items() if k in channels},
+                box_art=dict(self._box_art),
             )
 
     def is_offline(self, login: str) -> bool:
@@ -126,6 +143,7 @@ class Monitor:
             try:
                 live = self.twitch.streams(channels)
                 self._update_users(channels)
+                self._update_details(channels, live)
             except HttpError as exc:
                 log.warning("%s", exc)
                 with self._lock:
@@ -167,6 +185,24 @@ class Monitor:
             self._users.update(users)
             for login in missing:
                 self._users_time[login] = now
+
+    def _update_details(self, channels: list[str], live: dict[str, Stream]) -> None:
+        """Last title and category pictures; extras, so an error here only logs a warning."""
+        with self._lock:
+            ids = [self._users[c].id for c in channels if c in self._users and self._users[c].id]
+            known_games = set(self._box_art)
+        try:
+            info = self.twitch.channel_info(ids) if ids else {}
+            games = {i.game_id for i in info.values()} | {s.game_id for s in live.values()}
+            missing = sorted(g for g in games - known_games if g)
+            art = dict.fromkeys(missing, "")  # remember categories without a picture too
+            art.update(self.twitch.box_art(missing) if missing else {})
+        except HttpError as exc:
+            log.warning("%s", exc)
+            return
+        with self._lock:
+            self._info.update(info)
+            self._box_art.update(art)
 
     # --- loop ---------------------------------------------------------------
 

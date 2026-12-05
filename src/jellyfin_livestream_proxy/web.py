@@ -427,7 +427,9 @@ class Handler(BaseHTTPRequestHandler):
                        f'{" · " if stream.game else ""}{viewers}</small>')
             elif snap.known:
                 status = f'<span class="pill">{t("pill.offline")}</span>'
-                now = ""
+                last = snap.info.get(login)
+                now = (f'<small>{t("last", t=esc(last.title))}{" · " + esc(last.game) if last.game else ""}</small>'
+                       if last and last.title else "")
             else:
                 status = f'<span class="pill warn">{t("pill.unknown")}</span>'
                 now = ""
