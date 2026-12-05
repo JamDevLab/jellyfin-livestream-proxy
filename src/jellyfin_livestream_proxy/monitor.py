@@ -17,6 +17,11 @@ from .twitch import ChannelInfo, Stream, TwitchClient, User
 log = logging.getLogger(__name__)
 
 USER_CACHE_SECONDS = 24 * 3600
+# Jellyfin keeps a downloaded XMLTV guide for one hour and serves that copy to every refresh in
+# between. One more refresh after the hour brings the newest changes in.
+FOLLOW_UP_SECONDS = 65 * 60
+# The guide covers 12 hours; a regular refresh keeps it filled and the preview pictures fresh.
+REGULAR_SECONDS = 6 * 3600
 
 
 @dataclass
@@ -42,10 +47,18 @@ class Snapshot:
         user = self.users.get(login)
         return user.image_url if user else ""
 
-    def picture(self, login: str) -> str:
-        """Live preview while live, else the picture of the (last) category, else empty."""
+    def picture(self, login: str, kind: str = "preview") -> str:
+        """The programme picture; ``kind`` is a value of ``JLP_PICTURE``.
+
+        preview: live preview while live, else the picture of the (last) category.
+        category: always the category picture. logo: the channel logo. none: no picture.
+        """
+        if kind == "logo":
+            return self.image(login)
+        if kind == "none":
+            return ""
         stream = self.live.get(login)
-        if stream and stream.thumbnail:
+        if kind == "preview" and stream and stream.thumbnail:
             # Twitch keeps the URL and swaps the image; a changing query makes Jellyfin fetch it again.
             stamp = int(self.last_poll.timestamp()) // 600 if self.last_poll else 0
             return f"{stream.thumbnail}?t={stamp}"
@@ -77,6 +90,9 @@ class Monitor:
         self._stop = threading.Event()
         self._refresh_wanted = True  # tell Jellyfin once after the start
         self._previous: tuple[tuple[str, ...], frozenset[str]] | None = None
+        self._clock = time.monotonic  # replaceable in tests
+        self._refreshed_at: float | None = None
+        self._follow_up = False
 
     # --- state for readers ---------------------------------------------------
 
@@ -134,6 +150,7 @@ class Monitor:
         with self._lock:
             self._jellyfin_last = datetime.now(timezone.utc)
             self._jellyfin_error = ""
+            self._refreshed_at = self._clock()
         return True
 
     def poll(self) -> None:
@@ -165,13 +182,23 @@ class Monitor:
 
         with self._lock:
             state = (tuple(channels), frozenset(self._live))
-        if state != self._previous or self._refresh_wanted:
-            if self.jellyfin is not None and self.refresh_jellyfin():
+        changed = state != self._previous or self._refresh_wanted
+        if self.jellyfin is None:
+            self._previous = state
+            self._refresh_wanted = False
+        elif changed or self._refresh_due():
+            if self.refresh_jellyfin():
                 self._previous = state
                 self._refresh_wanted = False
-            elif self.jellyfin is None:
-                self._previous = state
-                self._refresh_wanted = False
+                self._follow_up = changed
+
+    def _refresh_due(self) -> bool:
+        """True when the last refresh may have read Jellyfin's cached guide, or is getting old."""
+        with self._lock:
+            if self._refreshed_at is None:
+                return False
+            since = self._clock() - self._refreshed_at
+        return since >= REGULAR_SECONDS or (self._follow_up and since >= FOLLOW_UP_SECONDS)
 
     def _update_users(self, channels: list[str]) -> None:
         now = time.monotonic()

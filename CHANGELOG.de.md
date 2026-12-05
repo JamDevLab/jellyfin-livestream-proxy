@@ -8,6 +8,16 @@ folgen [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-05
+
+### Neu
+
+- `JLP_PICTURE` wählt das Sendungsbild: Live-Vorschau (Standard), Kategoriebild, Kanallogo oder keins.
+
+### Geändert
+
+- Die Jellyfin-Programm-Aktualisierung läuft 65 Minuten nach einer Änderung noch einmal, weil Jellyfin ein geladenes Programm eine Stunde aufhebt, und in jedem Fall alle 6 Stunden. Neue Kanäle und Statuswechsel kommen so innerhalb von etwa einer Stunde ins Programm, und lange Streams laufen nicht mehr aus dem Programm.
+
 ## [1.1.1] - 2026-12-05
 
 ### Behoben
@@ -98,7 +108,8 @@ werden.
 - Das Programm löscht und schreibt nicht mehr bei jeder Anfrage eine gemeinsame
   Datei neu.
 
-[Unreleased]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.1.1...HEAD
+[Unreleased]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/JamDevLab/jellyfin-livestream-proxy/releases/tag/v1.0.0

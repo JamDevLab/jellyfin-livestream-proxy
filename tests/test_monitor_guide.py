@@ -6,6 +6,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 from jellyfin_livestream_proxy import guide
+from jellyfin_livestream_proxy import monitor as monitor_mod
 from jellyfin_livestream_proxy.channels import ChannelStore
 from jellyfin_livestream_proxy.jellyfin import JellyfinClient
 from jellyfin_livestream_proxy.monitor import Monitor
@@ -77,6 +78,24 @@ class MonitorTest(unittest.TestCase):
         user_calls = [c for c in tw.calls if "/helix/users" in c[1]]
         self.assertEqual(len(user_calls), 1)
         self.assertEqual(monitor.snapshot().display_name("nasa"), "NASA")
+
+    def test_follow_up_and_regular_refresh(self):
+        monitor, tw, jf = make()
+        clock = [0.0]
+        monitor._clock = lambda: clock[0]
+        monitor.poll()  # start: refresh, then one follow-up after Jellyfin's guide cache expired
+        clock[0] = monitor_mod.FOLLOW_UP_SECONDS - 1
+        monitor.poll()
+        self.assertEqual(refreshes(jf), 1)
+        clock[0] = monitor_mod.FOLLOW_UP_SECONDS
+        monitor.poll()
+        self.assertEqual(refreshes(jf), 2)
+        clock[0] += monitor_mod.REGULAR_SECONDS - 1  # no change: no second follow-up
+        monitor.poll()
+        self.assertEqual(refreshes(jf), 2)
+        clock[0] += 1
+        monitor.poll()
+        self.assertEqual(refreshes(jf), 3)
 
     def test_watch_count(self):
         monitor, _, _ = make()
@@ -164,6 +183,17 @@ class GuideTest(unittest.TestCase):
         self.assertEqual(offline.find("icon").get("src"), "https://box/285x380.jpg")
         self.assertEqual([(i.get("type"), i.text) for i in offline.iter("image")],
                          [("still", "https://box/285x380.jpg")])
+
+    def test_picture_setting(self):
+        snap = self.snapshot()
+        for kind, nasa, offline in (("category", "", "https://box/285x380.jpg"),
+                                    ("logo", "https://i/a.png", ""), ("none", "", "")):
+            with self.subTest(kind=kind):
+                root = ET.fromstring(guide.xmltv(snap, now=NOW, picture=kind))
+                progs = {p.get("channel"): p for p in root.iter("programme")}
+                self.assertEqual([i.text for i in progs["nasa"].iter("image")], [nasa] if nasa else [])
+                self.assertEqual([i.text for i in progs["twitchgaming"].iter("image")],
+                                 [offline] if offline else [])
 
     def test_without_twitch_api(self):
         root = ET.fromstring(guide.xmltv(self.snapshot(known=False), now=NOW))

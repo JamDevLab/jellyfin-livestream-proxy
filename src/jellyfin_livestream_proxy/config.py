@@ -36,6 +36,7 @@ class Config:
     streamlink_args: tuple[str, ...] = field(default_factory=tuple)
     status_in_name: bool = True
     refresh_channel: bool = False
+    picture: str = "preview"
     verbose: bool = False
 
     @property
@@ -51,6 +52,7 @@ class Config:
         return self.data_dir / "channels.txt"
 
 
+PICTURES = ("preview", "category", "logo", "none")
 _TRUE = {"1", "true", "yes", "on"}
 _FALSE = {"0", "false", "no", "off", ""}
 
@@ -116,6 +118,9 @@ def load(env: Mapping[str, str] | None = None) -> Config:
     quality = _get(env, "JLP_QUALITY") or "best"
     if not all(c.isalnum() or c in ",_+-" for c in quality):
         raise ConfigError(f"JLP_QUALITY: unexpected characters in {quality!r}")
+    picture = _get(env, "JLP_PICTURE").lower() or "preview"
+    if picture not in PICTURES:
+        raise ConfigError(f"JLP_PICTURE: expected one of {', '.join(PICTURES)}, got {picture!r}")
     return Config(
         data_dir=Path(_get(env, "JLP_DATA") or "data"),
         bind=_get(env, "JLP_BIND") or "0.0.0.0",
@@ -132,5 +137,6 @@ def load(env: Mapping[str, str] | None = None) -> Config:
         streamlink_args=extra,
         status_in_name=_bool(env, "JLP_STATUS_IN_NAME", True),
         refresh_channel=_bool(env, "JLP_REFRESH_CHANNEL", False),
+        picture=picture,
         verbose=_bool(env, "JLP_VERBOSE", False),
     )

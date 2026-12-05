@@ -22,6 +22,7 @@ Geheimnisse.
 | `JLP_STREAMLINK_ARGS` | leer | Zusätzliche streamlink-Optionen, zum Beispiel `--twitch-low-latency`. |
 | `JLP_STATUS_IN_NAME` | `1` | 🔴 oder ⚫ vor dem Kanalnamen anzeigen. |
 | `JLP_REFRESH_CHANNEL` | `0` | Einen Kanal "Refresh guide" anlegen, der beim Öffnen die Programm-Aktualisierung startet. |
+| `JLP_PICTURE` | `preview` | Sendungsbild im Programm: `preview` (Live-Vorschau, sonst das Kategoriebild), `category` (immer das Kategoriebild), `logo` (Kanallogo) oder `none`. |
 | `JLP_PORT`, `JLP_BIND` | `5000`, `0.0.0.0` | Port und Adresse des Webservers. |
 | `JLP_DATA` | `data` (`/data` in Docker) | Ordner für `channels.txt`. |
 | `JLP_VERBOSE` | `0` | Ausführlicheres Log. |
@@ -57,11 +58,27 @@ Live-TV → TV-Programmdaten-Anbieter → XMLTV) lassen sich weitere
 Twitch-Kategorien zu den Listen für Sport, Nachrichten, Kinder oder Filme
 hinzufügen.
 
+## Programm-Aktualisierung
+
+Jellyfin hebt ein geladenes XMLTV-Programm eine Stunde lang auf und nutzt diese
+Kopie für jede Aktualisierung in der Zeit. Mit `JELLYFIN_URL` und
+`JELLYFIN_API_KEY` startet der Proxy die Jellyfin-Aufgabe "Refresh Guide",
+wenn ein Kanal live oder offline geht und wenn du einen Kanal hinzufügst oder
+entfernst, noch einmal 65 Minuten später, damit die Änderung an dieser Kopie
+vorbeikommt, und in jedem Fall alle 6 Stunden. Ein neuer Kanal oder ein
+Statuswechsel kann deshalb bis zu etwa einer Stunde brauchen, bis er im
+Programm steht, in der Kanalliste erscheint er sofort. Das Programm reicht 12
+Stunden in die Zukunft; das Ende einer Live-Sendung ist diese Grenze, weil
+Twitch nicht weiß, wann ein Stream endet.
+
+Die Live-Vorschau ist das Bild, das Twitch hatte, als Jellyfin das Programm
+zuletzt gelesen hat. Sie ist also höchstens etwa 6 Stunden alt.
+
 ## Image-Tags
 
 | Tag | Bedeutung |
 |-----|-----------|
-| `latest`, `1`, `1.1`, `1.1.1` | Releases (Versions-Tags). |
+| `latest`, `1`, `1.2`, `1.2.0` | Releases (Versions-Tags). |
 | `edge` | Neuester Stand des main-Branches. Bekommt streamlink-Updates zuerst, etwa wenn Twitch seinen Player geändert hat und das letzte Release nicht mehr geht, ist aber nicht von Hand getestet. |
 
 ## Fehlersuche
@@ -71,9 +88,10 @@ hinzufügen.
   mit einer neueren streamlink-Version, also das Image aktualisieren.
 - Die Kanalnamen zeigen keinen Status: die Twitch-Variablen fehlen oder sind
   falsch; die Webseite zeigt die Fehlermeldung von Twitch.
-- Jellyfin zeigt einen alten Status: die Jellyfin-Karte auf der Webseite
-  prüfen oder den Knopf "Jellyfin-Programm jetzt aktualisieren" nutzen. Jellyfin
-  braucht ein paar Sekunden für die Aufgabe.
+- Jellyfin zeigt einen alten Status oder ein neuer Kanal hat kein Programm:
+  Jellyfin liest das Programm höchstens einmal pro Stunde (siehe
+  Programm-Aktualisierung), also auf die zweite Aktualisierung warten. Die
+  Jellyfin-Karte auf der Webseite zeigt Fehler.
 - Update von Version 0.x: Projekt und Image heißen jetzt
   `jellyfin-livestream-proxy` statt `jellyfin-twitch-proxy`, also das Image in
   der Compose-Datei ändern; das alte Image bekommt keine Updates mehr. Die URLs

@@ -295,7 +295,7 @@ class Handler(BaseHTTPRequestHandler):
         self._send(HTTPStatus.OK, body.encode("utf-8"), "audio/x-mpegurl; charset=utf-8")
 
     def _guide(self) -> None:
-        self._send(HTTPStatus.OK, guide.xmltv(self.app.monitor.snapshot()),
+        self._send(HTTPStatus.OK, guide.xmltv(self.app.monitor.snapshot(), picture=self.app.config.picture),
                    "application/xml; charset=utf-8")
 
     def _stream(self, name: str) -> None:

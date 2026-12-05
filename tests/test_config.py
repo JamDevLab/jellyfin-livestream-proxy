@@ -14,6 +14,8 @@ class ConfigTest(unittest.TestCase):
         self.assertFalse(cfg.twitch_enabled)
         self.assertFalse(cfg.jellyfin_enabled)
         self.assertTrue(cfg.status_in_name)
+        self.assertEqual(cfg.picture, "preview")
+        self.assertEqual(load({"JLP_PICTURE": "Logo"}).picture, "logo")
         self.assertEqual(cfg.channels_file, Path("data/channels.txt"))
 
     def test_new_and_old_twitch_names(self):
@@ -42,7 +44,8 @@ class ConfigTest(unittest.TestCase):
         for env in ({"JLP_PORT": "x"}, {"JLP_PORT": "70000"}, {"JLP_POLL_INTERVAL": "5"},
                     {"JLP_STATUS_IN_NAME": "maybe"}, {"JLP_WEB_PASSWORD": "short"},
                     {"JLP_QUALITY": "best; rm -rf"}, {"JLP_STREAMLINK_ARGS": "'unclosed"},
-                    {"JLP_ACCESS_TOKEN": "short"}, {"JLP_ACCESS_TOKEN": "x" * 15 + "?"}):
+                    {"JLP_ACCESS_TOKEN": "short"}, {"JLP_ACCESS_TOKEN": "x" * 15 + "?"},
+                    {"JLP_PICTURE": "banner"}):
             with self.subTest(env=env), self.assertRaises(ConfigError):
                 load(env)
 

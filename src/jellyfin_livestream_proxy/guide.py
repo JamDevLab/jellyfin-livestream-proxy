@@ -69,7 +69,8 @@ def playlist(snapshot: Snapshot, base_url: str, *, status_in_name: bool = True,
 
 
 def _programme(tv: ET.Element, channel: str, start: datetime, stop: datetime, title: str,
-               desc: str = "", cats: list[str] | None = None, icon: str = "", live: bool = False) -> None:
+               desc: str = "", cats: list[str] | None = None, icon: str = "", live: bool = False,
+               wide: bool = False) -> None:
     prog = ET.SubElement(tv, "programme", start=start.strftime(XMLTV_TIME),
                          stop=stop.strftime(XMLTV_TIME), channel=channel)
     ET.SubElement(prog, "title").text = title
@@ -81,13 +82,13 @@ def _programme(tv: ET.Element, channel: str, start: datetime, stop: datetime, ti
         # Jellyfin: <icon> is the Primary image, "still" the Thumb that its Programs tab shows.
         ET.SubElement(prog, "icon", src=icon)
         ET.SubElement(prog, "image", type="still").text = icon
-        if live:  # the live preview is landscape, so it also fits as backdrop
+        if wide:  # a landscape picture (the live preview) also fits as backdrop
             ET.SubElement(prog, "image", type="backdrop").text = icon
     if live:
         ET.SubElement(prog, "live")
 
 
-def xmltv(snapshot: Snapshot, *, now: datetime | None = None) -> bytes:
+def xmltv(snapshot: Snapshot, *, now: datetime | None = None, picture: str = "preview") -> bytes:
     """Programmes cover the next 12 hours, so the guide is never empty.
 
     A live channel shows the stream title from the stream start, with the live
@@ -113,7 +114,8 @@ def xmltv(snapshot: Snapshot, *, now: datetime | None = None) -> bytes:
             start = min(stream.started_at.astimezone(timezone.utc), hour)
             desc = f"{name} plays {stream.game}." if stream.game else f"Live stream of {name}."
             _programme(tv, login, start, until, stream.title or f"{name} is live",
-                       desc, categories(stream.game), snapshot.picture(login), live=True)
+                       desc, categories(stream.game), snapshot.picture(login, picture), live=True,
+                       wide=picture == "preview" and bool(stream.thumbnail))
         elif snapshot.known:
             desc = f"{name} is not streaming right now."
             last = snapshot.info.get(login)
@@ -121,7 +123,7 @@ def xmltv(snapshot: Snapshot, *, now: datetime | None = None) -> bytes:
                 desc += f" Last stream: {last.title}" + (f" ({last.game})." if last.game else ".")
             # only the Twitch category: an offline channel should not show up under Sports
             _programme(tv, login, hour, until, "Offline", desc,
-                       [last.game] if last and last.game else [], snapshot.picture(login))
+                       [last.game] if last and last.game else [], snapshot.picture(login, picture))
         else:
             _programme(tv, login, hour, until, name, f"Twitch channel of {name}.")
     ET.indent(tv)

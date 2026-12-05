@@ -21,6 +21,7 @@ secrets.
 | `JLP_STREAMLINK_ARGS` | empty | Extra streamlink options, for example `--twitch-low-latency`. |
 | `JLP_STATUS_IN_NAME` | `1` | Show 🔴 or ⚫ in front of the channel name. |
 | `JLP_REFRESH_CHANNEL` | `0` | Add a channel "Refresh guide" that starts the guide refresh when you open it. |
+| `JLP_PICTURE` | `preview` | Programme picture in the guide: `preview` (live preview, else the category picture), `category` (always the category picture), `logo` (channel logo) or `none`. |
 | `JLP_PORT`, `JLP_BIND` | `5000`, `0.0.0.0` | Port and address of the web server. |
 | `JLP_DATA` | `data` (`/data` in Docker) | Folder for `channels.txt`. |
 | `JLP_VERBOSE` | `0` | More log output. |
@@ -54,11 +55,26 @@ Documentary. In Jellyfin (Dashboard → Live TV → TV Guide Data Providers →
 XMLTV) you can add more Twitch category names to the Sports, News, Kids or
 Movie lists.
 
+## Guide refresh
+
+Jellyfin keeps a downloaded XMLTV guide for one hour and uses that copy for
+every refresh in between. With `JELLYFIN_URL` and `JELLYFIN_API_KEY` set, the
+proxy starts the Jellyfin task "Refresh Guide" when a channel goes live or
+offline and when you add or remove a channel, again 65 minutes later so the
+change gets past that cache, and every 6 hours in any case. A new channel or a
+status change can therefore take up to about an hour to show in the guide,
+while the channel list shows it at once. The guide covers the next 12 hours;
+the end time of a live programme is that horizon, since Twitch does not know
+when a stream ends.
+
+The live preview is the picture Twitch had when Jellyfin last read the guide,
+so it is at most about 6 hours old.
+
 ## Image tags
 
 | Tag | Meaning |
 |-----|---------|
-| `latest`, `1`, `1.1`, `1.1.1` | Releases (version tags). |
+| `latest`, `1`, `1.2`, `1.2.0` | Releases (version tags). |
 | `edge` | Newest build of the main branch. It gets streamlink updates first, for example when Twitch changed its player and the last release stopped working, but it is not tested by hand. |
 
 ## Troubleshooting
@@ -68,9 +84,9 @@ Movie lists.
   a newer streamlink version, so update the image.
 - The channel names show no status: the Twitch variables are missing or
   wrong; the web page shows the error from Twitch.
-- Jellyfin shows an old status: check the Jellyfin card on the web page, or
-  use the button "Refresh Jellyfin guide now". Jellyfin may need a few
-  seconds to finish the task.
+- Jellyfin shows an old status or a new channel has no guide: Jellyfin reads
+  the guide at most once an hour (see Guide refresh), so wait for the
+  follow-up refresh. Check the Jellyfin card on the web page for errors.
 - Updating from version 0.x: the project and the image were renamed from
   `jellyfin-twitch-proxy` to `jellyfin-livestream-proxy`, so change the
   image in your compose file; the old image gets no updates. The playlist and

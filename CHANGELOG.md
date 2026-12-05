@@ -8,6 +8,16 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-05
+
+### Added
+
+- `JLP_PICTURE` chooses the programme picture: live preview (default), category picture, channel logo or none.
+
+### Changed
+
+- The Jellyfin guide refresh runs again 65 minutes after a change, because Jellyfin keeps a downloaded guide for one hour, and every 6 hours in any case. New channels and status changes now reach the guide within about an hour, and long streams no longer run out of guide.
+
 ## [1.1.1] - 2026-12-05
 
 ### Fixed
@@ -93,7 +103,8 @@ names still work, so Jellyfin needs no new setup.
   guide and the streamlink command line.
 - The guide no longer deletes and rewrites a shared file for every request.
 
-[Unreleased]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.1.1...HEAD
+[Unreleased]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/JamDevLab/jellyfin-livestream-proxy/releases/tag/v1.0.0

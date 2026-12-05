@@ -84,6 +84,7 @@ def check(cfg: config_mod.Config) -> int:
     print(f"base URL:      {cfg.base_url or 'from the request'}")
     print(f"quality:       {cfg.quality}  extra streamlink args: {' '.join(cfg.streamlink_args) or 'none'}")
     print(f"poll interval: {cfg.poll_interval} s")
+    print(f"guide picture: {cfg.picture}")
     return 0
 
 
