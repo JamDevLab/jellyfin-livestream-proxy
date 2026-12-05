@@ -37,8 +37,8 @@ Profile: docker-service (JamDevLab playbook, `~/workspace/01-opensource-playbook
   smoke test with the compose hardening), `docker.yml` and `release.yml` on
   `v*` tags, both run `ci.yml` first.
 - `tools/`: `demo_server.py` (made-up data for public channels such as
-  `nasa`), `make-screenshots.mjs`, `make-social.mjs` (playbook copy, edit only
-  its CONFIG block), `make-icons.mjs`, `release-notes.sh`. The `.mjs` scripts
+  `nasa`), `make-screenshots.mjs`, `make-social.mjs` (playbook copy plus the
+  option `nameBesideIcon`; edit only its CONFIG block), `make-icons.mjs`, `release-notes.sh`. The `.mjs` scripts
   drive headless Chrome over CDP (`tools/cdp.mjs`), no npm packages.
 - `docs/`: `CONFIGURATION.md`/`.de.md` (settings, troubleshooting),
   screenshots per language, social preview.
