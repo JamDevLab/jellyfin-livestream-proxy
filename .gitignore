@@ -29,3 +29,4 @@ data/*
 !data/.gitkeep
 dist/
 *.zip
+CLAUDE.local.md

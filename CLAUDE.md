@@ -9,7 +9,6 @@ jellyfin-livestream-proxy gives Jellyfin an M3U tuner and an XMLTV guide for a
 list of Twitch channels and plays them through streamlink. It polls the
 Twitch Helix API for the live status and starts the Jellyfin task "Refresh
 Guide" when it changes. License: AGPL-3.0-or-later (GPL-3.0 before 1.0).
-Profile: docker-service (JamDevLab playbook, `~/workspace/01-opensource-playbook`).
 
 ## Layout
 
@@ -37,7 +36,7 @@ Profile: docker-service (JamDevLab playbook, `~/workspace/01-opensource-playbook
   smoke test with the compose hardening), `docker.yml` and `release.yml` on
   `v*` tags, both run `ci.yml` first.
 - `tools/`: `demo_server.py` (made-up data for public channels such as
-  `nasa`), `make-screenshots.mjs`, `make-social.mjs` (playbook copy plus the
+  `nasa`), `make-screenshots.mjs`, `make-social.mjs` (shared template plus the
   option `nameBesideIcon`; edit only its CONFIG block), `make-icons.mjs`, `release-notes.sh`. The `.mjs` scripts
   drive headless Chrome over CDP (`tools/cdp.mjs`), no npm packages.
 - `docs/`: `CONFIGURATION.md`/`.de.md` (settings, troubleshooting),
@@ -107,7 +106,7 @@ Run the whole suite before you call a change done.
   a local run with a fake streamlink; it still needs a test with a real
   Jellyfin and real Twitch channels before the release.
 
-## Exceptions to the playbook
+## Project notes
 
 - No release files and no `SHA256SUMS.txt`: the product is the Docker image,
   which carries SBOM and provenance instead.
