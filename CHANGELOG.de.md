@@ -8,6 +8,10 @@ folgen [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+### Geändert
+
+- Die Beitragsvereinbarung (CLA) entfällt: Beiträge werden unter der Projektlizenz AGPL-3.0-or-later angenommen.
+
 ## [1.3.0] - 2026-12-05
 
 ### Neu

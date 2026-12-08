@@ -8,6 +8,10 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The contributor license agreement (CLA) is dropped: contributions are accepted under the project license, AGPL-3.0-or-later.
+
 ## [1.3.0] - 2026-12-05
 
 ### Added

@@ -169,8 +169,8 @@ changelog ([CHANGELOG.md](CHANGELOG.md)).
 ## Contributing
 
 Issues and pull requests are welcome. Please read
-[CONTRIBUTING.md](CONTRIBUTING.md) first; pull requests need the contributor
-agreement described there.
+[CONTRIBUTING.md](CONTRIBUTING.md) first; contributions are accepted under the
+project license (AGPL-3.0-or-later).
 
 ## AI assistance
 

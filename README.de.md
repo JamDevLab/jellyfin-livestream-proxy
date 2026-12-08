@@ -172,8 +172,8 @@ das Release aus dem Changelog an ([CHANGELOG.de.md](CHANGELOG.de.md)).
 ## Mitwirken
 
 Issues und Pull Requests sind willkommen. Bitte zuerst
-[CONTRIBUTING.md](CONTRIBUTING.md) lesen; Pull Requests brauchen die dort
-beschriebene Beitragsvereinbarung.
+[CONTRIBUTING.md](CONTRIBUTING.md) lesen; Beiträge werden unter der
+Projektlizenz (AGPL-3.0-or-later) angenommen.
 
 ## KI-Unterstützung
 
