@@ -135,6 +135,14 @@ class DetailsTest(unittest.TestCase):
         self.assertEqual(sum(1 for c in tw.calls if "/helix/schedule" in c[1]), 2)  # once per channel
         self.assertEqual(snap.box_art["743"], "https://box/285x380.jpg")  # category of the plan
 
+    def test_schedule_off(self):
+        monitor, tw, _ = make(users=self.USERS, jellyfin=False,
+                              schedules={"nasa": {"segments": [segment("2026-12-06T18:00:00Z")]}})
+        monitor.schedule = False
+        monitor.poll()
+        self.assertEqual(monitor.snapshot().schedule, {})
+        self.assertFalse([c for c in tw.calls if "/helix/schedule" in c[1]])
+
     def test_details_error_keeps_status(self):
         monitor, tw, _ = make(live={"nasa": stream_info()}, users=self.USERS, jellyfin=False)
         tw.route("GET", "/helix/channels", (500, {"message": "boom"}))

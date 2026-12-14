@@ -72,11 +72,12 @@ class Snapshot:
 
 class Monitor:
     def __init__(self, store: ChannelStore, twitch: TwitchClient | None,
-                 jellyfin: JellyfinClient | None, interval: int):
+                 jellyfin: JellyfinClient | None, interval: int, schedule: bool = True):
         self.store = store
         self.twitch = twitch
         self.jellyfin = jellyfin
         self.interval = interval
+        self.schedule = schedule  # False: never ask Twitch for the planned streams
         self._lock = threading.Lock()
         self._live: dict[str, Stream] = {}
         self._users: dict[str, User] = {}
@@ -228,8 +229,8 @@ class Monitor:
         with self._lock:
             ids = {c: self._users[c].id for c in channels if c in self._users and self._users[c].id}
             known_games = set(self._box_art)
-            due = [c for c in ids if now - self._schedule_time.get(c, -SCHEDULE_CACHE_SECONDS)
-                   >= SCHEDULE_CACHE_SECONDS]
+            due = [c for c in ids if self.schedule
+                   and now - self._schedule_time.get(c, -SCHEDULE_CACHE_SECONDS) >= SCHEDULE_CACHE_SECONDS]
         try:
             info = self.twitch.channel_info(list(ids.values())) if ids else {}
             schedule = {c: self.twitch.schedule(ids[c]) for c in due}

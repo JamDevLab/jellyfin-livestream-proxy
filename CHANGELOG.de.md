@@ -8,8 +8,13 @@ folgen [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+### Neu
+
+- `JLP_SCHEDULE=0` schaltet die geplanten Streams aus dem Twitch-Sendeplan ab.
+
 ### Geändert
 
+- Die Meldung nach einer Aktion auf der Webseite blendet sich nach einigen Sekunden aus.
 - Die Beitragsvereinbarung (CLA) entfällt: Beiträge werden unter der Projektlizenz AGPL-3.0-or-later angenommen.
 
 ## [1.3.0] - 2026-12-05

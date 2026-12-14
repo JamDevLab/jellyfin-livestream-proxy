@@ -35,7 +35,7 @@ def run(cfg: config_mod.Config) -> int:
     store = ChannelStore(cfg.channels_file)
     twitch = TwitchClient(cfg.twitch_client_id, cfg.twitch_client_secret) if cfg.twitch_enabled else None
     jellyfin = JellyfinClient(cfg.jellyfin_url, cfg.jellyfin_api_key) if cfg.jellyfin_enabled else None
-    monitor = Monitor(store, twitch, jellyfin, cfg.poll_interval)
+    monitor = Monitor(store, twitch, jellyfin, cfg.poll_interval, schedule=cfg.schedule)
     try:
         server = make_server(App(cfg, monitor, logs))
     except OSError as exc:
@@ -84,7 +84,7 @@ def check(cfg: config_mod.Config) -> int:
     print(f"base URL:      {cfg.base_url or 'from the request'}")
     print(f"quality:       {cfg.quality}  extra streamlink args: {' '.join(cfg.streamlink_args) or 'none'}")
     print(f"poll interval: {cfg.poll_interval} s")
-    print(f"guide picture: {cfg.picture}")
+    print(f"guide picture: {cfg.picture}  planned streams: {'on' if cfg.schedule else 'off'}")
     return 0
 
 

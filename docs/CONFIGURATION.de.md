@@ -23,6 +23,7 @@ Geheimnisse.
 | `JLP_STATUS_IN_NAME` | `1` | 🔴 oder ⚫ vor dem Kanalnamen anzeigen. |
 | `JLP_REFRESH_CHANNEL` | `0` | Einen Kanal "Refresh guide" anlegen, der beim Öffnen die Programm-Aktualisierung startet. |
 | `JLP_PICTURE` | `preview` | Sendungsbild im Programm: `preview` (Live-Vorschau, sonst das Kategoriebild), `category` (immer das Kategoriebild), `logo` (Kanallogo) oder `none`. |
+| `JLP_SCHEDULE` | `1` | Geplante Streams aus dem Twitch-Sendeplan jedes Kanals lesen und im Programm zeigen. `0` schaltet das ab und spart pro Kanal und Stunde eine Twitch-Anfrage. |
 | `JLP_PORT`, `JLP_BIND` | `5000`, `0.0.0.0` | Port und Adresse des Webservers. |
 | `JLP_DATA` | `data` (`/data` in Docker) | Ordner für `channels.txt`. |
 | `JLP_VERBOSE` | `0` | Ausführlicheres Log. |

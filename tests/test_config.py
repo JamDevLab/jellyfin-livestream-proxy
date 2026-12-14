@@ -15,6 +15,8 @@ class ConfigTest(unittest.TestCase):
         self.assertFalse(cfg.jellyfin_enabled)
         self.assertTrue(cfg.status_in_name)
         self.assertEqual(cfg.picture, "preview")
+        self.assertTrue(cfg.schedule)
+        self.assertFalse(load({"JLP_SCHEDULE": "0"}).schedule)
         self.assertEqual(load({"JLP_PICTURE": "Logo"}).picture, "logo")
         self.assertEqual(cfg.channels_file, Path("data/channels.txt"))
 
