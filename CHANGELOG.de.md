@@ -8,8 +8,15 @@ folgen [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-14
+
+### Neu
+
+- `JLP_SCHEDULE=0` schaltet die geplanten Streams aus dem Twitch-Sendeplan ab.
+
 ### Geändert
 
+- Die Meldung nach einer Aktion auf der Webseite blendet sich nach einigen Sekunden aus.
 - Die Beitragsvereinbarung (CLA) entfällt: Beiträge werden unter der Projektlizenz AGPL-3.0-or-later angenommen.
 
 ## [1.3.0] - 2026-12-05
@@ -120,7 +127,8 @@ werden.
 - Das Programm löscht und schreibt nicht mehr bei jeder Anfrage eine gemeinsame
   Datei neu.
 
-[Unreleased]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.3.1...HEAD
+[1.3.1]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.1.0...v1.1.1

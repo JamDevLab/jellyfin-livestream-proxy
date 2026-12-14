@@ -602,7 +602,10 @@ summary h2 { display:inline; margin:0; }
 .cards small { display:block; color:var(--muted); font-size:.8rem; }
 .cards b { font-size:1.4rem; }
 .cards span { font-weight:600; }
-.notice { padding:8px 14px; border-radius:8px; margin:8px 0; }
+/* The message after an action hides itself after 6 seconds; no script needed. */
+.notice { padding:8px 14px; border-radius:8px; margin:8px 0; max-height:8rem; overflow:hidden;
+          animation:hide .4s 6s forwards; }
+@keyframes hide { to { opacity:0; max-height:0; padding-top:0; padding-bottom:0; margin:0; } }
 .notice.ok { background:var(--ok-bg); } .notice.bad { background:var(--bad-bg); }
 .ok { color:var(--ok); } .bad { color:var(--bad); } .warn { color:var(--warn); }
 table { border-collapse:collapse; width:100%; }

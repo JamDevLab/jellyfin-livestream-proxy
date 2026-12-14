@@ -8,8 +8,15 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-14
+
+### Added
+
+- `JLP_SCHEDULE=0` turns off the planned streams from the Twitch schedule.
+
 ### Changed
 
+- The message after an action on the web page hides itself after a few seconds.
 - The contributor license agreement (CLA) is dropped: contributions are accepted under the project license, AGPL-3.0-or-later.
 
 ## [1.3.0] - 2026-12-05
@@ -115,7 +122,8 @@ names still work, so Jellyfin needs no new setup.
   guide and the streamlink command line.
 - The guide no longer deletes and rewrites a shared file for every request.
 
-[Unreleased]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.3.1...HEAD
+[1.3.1]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.1.0...v1.1.1

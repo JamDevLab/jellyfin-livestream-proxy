@@ -37,6 +37,7 @@ class Config:
     status_in_name: bool = True
     refresh_channel: bool = False
     picture: str = "preview"
+    schedule: bool = True
     verbose: bool = False
 
     @property
@@ -138,5 +139,6 @@ def load(env: Mapping[str, str] | None = None) -> Config:
         status_in_name=_bool(env, "JLP_STATUS_IN_NAME", True),
         refresh_channel=_bool(env, "JLP_REFRESH_CHANNEL", False),
         picture=picture,
+        schedule=_bool(env, "JLP_SCHEDULE", True),
         verbose=_bool(env, "JLP_VERBOSE", False),
     )

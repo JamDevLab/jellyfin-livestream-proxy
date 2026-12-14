@@ -17,7 +17,7 @@ const CONFIG = {
   nameBesideIcon: true,  // short names (up to about 6 letters) fit right of the icon
   foot: ['AGPL-3.0', 'Self-hosted', 'Docker'],  // shown after "Open source ·"
   icon: 'src/jellyfin_livestream_proxy/assets/favicon.svg',
-  colors: { bg: '#121019', glow: '#2c2443', text: '#e7e4f0', accent: '#B49BEA', muted: '#a39db6', frame: '#302b40' },
+  colors: { bg: '#121019', text: '#e7e4f0', accent: '#B49BEA', muted: '#a39db6', frame: '#302b40' },
   // phones: 1-3 phone screenshots, centre first | watches: 1-3 round watch screenshots, centre first
   // window: one screenshot in a window frame
   // terminal: text file shown in a terminal | icon: big icon and chips, only if there is nothing to show
@@ -84,8 +84,7 @@ const right = {
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1280px;height:640px;overflow:hidden}
-body{font-family:"Noto Sans","DejaVu Sans",sans-serif;color:${c.text};position:relative;
-  background:radial-gradient(900px 600px at 85% 40%,${c.glow} 0%,${c.bg} 70%)}
+body{font-family:"Noto Sans","DejaVu Sans",sans-serif;color:${c.text};position:relative;background:${c.bg}}
 .left{position:absolute;left:64px;top:40px;bottom:40px;width:560px;display:flex;flex-direction:column;justify-content:center}
 .icon{width:140px;height:140px;border-radius:32px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 h1{font-size:80px;font-weight:800;letter-spacing:-2px;line-height:1;margin-top:36px}
