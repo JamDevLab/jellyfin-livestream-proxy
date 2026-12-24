@@ -111,7 +111,8 @@ class Handler(BaseHTTPRequestHandler):
     server_version = f"jellyfin-livestream-proxy/{__version__}"
 
     def log_message(self, fmt: str, *args) -> None:
-        log.debug("%s %s", self.address_string(), fmt % args)
+        line = re.sub(r"\btoken=[^&\s\"]+", "token=***", fmt % args)  # people paste these logs into issues
+        log.debug("%s %s", self.address_string(), line)
 
     # --- helpers -------------------------------------------------------------
 
@@ -250,8 +251,11 @@ class Handler(BaseHTTPRequestHandler):
         path = urllib.parse.urlsplit(self.path).path
         if not self._authorized() or not self._same_origin():
             return
-        length = int(self.headers.get("Content-Length") or 0)
-        if length > 10_000:
+        header = self.headers.get("Content-Length") or "0"
+        if not (header.isascii() and header.isdigit()):
+            return self._text(HTTPStatus.BAD_REQUEST, "Bad Content-Length")
+        length = int(header)
+        if length > 64_000:  # the import field: 8000 characters, up to 6 bytes each when encoded
             return self._text(HTTPStatus.REQUEST_ENTITY_TOO_LARGE, "Too large")
         form = urllib.parse.parse_qs(self.rfile.read(length).decode("utf-8", "replace"))
         value = (form.get("channel") or [""])[0]
