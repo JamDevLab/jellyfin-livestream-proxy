@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import re
 from datetime import datetime, timedelta, timezone
 from functools import partial
 from xml.etree import ElementTree as ET
@@ -149,4 +150,6 @@ def xmltv(snapshot: Snapshot, *, now: datetime | None = None, picture: str = "pr
         if free < until:
             offline(free, until)
     ET.indent(tv)
-    return b'<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(tv, encoding="unicode").encode("utf-8") + b"\n"
+    # Control characters are not allowed in XML; one in a title would break the whole guide.
+    body = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", ET.tostring(tv, encoding="unicode"))
+    return b'<?xml version="1.0" encoding="UTF-8"?>\n' + body.encode("utf-8") + b"\n"

@@ -32,7 +32,7 @@ Guide" when it changes. License: AGPL-3.0-or-later (GPL-3.0 before 1.0).
   - `assets/`: `favicon.svg` (icon source, also in the README) and the PNG
     icons made from it by `tools/make-icons.mjs`.
 - `tests/`: unittest; `tests/support.py` fakes the Twitch and Jellyfin APIs.
-- `.github/workflows/`: `ci.yml` (tests on Python 3.11 and 3.14, ruff, Docker
+- `.github/workflows/`: `ci.yml` (tests on Python 3.11 and 3.15, ruff, Docker
   smoke test with the compose hardening), `docker.yml` and `release.yml` on
   `v*` tags, both run `ci.yml` first.
 - `tools/`: `demo_server.py` (made-up data for public channels such as

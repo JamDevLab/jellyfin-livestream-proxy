@@ -39,7 +39,7 @@ class ChannelStore:
 
     def _load(self) -> None:
         try:
-            lines = self._path.read_text(encoding="utf-8").splitlines()
+            lines = self._path.read_text(encoding="utf-8-sig").splitlines()
         except FileNotFoundError:
             return
         seen: list[str] = []

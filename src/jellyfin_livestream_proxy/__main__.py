@@ -82,7 +82,9 @@ def check(cfg: config_mod.Config) -> int:
     print(f"Jellyfin:      {cfg.jellyfin_url or 'not set (no automatic guide refresh)'}")
     print(f"access token:  {'set' if cfg.access_token else 'not set (anyone who reaches the port can watch)'}")
     print(f"base URL:      {cfg.base_url or 'from the request'}")
-    print(f"quality:       {cfg.quality}  extra streamlink args: {' '.join(cfg.streamlink_args) or 'none'}")
+    # names only: a value can be a secret, e.g. --twitch-api-header=Authorization=...
+    extra = " ".join(a.split("=", 1)[0] for a in cfg.streamlink_args if a.startswith("-"))
+    print(f"quality:       {cfg.quality}  extra streamlink args: {extra or 'none'}")
     print(f"poll interval: {cfg.poll_interval} s")
     print(f"guide picture: {cfg.picture}  planned streams: {'on' if cfg.schedule else 'off'}")
     return 0

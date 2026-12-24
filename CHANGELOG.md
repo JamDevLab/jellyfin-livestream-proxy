@@ -8,6 +8,16 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.3.2] - 2026-12-25
+
+### Fixed
+
+- Importing a long channel list no longer fails with "Too large".
+- The access token no longer appears in the log with `JLP_VERBOSE=1`, and `check` shows only the names of extra streamlink options, not their values.
+- A failing schedule request for one channel no longer drops the titles and pictures of the others.
+- A `channels.txt` saved with a byte order mark (for example by Windows Notepad) keeps its first channel.
+- Control characters in a stream title no longer break the guide.
+
 ## [1.3.1] - 2026-12-14
 
 ### Added
@@ -122,7 +132,8 @@ names still work, so Jellyfin needs no new setup.
   guide and the streamlink command line.
 - The guide no longer deletes and rewrites a shared file for every request.
 
-[Unreleased]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.3.1...HEAD
+[Unreleased]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.3.2...HEAD
+[1.3.2]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.3.1...v1.3.2
 [1.3.1]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.1.1...v1.2.0

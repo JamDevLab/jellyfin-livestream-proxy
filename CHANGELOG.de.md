@@ -8,6 +8,16 @@ folgen [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+## [1.3.2] - 2026-12-25
+
+### Behoben
+
+- Der Import einer langen Kanalliste scheitert nicht mehr mit „Too large“.
+- Das Zugriffstoken steht mit `JLP_VERBOSE=1` nicht mehr im Protokoll, und `check` zeigt von zusätzlichen Streamlink-Optionen nur die Namen, nicht die Werte.
+- Eine fehlgeschlagene Sendeplan-Abfrage für einen Kanal verwirft nicht mehr Titel und Bilder der anderen.
+- Eine `channels.txt` mit Byte Order Mark (zum Beispiel aus dem Windows-Editor) behält ihren ersten Kanal.
+- Steuerzeichen in einem Streamtitel machen den Programmführer nicht mehr unlesbar.
+
 ## [1.3.1] - 2026-12-14
 
 ### Neu
@@ -127,7 +137,8 @@ werden.
 - Das Programm löscht und schreibt nicht mehr bei jeder Anfrage eine gemeinsame
   Datei neu.
 
-[Unreleased]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.3.1...HEAD
+[Unreleased]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.3.2...HEAD
+[1.3.2]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.3.1...v1.3.2
 [1.3.1]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.1.1...v1.2.0

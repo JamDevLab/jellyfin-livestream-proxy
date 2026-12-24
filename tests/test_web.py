@@ -2,6 +2,7 @@
 """The web server on a free port (port 0) with a fake streamlink."""
 
 import base64
+import http.client
 import json
 import sys
 import tempfile
@@ -144,6 +145,26 @@ class OpenServerTest(WebTest):
         self.assertIn("attachment", headers["Content-Disposition"])
         _, body, _ = self.get("/?msg=imported&n=2&skipped=1")
         self.assertIn(b"Imported 2 new channels. 1 lines", body)
+
+    def test_import_of_a_full_text_field(self):
+        names = "\r\n".join(f"channel{i:03d}" for i in range(666))  # about 8000 characters
+        status, _ = self.post("/channels/import", {"channels": names})
+        self.assertEqual(status, 303)
+        self.assertEqual(len(self.store.list()), 667)
+
+    def test_bad_content_length(self):
+        for value in ("-1", "abc"):
+            conn = http.client.HTTPConnection(self.base.split("//")[1], timeout=5)
+            conn.putrequest("POST", "/channels/add")
+            conn.putheader("Content-Length", value)
+            conn.endheaders()
+            self.assertEqual(conn.getresponse().status, 400)
+            conn.close()
+
+    def test_token_not_logged(self):
+        with self.assertLogs("jellyfin_livestream_proxy", "DEBUG") as logs:
+            self.get("/playlist.m3u?token=s3cret&x=1")
+        self.assertNotIn("s3cret", "".join(logs.output))
 
     def test_language(self):
         _, body, _ = self.get("/", {"Accept-Language": "de-DE,de;q=0.9,en;q=0.8"})

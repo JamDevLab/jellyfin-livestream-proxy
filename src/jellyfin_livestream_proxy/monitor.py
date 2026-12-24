@@ -233,7 +233,12 @@ class Monitor:
                    and now - self._schedule_time.get(c, -SCHEDULE_CACHE_SECONDS) >= SCHEDULE_CACHE_SECONDS]
         try:
             info = self.twitch.channel_info(list(ids.values())) if ids else {}
-            schedule = {c: self.twitch.schedule(ids[c]) for c in due}
+            schedule = {}
+            for c in due:
+                try:
+                    schedule[c] = self.twitch.schedule(ids[c])
+                except HttpError as exc:  # one broken channel must not cost the others their pictures
+                    log.warning("%s", exc)
             games = ({i.game_id for i in info.values()} | {s.game_id for s in live.values()}
                      | {seg.game_id for segs in schedule.values() for seg in segs})
             missing = sorted(g for g in games - known_games if g)
