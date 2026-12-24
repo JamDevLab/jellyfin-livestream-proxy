@@ -8,6 +8,10 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- The refresh channel starts at most one guide refresh per minute. A player that keeps retrying it no longer floods Jellyfin and Twitch.
+
 ## [1.3.2] - 2026-12-25
 
 ### Fixed

@@ -149,6 +149,8 @@ page works the same; you can still save it as a home screen bookmark.
 The proxy is meant for your home network. Do not make the port reachable from
 the internet. If other people can reach it, set `JLP_WEB_PASSWORD` and
 `JLP_ACCESS_TOKEN`, so only Jellyfin can use the playlist and the streams.
+Both also protect against DNS rebinding, where a web page open in your browser
+reaches devices in your home network.
 To report a security problem, see [SECURITY.md](SECURITY.md).
 
 ## Development

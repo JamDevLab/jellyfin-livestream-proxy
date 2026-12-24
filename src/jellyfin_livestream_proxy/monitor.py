@@ -23,6 +23,7 @@ SCHEDULE_CACHE_SECONDS = 3600  # one request per channel, so not on every poll
 FOLLOW_UP_SECONDS = 65 * 60
 # The guide covers 12 hours; a regular refresh keeps it filled and the preview pictures fresh.
 REGULAR_SECONDS = 6 * 3600
+REQUEST_SECONDS = 60  # between refreshes started by the refresh channel
 
 
 @dataclass
@@ -99,6 +100,7 @@ class Monitor:
         self._clock = time.monotonic  # replaceable in tests
         self._refreshed_at: float | None = None
         self._follow_up = False
+        self._requested_at: float | None = None
 
     # --- state for readers ---------------------------------------------------
 
@@ -146,6 +148,16 @@ class Monitor:
         """Poll now and refresh the Jellyfin guide (the playlist changed)."""
         self._refresh_wanted = True
         self._wake.set()
+
+    def refresh_requested(self) -> bool:
+        """The refresh channel was opened. Players retry a failed channel, so at most once a minute."""
+        now = self._clock()
+        with self._lock:
+            if self._requested_at is not None and now - self._requested_at < REQUEST_SECONDS:
+                return False
+            self._requested_at = now
+        self.channels_changed()
+        return True
 
     def refresh_jellyfin(self) -> bool:
         if self.jellyfin is None:

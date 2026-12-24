@@ -8,6 +8,10 @@ folgen [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+### Behoben
+
+- Der Aktualisieren-Kanal startet höchstens eine Aktualisierung pro Minute. Ein Player, der ihn ständig neu versucht, überlastet Jellyfin und Twitch nicht mehr.
+
 ## [1.3.2] - 2026-12-25
 
 ### Behoben

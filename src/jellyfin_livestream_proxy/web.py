@@ -305,8 +305,8 @@ class Handler(BaseHTTPRequestHandler):
     def _stream(self, name: str) -> None:
         monitor = self.app.monitor
         if name in (guide.REFRESH_ID, OLD_REFRESH_NAME):
-            log.info("refresh channel opened: refreshing the Jellyfin guide")
-            monitor.channels_changed()
+            if monitor.refresh_requested():
+                log.info("refresh channel opened: refreshing the Jellyfin guide")
             return self._text(HTTPStatus.SERVICE_UNAVAILABLE, "Guide refresh started")
         login = normalize(name)
         if login is None or login not in monitor.store:

@@ -52,6 +52,21 @@ class MonitorTest(unittest.TestCase):
         monitor.poll()
         self.assertEqual(refreshes(jf), 3)
 
+    def test_refresh_channel_works_once_a_minute(self):
+        monitor, _, jf = make()
+        clock = [0.0]
+        monitor._clock = lambda: clock[0]
+        monitor.poll()
+        self.assertTrue(monitor.refresh_requested())
+        monitor.poll()
+        self.assertEqual(refreshes(jf), 2)
+        clock[0] = 59
+        self.assertFalse(monitor.refresh_requested())
+        monitor.poll()
+        self.assertEqual(refreshes(jf), 2)
+        clock[0] = 60
+        self.assertTrue(monitor.refresh_requested())
+
     def test_twitch_error_keeps_old_state(self):
         monitor, tw, jf = make(live={"nasa": stream_info()})
         monitor.poll()

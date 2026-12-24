@@ -151,7 +151,8 @@ genauso; sie lässt sich dann als Lesezeichen auf dem Startbildschirm ablegen.
 Der Proxy ist für das Heimnetz gedacht. Den Port bitte nicht aus dem Internet
 erreichbar machen. Wenn andere Personen ihn erreichen können,
 `JLP_WEB_PASSWORD` und `JLP_ACCESS_TOKEN` setzen, damit nur Jellyfin Playlist
-und Streams nutzen kann. Sicherheitsprobleme bitte wie in
+und Streams nutzen kann. Beides schützt auch vor DNS-Rebinding, bei dem eine
+im Browser geöffnete Webseite Geräte im Heimnetz erreicht. Sicherheitsprobleme bitte wie in
 [SECURITY.md](SECURITY.md) beschrieben melden.
 
 ## Entwicklung
