@@ -135,6 +135,20 @@ class DetailsTest(unittest.TestCase):
         self.assertEqual(sum(1 for c in tw.calls if "/helix/schedule" in c[1]), 2)  # once per channel
         self.assertEqual(snap.box_art["743"], "https://box/285x380.jpg")  # category of the plan
 
+    def test_one_failing_schedule_keeps_the_others(self):
+        monitor, tw, jf = make(live={}, users={"nasa": {}, "twitchgaming": {}},
+                               schedules={"nasa": {"segments": [segment("2026-12-06T18:00:00Z")]}})
+        ok = tw.routes[("GET", "/helix/schedule")]
+        tw.route("GET", "/helix/schedule", lambda query, headers:
+                 (500, {"message": "boom"}) if query["broadcaster_id"] == ["id-twitchgaming"] else ok(query, headers))
+        monitor.poll()
+        self.assertEqual([s.title for s in monitor.snapshot().schedule["nasa"]], ["Planned"])
+
+    def test_control_characters_do_not_break_the_guide(self):
+        monitor, tw, jf = make(live={"nasa": dict(stream_info(), title="a\x0bb")})
+        monitor.poll()
+        ET.fromstring(guide.xmltv(monitor.snapshot(), now=NOW))
+
     def test_schedule_off(self):
         monitor, tw, _ = make(users=self.USERS, jellyfin=False,
                               schedules={"nasa": {"segments": [segment("2026-12-06T18:00:00Z")]}})

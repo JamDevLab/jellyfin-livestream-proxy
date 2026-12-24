@@ -63,6 +63,11 @@ class StoreTest(unittest.TestCase):
         self.path.write_text("NASA\n\n  other  # comment\nbad name\nnasa\n")
         self.assertEqual(ChannelStore(self.path).list(), ["nasa", "other"])
 
+    def test_reads_file_with_byte_order_mark(self):
+        self.path.parent.mkdir(parents=True)
+        self.path.write_text("nasa\nother\n", encoding="utf-8-sig")
+        self.assertEqual(ChannelStore(self.path).list(), ["nasa", "other"])
+
 
 if __name__ == "__main__":
     unittest.main()
