@@ -8,6 +8,14 @@ folgen [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+### Behoben
+
+- Der Import einer langen Kanalliste scheitert nicht mehr mit „Too large“.
+- Das Zugriffstoken steht mit `JLP_VERBOSE=1` nicht mehr im Protokoll, und `check` zeigt von zusätzlichen Streamlink-Optionen nur die Namen, nicht die Werte.
+- Eine fehlgeschlagene Sendeplan-Abfrage für einen Kanal verwirft nicht mehr Titel und Bilder der anderen.
+- Eine `channels.txt` mit Byte Order Mark (zum Beispiel aus dem Windows-Editor) behält ihren ersten Kanal.
+- Steuerzeichen in einem Streamtitel machen den Programmführer nicht mehr unlesbar.
+
 ## [1.3.1] - 2026-12-14
 
 ### Neu

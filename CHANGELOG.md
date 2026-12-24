@@ -8,6 +8,14 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Importing a long channel list no longer fails with "Too large".
+- The access token no longer appears in the log with `JLP_VERBOSE=1`, and `check` shows only the names of extra streamlink options, not their values.
+- A failing schedule request for one channel no longer drops the titles and pictures of the others.
+- A `channels.txt` saved with a byte order mark (for example by Windows Notepad) keeps its first channel.
+- Control characters in a stream title no longer break the guide.
+
 ## [1.3.1] - 2026-12-14
 
 ### Added
