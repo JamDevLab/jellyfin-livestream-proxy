@@ -8,6 +8,8 @@ folgen [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+## [1.3.3] - 2026-12-30
+
 ### Sicherheit
 
 - Mit `JLP_ACCESS_TOKEN`, aber ohne `JLP_WEB_PASSWORD` zeigt die Webseite das Token nicht mehr jedem, der sie öffnet. Hänge `?token=...` selbst an die URLs an oder setze ein Web-Passwort. In Jellyfin eingetragene URLs funktionieren weiter.
@@ -145,7 +147,8 @@ werden.
 - Das Programm löscht und schreibt nicht mehr bei jeder Anfrage eine gemeinsame
   Datei neu.
 
-[Unreleased]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.3.2...HEAD
+[Unreleased]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.3.3...HEAD
+[1.3.3]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.3.2...v1.3.3
 [1.3.2]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.3.1...v1.3.2
 [1.3.1]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.2.0...v1.3.0

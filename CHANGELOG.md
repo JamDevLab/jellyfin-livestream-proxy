@@ -8,6 +8,8 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.3.3] - 2026-12-30
+
 ### Security
 
 - With `JLP_ACCESS_TOKEN` but without `JLP_WEB_PASSWORD`, the web page no longer shows the token to everyone who opens it. Append `?token=...` to the URLs yourself or set a web password. URLs already entered in Jellyfin keep working.
@@ -140,7 +142,8 @@ names still work, so Jellyfin needs no new setup.
   guide and the streamlink command line.
 - The guide no longer deletes and rewrites a shared file for every request.
 
-[Unreleased]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.3.2...HEAD
+[Unreleased]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.3.3...HEAD
+[1.3.3]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.3.2...v1.3.3
 [1.3.2]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.3.1...v1.3.2
 [1.3.1]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/JamDevLab/jellyfin-livestream-proxy/compare/v1.2.0...v1.3.0
