@@ -55,6 +55,8 @@ TEXTS: dict[str, dict[str, str]] = {
         "add.button": "Add",
         "jf.hint": "In Jellyfin, add the first URL under Live TV → Tuner Devices (M3U Tuner) and the "
                    "second under TV Guide Data Providers (XMLTV).",
+        "jf.token": "The URLs need your access token: append ?token=… yourself. This page shows it only "
+                    "when JLP_WEB_PASSWORD is set.",
         "jf.m3u": "M3U tuner URL",
         "jf.xmltv": "XMLTV guide URL",
         "jf.refresh": "Refresh Jellyfin guide now",
@@ -120,6 +122,8 @@ TEXTS: dict[str, dict[str, str]] = {
         "add.button": "Hinzufügen",
         "jf.hint": "In Jellyfin die erste URL unter Live-TV → Tuner-Geräte (M3U-Tuner) eintragen und "
                    "die zweite unter TV-Programmdaten-Anbieter (XMLTV).",
+        "jf.token": "Die URLs brauchen dein Zugriffstoken: Hänge ?token=… selbst an. Diese Seite zeigt es nur, "
+                    "wenn JLP_WEB_PASSWORD gesetzt ist.",
         "jf.m3u": "M3U-Tuner-URL",
         "jf.xmltv": "XMLTV-Programm-URL",
         "jf.refresh": "Jellyfin-Programm jetzt aktualisieren",
