@@ -243,6 +243,14 @@ class ProtectedTest(WebTest):
         self.assertEqual(self.post("/channels/add", {"channel": "twitchgaming"})[0], 401)
         self.assertEqual(self.store.list(), ["nasa"])
 
+    def test_page_shows_token_only_with_password(self):
+        self.assertIn(b"token=0123456789abcdef", self.get("/", self.auth("correct horse"))[1])
+        app = self.server.RequestHandlerClass.app
+        app.config = replace(app.config, web_password="")
+        body = self.get("/")[1]
+        self.assertNotIn(b"0123456789abcdef", body)
+        self.assertIn(b"JLP_WEB_PASSWORD", body)
+
     def test_jellyfin_urls_need_token(self):
         for path in ("/playlist.m3u", "/guide.xml", "/stream/nasa"):
             self.assertEqual(self.get(path)[0], 403)

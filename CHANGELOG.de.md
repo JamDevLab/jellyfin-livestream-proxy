@@ -8,6 +8,10 @@ folgen [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+### Sicherheit
+
+- Mit `JLP_ACCESS_TOKEN`, aber ohne `JLP_WEB_PASSWORD` zeigt die Webseite das Token nicht mehr jedem, der sie öffnet. Hänge `?token=...` selbst an die URLs an oder setze ein Web-Passwort. In Jellyfin eingetragene URLs funktionieren weiter.
+
 ### Behoben
 
 - Der Aktualisieren-Kanal startet höchstens eine Aktualisierung pro Minute. Ein Player, der ihn ständig neu versucht, überlastet Jellyfin und Twitch nicht mehr.

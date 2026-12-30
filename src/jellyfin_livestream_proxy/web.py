@@ -462,7 +462,9 @@ class Handler(BaseHTTPRequestHandler):
 
         refresh = (f'<form method="post" action="/jellyfin/refresh"><button class="secondary">'
                    f'{t("jf.refresh")}</button></form>' if config.jellyfin_enabled else "")
-        suffix = f"?token={config.access_token}" if config.access_token else ""
+        # Without a password anyone who opens this page could read the token.
+        suffix = f"?token={config.access_token}" if config.access_token and config.web_password else ""
+        token_hint = (f'<p class="hint">{t("jf.token")}</p>' if config.access_token and not config.web_password else "")
         urls = "".join(
             f'<label for="{key}">{t("jf." + key)}</label><div class="copy"><input id="{key}" type="text" readonly '
             f'value="{esc(base + path + suffix)}"><button type="button" class="secondary" data-copy="{key}" '
@@ -477,7 +479,7 @@ class Handler(BaseHTTPRequestHandler):
 <button>{t("add.button")}</button></form></section>
 <section class="list">{table}</section>
 <section><h2>Jellyfin</h2>
-<p class="hint">{t("jf.hint")}</p>{urls}{refresh}</section>
+<p class="hint">{t("jf.hint")}</p>{token_hint}{urls}{refresh}</section>
 <section><details><summary><h2>{t("io.title")}</h2></summary>
 <p class="hint">{t("io.hint")}</p>
 <form method="post" action="/channels/import">

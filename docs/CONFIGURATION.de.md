@@ -15,7 +15,7 @@ Geheimnisse.
 | `TWITCH_CLIENT_ID`, `TWITCH_CLIENT_SECRET` | leer | Twitch-Anwendung für Live-Status, Titel, Namen und Logos. Die Namen `CLIENT_ID` und `CLIENT_SECRET` aus Version 0.x funktionieren weiter. |
 | `JELLYFIN_URL`, `JELLYFIN_API_KEY` | leer | Jellyfin-Adresse und API-Schlüssel für die automatische Programm-Aktualisierung. |
 | `JLP_WEB_PASSWORD` | leer | Passwort für die Webseite (HTTP Basic Auth, beliebiger Benutzername, mindestens 8 Zeichen). |
-| `JLP_ACCESS_TOKEN` | leer | Wenn gesetzt, brauchen Playlist, Programm und Streams `?token=...`. Die URLs auf der Webseite enthalten es. Mindestens 16 Buchstaben, Ziffern, `-` oder `_`. |
+| `JLP_ACCESS_TOKEN` | leer | Wenn gesetzt, brauchen Playlist, Programm und Streams `?token=...`. Die URLs auf der Webseite enthalten es nur, wenn `JLP_WEB_PASSWORD` gesetzt ist. Mindestens 16 Buchstaben, Ziffern, `-` oder `_`. |
 | `JLP_BASE_URL` | aus der Anfrage | Adresse, über die Jellyfin die Streams abruft, zum Beispiel hinter einem Reverse Proxy: `https://twitch.example.lan`. |
 | `JLP_POLL_INTERVAL` | `120` | Sekunden zwischen zwei Abfragen des Live-Status (30 bis 3600). |
 | `JLP_QUALITY` | `best` | streamlink-Qualität, zum Beispiel `720p60,720p,best`. |

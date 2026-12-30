@@ -8,6 +8,10 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+### Security
+
+- With `JLP_ACCESS_TOKEN` but without `JLP_WEB_PASSWORD`, the web page no longer shows the token to everyone who opens it. Append `?token=...` to the URLs yourself or set a web password. URLs already entered in Jellyfin keep working.
+
 ### Fixed
 
 - The refresh channel starts at most one guide refresh per minute. A player that keeps retrying it no longer floods Jellyfin and Twitch.
